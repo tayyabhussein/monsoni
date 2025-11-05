@@ -112,6 +112,18 @@
                     width: 100%;
                 }
             }
+
+            // secondary outline button (second hero button)
+            &:last-of-type {
+            background-color: transparent;
+            border: 2px solid #d4af37;
+            color: #1a1a1a;
+
+            &:hover {
+                color: #fff;
+            }
+            }
+
         }
 
         .cs-content-flair {
