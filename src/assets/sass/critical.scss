@@ -11,10 +11,24 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
+    @keyframes gradientMove {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+    
     #sbsr-1217 {
         padding: var(--sectionPadding);
         overflow: hidden;
-        background: linear-gradient(135deg, #fff4d6 0%, #ffffff 70%);
+        background: linear-gradient(135deg, #fff4d6, #ffffff, #fff4d6);
+        background-size: 200% 200%;
+        animation: gradientMove 12s ease-in-out infinite;
         
         padding-top: 12rem;
 
