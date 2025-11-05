@@ -14,7 +14,8 @@
     #sbsr-1217 {
         padding: var(--sectionPadding);
         overflow: hidden;
-        background-color: #fefbf3;
+        background: linear-gradient(135deg, #fff4d6 0%, #ffffff 70%);
+        
         padding-top: 12rem;
 
         .cs-container {
@@ -263,9 +264,7 @@
         }
 
         .cs-button-group {
-            flex-direction: row;
-            align-items: center;   /* vertically centers the buttons */
-            gap: 1.25rem;
+            flex-direction: row;        
         }
     }
 }
