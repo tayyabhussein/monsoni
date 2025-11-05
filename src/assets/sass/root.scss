@@ -112,11 +112,10 @@
 		width: auto;
 		padding: calc(16 / 16 * 1rem) calc(32 / 16 * 1rem);
 		text-decoration: none;
-		text-transform: uppercase;
 		font-size: calc(16 / 16 * 1rem);
 		line-height: calc(16 / 16 * 1em);
 		font-weight: bold;
-		border-radius: calc(4 / 16 * 1rem);
+		border-radius: 100vw;
 		overflow: hidden;
 
 		// Transition Properties

@@ -51,6 +51,14 @@
             }
         }
 
+        .cs-button-group {
+          display: flex;
+            flex-direction: column;
+            /* 16px - 20px */
+            gap: clamp(1rem, 2.3vw, 1.25rem);
+            align-items: flex-start;
+        }
+
         .cs-button-solid {
             font-size: calc(16 / 16 * 1rem);
             /* 46px - 56px */
@@ -252,6 +260,12 @@
             right: auto;
             left: calc(130 / 16 * 1rem);
             transform: translateY(-50%);
+        }
+
+        .cs-button-group {
+            flex-direction: row;
+            align-items: center;   /* vertically centers the buttons */
+            gap: 1.25rem;
         }
     }
 }
