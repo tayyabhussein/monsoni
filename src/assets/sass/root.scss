@@ -30,12 +30,12 @@
 		--topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
 		/* 31px - 49px */
 		--headerFontSize: clamp(1.9375rem, 3.9vw, 3.0625rem);
-		--bodyFontSize: calc(18 / 16 * 1rem);
+		--bodyFontSize: calc(20 / 16 * 1rem);
 		/* 60px - 100px top and bottom */
 		--sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
 
-		--headerFont: "Inter", Arial, sans-serif;
-		--bodyFont: "Inter", Arial, sans-serif;
+		--headerFont: "Inter Tight", Arial, sans-serif;
+		--bodyFont: "Inter Tight", Arial, sans-serif;
 	}
 
 	html,
@@ -64,7 +64,7 @@
 		text-transform: uppercase;
 		text-align: inherit;
 		letter-spacing: 0.1em;
-		font-weight: 700;
+		font-weight: 500;
 		color: var(--primary);
 		margin-bottom: 0.25rem;
 		display: block;
@@ -72,11 +72,11 @@
 
 	.cs-title {
 		font-size: var(--headerFontSize);
-		font-weight: 600;
+		font-weight: 500;
 		line-height: 1.2em;
 		text-align: inherit;
 		max-width: 43.75rem;
-		margin: 0 0 calc(24 / 16 * 1rem) 0;
+		margin: 0 0 calc(32 / 16 * 1rem) 0;
 		color: var(--headerColor);
 		position: relative;
 	}
@@ -112,14 +112,14 @@
 		width: auto;
 		padding: calc(16 / 16 * 1rem) calc(32 / 16 * 1rem);
 		text-decoration: none;
-		font-size: calc(16 / 16 * 1rem);
+		font-size: calc(18 / 16 * 1rem);
 		line-height: calc(16 / 16 * 1em);
-		font-weight: bold;
+		font-weight: 500;
 		border-radius: 100vw;
 		overflow: hidden;
 
 		// Transition Properties
-		color: var(--bodyTextColorWhite);
+		color: var(--headerColor);
 		transition: color 0.3s;
 		transition-delay: 0.1s;
 		text-align: center;
@@ -159,7 +159,7 @@
 		text-transform: uppercase;
 		font-size: calc(16 / 16 * 1rem);
 		line-height: calc(16 / 16 * 1em);
-		font-weight: bold;
+		font-weight: 500;
 		border: 2px solid #000;
 
 		// Transition Properties
@@ -199,7 +199,7 @@
 	}
 
 	.cs-bold {
-		font-weight: 700;
+		font-weight: 500;
 	}
 
 	.cs-hide-on-mobile {
@@ -295,21 +295,21 @@
 /* Fonts */
 @media only screen and (min-width: 0px) {
 	// Grab your fonts to locally host from https://gwfh.mranftl.com/fonts
-	/* inter-regular - latin */
+	/* inter-tight-regular - latin */
 	@font-face {
 		font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-		font-family: 'Inter';
+		font-family: 'Inter Tight';
 		font-style: normal;
 		font-weight: 400;
-		src: url('../fonts/inter-v20-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		src: url('../fonts/inter-tight-v9-latin-regular.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 	}
-	/* inter-600 - latin */
+	/* inter-tight-500 - latin */
 	@font-face {
 		font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
-		font-family: 'Inter';
+		font-family: 'Inter Tight';
 		font-style: normal;
-		font-weight: 600;
-		src: url('../fonts/inter-v20-latin-600.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+		font-weight: 500;
+		src: url('../fonts/inter-tight-v9-latin-500.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 	}
 }
 
@@ -1375,7 +1375,7 @@
 		.cs-header {
 			font-size: calc(16 / 16 * 1rem);
 			line-height: 1.5em;
-			font-weight: 700;
+			font-weight: 500;
 			color: var(--bodyTextColorWhite);
 			position: relative;
 
