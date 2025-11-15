@@ -298,8 +298,8 @@
             border-radius: calc(24 / 16 * 1em);
             /* clips img tag corners */
             overflow: hidden;
-            position: absolute;
             display: block;
+            margin: auto;
 
             img {
                 position: absolute;
@@ -308,7 +308,7 @@
                 height: 100%;
                 width: 100%;
                 /* makes image act like a background image */
-                object-fit: cover;
+                object-fit: contain;
             }
         }
 
@@ -379,7 +379,7 @@
         }
 
         .cs-li-icon {
-            width: 2rem;
+            width: 3rem;
             height: auto;
             display: block;
         }
@@ -394,7 +394,7 @@
         }
 
         .cs-li-text {
-            font-size: 1rem;
+            font-size: calc(18 / 16 * 1rem);
             line-height: 1.5em;
             text-align: left;
             margin: 0;
@@ -424,6 +424,15 @@
 
         .cs-content {
             margin: 0;
+        }
+
+        .cs-picture {
+            margin: none;
+            position: absolute;
+
+            img {
+                object-fit: cover; 
+            }
         }
     }
 }
@@ -481,7 +490,7 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #RPsbsr-313 {
-        background-color: #f7f7f7;
+        background: #FBF8ED;
         .cs-picture1 {
             left: auto;
             right: 0;
