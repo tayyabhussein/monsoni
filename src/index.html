@@ -234,21 +234,6 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/performance.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
                     <img src="{% getUrl "/assets/images/performance.jpg" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
                 </picture>
-                <picture class="cs-picture cs-picture2">
-                    <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 366, height: 354 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 366, height: 354 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 366, height: 354 }) | jpeg %}" type="image/jpeg">
-                    <!--Tablet Image-->
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 600, height: 578 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 600, height: 578 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 600, height: 578 }) | jpeg %}" type="image/jpeg">
-                    <!--Desktop Image-->
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 780, height: 752 }) | avif %}" type="image/avif">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 780, height: 752 }) | webp %}" type="image/webp">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/construction.jpg" | resize({ width: 780, height: 752 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/construction.jpg" | resize({ width: 780, height: 752 }) | jpeg %}" alt="gavel" width="390" height="376" loading="lazy" decoding="async">
-                </picture>
             </div>
             <!-- Right Content Section-->
             <div class="cs-content">
@@ -256,15 +241,27 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     Why Monsoni?
                 </h2>
                 <p class="cs-text">
-                    Because websites should work for you — not sit there. We combine modern design, fast performance, and AI automation to build entire systems that think, act, and assist your business. Less busywork. More results.
+                    Because websites should work for you — not sit there. We combine modern design, fast performance, and AI automation to build systems that think, act, and assist your business. Less busywork. More results.
                 </p>
                 <p class="cs-text">
-                    Founded by a second year BSc (Hons) Computing and IT (Software) student who understands the code, the infrastructure, and the systems behind AI-powered websites, Monsoni is dedicated to helping real businesses leverage technology to grow smarter and faster.
+                    Founded by a second-year BSc (Hons) Computing and IT (Software) student who understands the code, the infrastructure, and the systems behind AI-powered websites, Monsoni is dedicated to helping real businesses leverage technology to grow smarter and faster.
                 </p>
                 <p class="cs-text">
                     No guesswork. No bloated pages. No generic templates. Just a focused system that works — and keeps working.
                 </p>
-                <a href="/about/" class="cs-button-solid">About Us</a>
+                <div class="cs-flex-group">
+                    <p class="cs-flex-p">
+                        "Monsoni isn’t the future. It’s how websites should work today".
+                    </p>
+                    <span class="cs-name">
+                        Tayyab H.
+                    </span> 
+                    <span class="cs-job">
+                        Founder, Monsoni
+                    </span> 
+                    <img alt="gavel" decoding="async" height="77" src="/assets/svgs/quote-white.svg" width="136" loading="lazy" class="cs-quote-icon">
+                </div>
+                <a href="/about/" class="cs-button-solid">Book a Demo</a>
             </div>
         </div>
     </section>

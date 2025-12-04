@@ -504,6 +504,45 @@
         .cs-quote {
             background-color: rgba(0, 0, 0, 0.05);
         }
+
+        .cs-flex-group {
+            padding: clamp(1rem, 3vw, 2rem);
+            background-color: #F3F1E6;
+            border-radius: 1rem;
+            position: relative;
+        }
+
+        .cs-flex-p {
+            font-size: calc(24 / 16 * 1rem);
+            line-height: 1.5em;
+            margin: 0 0 1rem;
+            color: #353535;
+        }
+
+        .cs-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1.2em;
+            text-transform: uppercase;
+            margin: 0 0 0.25rem;
+            color: var(--headerColor);
+            display: block;
+        }
+
+        .cs-job {
+            font-size: 1.05rem;
+            line-height: 1.5em;
+            color: #353535;
+            display: block;
+        }
+
+        .cs-quote-icon {
+            width: clamp(3.75rem, 10vw, 8.5rem);
+            height: auto;
+            position: absolute;
+            right: clamp(1rem, 4vw, 2rem);
+            bottom: 0rem;
+        }
     }
 }
 
