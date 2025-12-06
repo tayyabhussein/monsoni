@@ -566,135 +566,227 @@
 }
 
 /*-- -------------------------- -->
-<---          Gallery           -->
+<---         Services           -->
 <--- -------------------------- -*/
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #gallery-48 {
+    #services-1267 {
+
+        &:before {
+            content: "";
+            position: absolute;
+            display: block;
+            height: 100%;
+            width: 100%;
+            background: url(https://csimg.nyc3.cdn.digitaloceanspaces.com/Icons/chevron-pattern-light3.svg);
+            background-position: center;
+            background-size: auto;
+            background-repeat: repeat;
+            opacity: 0.3;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
         padding: var(--sectionPadding);
+        overflow: hidden;
         position: relative;
+        z-index: 1;
 
         .cs-container {
             width: 100%;
-            max-width: calc(1280 / 16 * 1rem);
+            /* changes to 1280px at tablet */
+            max-width: calc(550 / 16 * 1rem);
             margin: auto;
             display: flex;
             flex-direction: column;
-            align-items: center;
+            align-items: flex-start;
             /* 48px - 64px */
             gap: clamp(3rem, 6vw, 4rem);
         }
 
         .cs-content {
-            /* set text align to left if content needs to be left aligned */
-            text-align: center;
             width: 100%;
+            max-width: calc(522 / 16 * 1rem);
+            margin: 0;
             display: flex;
             flex-direction: column;
             /* centers content horizontally, set to flex-start to left align */
-            align-items: center;
-        }
-
-        .cs-title {
-            margin: 0;
-            max-width: 20ch;
-        }
-
-        .cs-image-group {
-            /* used rem so it doesn't scale with the font size of on parent */
-            font-size: min(1.1vw, 1em);
-            width: 100%;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: space-between;
             align-items: flex-start;
-            /* 8px - 20px */
-            gap: clamp(0.5rem, 2vw, 1.25rem);
+            /* set text align to center if content needs to be centrally aligned */
+            text-align: left;
         }
 
-        .cs-row {
+        .cs-card-group {
+            margin: 0 auto;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            /* 16px - 20px */
+            gap: clamp(1rem, 2.75vw, 1.25rem);
+        }
+
+        .cs-item {
+            border-radius: calc(16 / 16 * 1rem);
+            margin-left: 0;
+            background-color: #fff;
             width: 100%;
+            box-sizing: border-box;
+            grid-column: span 12;
+            /* 20px - 24px */
+            padding: clamp(1.25rem, 2.4vw, 1.5rem);
+            list-style: none;
+            box-shadow: 0px 0px 24px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .cs-h3 {
+            font-size: calc(20 / 16 * 1rem);
+            line-height: 1.2em;
+            margin: 0 0 calc(20 / 16 * 1rem) 0;
+            color: var(--headerColor);
             display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
             align-items: center;
-            /* 8px - 20px */
-            gap: clamp(0.5rem, 2vw, 1.25rem);
+            gap: calc(16 / 16 * 1rem);
         }
 
         .cs-picture {
-            width: 100%;
-            position: relative;
+            width: calc(36 / 16 * 1rem);
+            height: calc(36 / 16 * 1rem);
+            border-radius: 50%;
+            background-color: var(--primaryLight);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cs-icon {
+            height: calc(12 / 16 * 1rem);
+            width: auto;
+        }
+
+        .cs-number {
             display: block;
-            border-radius: calc(8 / 16 * 1rem);
-            overflow: hidden;
+            margin: 0 0 calc(12 / 16 * 1rem) 0;
+            font-size: calc(25 / 16 * 1rem);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cs-item-text {
+            margin: 0;
+            font-size: calc(15 / 16 * 1rem);
+            line-height: 1.5em;
+            color: var(--bodyTextColor);
+        }
+
+        .cs-background {
+            z-index: -1;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 60%;
+            width: 100%;
 
             img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
                 position: absolute;
                 top: 0;
                 left: 0;
-                height: 100%;
-                width: 100%;
-                object-fit: cover;
             }
         }
 
-        .cs-row-1 {
-            .cs-picture-1 {
-                height: calc(567 / 16 * 1em);
-            }
-
-            .cs-picture-2 {
-                height: calc(629 / 16 * 1em);
-            }
-
-            .cs-picture-3 {
-                height: calc(512 / 16 * 1em);
-            }
-        }
-
-        .cs-row-2 {
-            .cs-picture-1 {
-                height: calc(492 / 16 * 1em);
-            }
-
-            .cs-picture-2 {
-                height: calc(517 / 16 * 1em);
-            }
-
-            .cs-picture-3 {
-                height: calc(629 / 16 * 1em);
-            }
-        }
-
-        .cs-row-3 {
-            .cs-picture-1 {
-                height: calc(625 / 16 * 1em);
-            }
-
-            .cs-picture-2 {
-                height: calc(452 / 16 * 1em);
-            }
-
-            .cs-picture-3 {
-                height: calc(629 / 16 * 1em);
+         .cs-text {
+            margin-bottom: calc(16 / 16 * 1rem);
+            &:last-of-type {
+                margin-bottom: calc(32 / 16 * 1rem);
             }
         }
     }
 }
 
-/* Dark mode */
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+    #services-1267 {
+        .cs-container {
+            max-width: calc(1280 / 16 * 1rem);
+        }
+
+        .cs-item {
+            grid-column: span 6;
+        }
+
+        .cs-background {
+            height: 45%;
+        }
+    }
+}
+
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+    #services-1267 {
+        .cs-container {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: calc(40 / 16 * 1rem);
+        }
+        .cs-content {
+            width: 42%;
+            max-width: calc(522 / 16 * 1rem);
+        }
+
+        .cs-wrapper {
+            width: 52%;
+            max-width: calc(630 / 16 * 1rem);
+            /* sends it to the left */
+           
+            position: relative;
+        }
+
+        .cs-item {
+            grid-column: span 6;
+        }
+
+        .cs-background {
+            height: 150%;
+            width: 115%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+/* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #gallery-48 {
-            .cs-title {
+        #services-1267 {
+            .cs-title,
+            .cs-text,
+            .cs-h3,
+            .cs-item-text {
                 color: var(--bodyTextColorWhite);
+            }
+
+            .cs-text,
+            .cs-item-text {
+                opacity: 0.8;
+            }
+
+            .cs-item {
+                background-color: var(--medium);
             }
         }
     }
 }
+
+                                
+
+
+
 
 /*-- -------------------------- -->
 <---          Reviews           -->
