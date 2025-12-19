@@ -1543,9 +1543,6 @@
     }
 }
 
-
-
-
 /*-- -------------------------- -->
 <---          Reviews           -->
 <--- -------------------------- -*/
@@ -1596,9 +1593,9 @@
             padding: calc(60 / 16 * 1rem) clamp(1rem, 3.2vw, 2rem) 0;
             /* 32px - 40px */
             padding-bottom: clamp(2rem, 5.4vw, 2.5rem);
-            box-shadow: 0px 20px 39px 0px rgba(0, 0, 0, 0.05);
-            border-radius: calc(8 / 16 * 1rem);
-            background: #fff;
+            box-shadow: 0px 20px 39px 0px rgba(0, 0, 0, 0.06);
+            border-radius: calc(4 / 16 * 1rem);
+            background: #FBF8ED;
             position: relative;
             display: flex;
             justify-content: space-between;
@@ -1620,12 +1617,12 @@
         }
 
         .cs-item-text {
-            font-size: calc(16 / 16 * 1rem);
+            font-size: calc(17 / 16 * 1rem);
             line-height: 1.5em;
             margin: 0 0 calc(20 / 16 * 1rem);
             padding-bottom: calc(20 / 16 * 1rem);
             color: var(--bodyTextColor);
-            border-bottom: 1px solid #e8e9ec;
+            border-bottom: 1px solid #E6E3D9;
         }
 
         .cs-info {
@@ -1663,46 +1660,6 @@
             width: calc(96 / 16 * 1rem);
             height: calc(16 / 16 * 1rem);
         }
-
-        .cs-button-solid {
-            font-size: calc(16 / 16 * 1rem);
-            /* 46px - 56px */
-            line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-            text-decoration: none;
-            font-weight: 700;
-            text-align: center;
-            margin: 0;
-            color: #fff;
-            min-width: calc(150 / 16 * 1rem);
-            padding: 0 calc(24 / 16 * 1rem);
-            background-color: var(--primary);
-            border-radius: calc(4 / 16 * 1rem);
-            display: inline-block;
-            position: relative;
-            z-index: 1;
-            /* prevents padding from adding to the width */
-            box-sizing: border-box;
-
-            &:before {
-                content: "";
-                position: absolute;
-                height: 100%;
-                width: 0%;
-                background: #000;
-                opacity: 1;
-                top: 0;
-                left: 0;
-                z-index: -1;
-                border-radius: calc(4 / 16 * 1rem);
-                transition: width 0.3s;
-            }
-
-            &:hover {
-                &:before {
-                    width: 100%;
-                }
-            }
-        }
     }
 }
 
@@ -1737,3 +1694,5 @@
         }
     }
 }
+
+                                
