@@ -1,8 +1,8 @@
 module.exports = {
-    name: "Code Stitch Web Designs",
-    email: "help@codestitch.app",
-    phoneForTel: "555-779-4407",
-    phoneFormatted: "(555) 779-4407",
+    name: "Monsoni",
+    email: "hello@monsoni.net",
+    phoneForTel: "",
+    phoneFormatted: "",
     address: {
         lineOne: "First Address Line",
         lineTwo: "Second Address Line",

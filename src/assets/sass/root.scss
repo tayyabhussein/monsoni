@@ -1518,7 +1518,7 @@
             text-transform: uppercase;
             font-weight: 700;
             margin-bottom: calc(12/16 * 1rem);
-            color: var(--bodyTextColor);
+            color: var(--headerColor);
             position: relative;
             display: block;
         }
@@ -1575,7 +1575,7 @@
         .cs-copyright-link {
             font-size: calc(16/16 * 1rem);
             line-height: 1.5em;
-            color: var(--bodyTextColorWhite);
+            color: var(--bodyTextColor);
         }
 
         .cs-copyright-link {
