@@ -1210,7 +1210,7 @@
 @media only screen and (min-width: 0rem) {
     #cta-697 {
         padding: var(--sectionPadding);
-        background-color: var(--primary);
+        background-color: #EEDFAF;
         position: relative;
         z-index: 1;
 
@@ -1286,6 +1286,8 @@
         width: 100%;
         max-width: calc(1280/16 * 1rem);
         margin: var(--sectionPadding);
+		background: #EEDFAF;
+		border-radius: 100vw;
         margin-left: auto;
         margin-right: auto;
         margin-top: 0;
@@ -1293,7 +1295,6 @@
         padding: calc(60/16 * 1rem) clamp(1rem, 7vw, 3.75rem);
         /* prevents padding and border from affecting height and width */
         box-sizing: border-box;
-        border: 1px solid #484848;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -1340,6 +1341,7 @@
             padding: 0;
             padding-left: calc(20/16 * 1rem);
             border: none;
+			border-radius: 100vw;
             /* prevents padding from adding to width and height */
             box-sizing: border-box;
             display: block;
