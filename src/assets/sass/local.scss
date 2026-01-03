@@ -92,7 +92,12 @@
                 background-position: center;
                 background-repeat: no-repeat;
                 opacity: 1;
-                transform: rotate(135deg);
+                transform: rotate(135deg);     
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+                /* If seams are still a problem:
+                transform: rotate(135deg) translateZ(0);
+                */
             }
         }
 
