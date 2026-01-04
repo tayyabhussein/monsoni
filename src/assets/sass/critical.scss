@@ -28,8 +28,7 @@
         overflow: hidden;
         background: linear-gradient(135deg, #EAD79B, #ffffff, #EAD79B);
         background-size: 200% 200%;
-        animation: gradientMove 12s ease-in-out infinite;
-        
+        animation: gradientMove 10s ease-in-out infinite;
         padding-top: 12rem;
 
         .cs-container {
@@ -279,32 +278,16 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #sbsr-1217 {
-            background-color: rgba(0, 0, 0, 0.2);
+            background: var(--dark); 
+            
+            .cs-button-solid {
+                &:last-of-type {
+                    color: var(--bodyTextColorWhite);   
 
-            .cs-title,
-            .cs-text,
-            .cs-h3,
-            .cs-percentage {
-                color: var(--bodyTextColorWhite);
-            }
-
-            .cs-link {
-                color: var(--secondaryLight);
-            }
-
-            .cs-text,
-            .cs-percentage {
-                opacity: 0.8;
-            }
-
-        
-
-            .cs-progress {
-                background-color: var(--accent);
-            }
-
-            .cs-graphic {
-                opacity: 0.2;
+                    &:before {
+                        background: var(--accent);
+                    }
+                }
             }
         }
     }

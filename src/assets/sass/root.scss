@@ -22,9 +22,9 @@
 		--bodyTextColorWhite: #fafbfc;
 
 		/* Dark Mode Styles */
-		--dark: #082032;
-		--medium: #2c394b;
-		--accent: #334756;
+		--dark: #251f1a; 
+		--medium: #1E1915;
+		--accent: #46413C;
 
 		/* 13px - 16px */
 		--topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
@@ -224,8 +224,8 @@
 		}
 
 		.cs-button-outline {
-			border-color: #fff;
-			color: #fff;
+			border-color: var(--bodyTextColorWhite);
+			color: var(--bodyTextColorWhite);
 		}
 	}
 }
@@ -288,7 +288,7 @@
 		h4,
 		h5,
 		h6 {
-			color: #fff;
+			color: var(--bodyTextColorWhite);
 		}
 	}
 }
@@ -1274,6 +1274,28 @@
         }
     }
 }
+
+/*dark mode*/
+@media only screen and (min-width: 0rem) {
+	body.dark-mode {
+		#cta-697 {
+			background-color: #201B17;
+		
+			.cs-title {
+				color: var(--bodyTextColorWhite);
+			}
+
+			.cs-button-solid {
+				color: var(--headerColor);
+				background-color: var(--primary);
+
+				&:hover {
+					color: var(--bodyTextColorWhite);
+				}
+			}
+		}
+	}
+}
                                 
 
 /*-- -------------------------- -->
@@ -1446,6 +1468,37 @@
     }
 }
 
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+	body.dark-mode {
+		#cta-1185 {
+			background-color: #201B17;
+
+			.cs-title {
+				color: var(--bodyTextColorWhite);
+			}
+
+			.cs-input {
+				background-color: var(--dark);
+				color: var(--bodyTextColorWhite);
+			}
+
+			.cs-button-solid {
+				color: var(--headerColor);
+				background-color: var(--primary);
+
+				&:hover {
+					color: var(--bodyTextColorWhite);
+				}
+
+				&::before {
+					background: var(--headerColor);
+				}
+			}
+		}
+	}
+}
+
 /*-- -------------------------- -->
 <---          Footer            -->
 <--- -------------------------- -*/
@@ -1567,7 +1620,6 @@
             margin: auto;
             margin-top: calc(32/16 * 1rem);
             padding-top: calc(24/16 * 1rem);
-            border-top: 1px solid #484848;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1691,5 +1743,20 @@
     #cs-footer-1185 {
         padding-top: 12vw;
     }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+	body.dark-mode {
+		#cs-footer-1185 {
+			.cs-text,
+			.cs-nav-link,
+			.cs-copyright,
+			.cs-copyright-link,
+			.cs-header {
+				color: var(--bodyTextColorWhite);
+			}
+		}
+	}
 }
                                 

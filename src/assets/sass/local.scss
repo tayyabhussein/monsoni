@@ -95,7 +95,7 @@
                 transform: rotate(135deg);     
                 backface-visibility: hidden;
                 -webkit-backface-visibility: hidden;
-                /* If seams are still a problem:
+                /* If seams are still a problem, try:
                 transform: rotate(135deg) translateZ(0);
                 */
             }
@@ -110,6 +110,11 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            /* If seams are still a problem, try:
+            transform: rotate(135deg) translateZ(0);
+            */
         }
 
         .cs-icon {
@@ -199,7 +204,13 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #steps-1171 {
-            background-color: rgba(0, 0, 0, 0.6);
+            background: var(--dark);
+
+            .cs-item {
+                &:after {
+                    background-image: url("/assets/svgs/curved-arrow-white.svg");
+                }
+            }
         }
     }
 }
@@ -475,6 +486,8 @@
     body.dark-mode {
         #RPsbs-313,
         #RPsbsr-313 {
+            background: var(--dark);
+
             .cs-image-group {
                 &:before,
                 &:after {
@@ -496,6 +509,7 @@
             .cs-text,
             .cs-h3,
             .cs-quote-text,
+            .cs-li-text,
             .cs-name {
                 color: var(--bodyTextColorWhite);
             }
@@ -546,7 +560,7 @@
         }
 
         .cs-flex-p {
-            font-size: calc(24 / 16 * 1rem);
+            font-size: calc(23.2 / 16 * 1rem);
             line-height: 1.5em;
             margin: 0 0 1rem;
             color: #353535;
@@ -593,7 +607,15 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #RPsbsr-313 {
-            background-color: rgba(0, 0, 0, 0.2);
+            background: var(--dark);
+
+            .cs-flex-group {
+                background: var(--medium);
+            }
+
+            .cs-flex-p {
+                color: #fff; 
+            }
         }
     }
 }
@@ -802,11 +824,6 @@
             .cs-h3,
             .cs-item-text {
                 color: var(--bodyTextColorWhite);
-            }
-
-            .cs-text,
-            .cs-item-text {
-                opacity: 0.8;
             }
 
             .cs-item {
@@ -1033,13 +1050,10 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #services-1191 {
+            background: var(--dark);
+
             .cs-topper {
                 color: var(--primaryLight);
-            }
-
-            .cs-text,
-            .cs-item-text {
-                opacity: 0.8;
             }
 
             .cs-picture {
@@ -1379,12 +1393,6 @@
                 color: var(--bodyTextColorWhite);
             }
 
-            .cs-text,
-            .cs-date,
-            .cs-category {
-                opacity: 0.8;
-            }
-
             .cs-item-text {
                 background-color: var(--medium);
             }
@@ -1544,6 +1552,18 @@
 
         .cs-desc {
             text-align: left;
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #meet-team-547 {
+            .cs-name,
+            .cs-desc {
+                color: var(--bodyTextColorWhite);
+            }
         }
     }
 }
