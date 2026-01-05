@@ -664,7 +664,7 @@
         .cs-content {
             width: 100%;
             max-width: calc(522 / 16 * 1rem);
-            margin: 0;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
             /* centers content horizontally, set to flex-start to left align */
@@ -790,6 +790,7 @@
         }
         .cs-content {
             width: 42%;
+            margin: 0;
             max-width: calc(522 / 16 * 1rem);
         }
 
