@@ -162,10 +162,10 @@
 		font-size: calc(16 / 16 * 1rem);
 		line-height: calc(16 / 16 * 1em);
 		font-weight: 500;
-		border: 2px solid #000;
+		border: 2px solid var(--headerColor);
 
 		// Transition Properties
-		color: #000;
+		color: var(--headerColor);
 		transition: color 0.3s;
 		transition-delay: 0.1s;
 		text-align: center;
@@ -186,7 +186,7 @@
 			content: "";
 			opacity: 1;
 			display: block;
-			background-color: #000;
+			background-color: var(--headerColor);
 			height: 100%;
 
 			//Transition properties
@@ -1182,7 +1182,7 @@
 				content: "";
 				width: 100%;
 				height: 100%;
-				background: #000;
+				background: var(--headerColor);
 				opacity: 0.72;
 				position: absolute;
 				display: block;
@@ -1244,10 +1244,19 @@
 			margin-bottom: 1rem;
         }
 
-        .cs-button-solid {
-            color: var(--bodyTextColorWhite);
-            background-color: #1a1a1a;
-        }
+		.cs-button-solid {
+			color: var(--bodyTextColorWhite);
+			background-color: #1a1a1a;
+
+			// make the hover overlay gold instead of black
+			&:before {
+				background-color: #c6a436;
+			}
+
+			&:hover {
+				color: var(--headerColor); // dark text on gold
+			}
+		}
 
         .cs-background {
             width: 100%;
@@ -1400,7 +1409,7 @@
                 position: absolute;
                 height: 100%;
                 width: 0%;
-                background: #000;
+                background: var(--headerColor);
                 opacity: 1;
                 top: 0;
                 left: 0;
