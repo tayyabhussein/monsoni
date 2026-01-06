@@ -15,6 +15,7 @@
 	:root {
 		--primary: #d4af37;
 		--primaryLight: #ffba43;
+		--primary-rgb: 212, 175, 55;
 		--secondary: #ffba43;
 		--secondaryLight: #ffba43;
 		--headerColor: #1a1a1a;
@@ -1210,7 +1211,8 @@
 @media only screen and (min-width: 0rem) {
     #cta-697 {
         padding: var(--sectionPadding);
-        background-color: #EEDFAF;
+        background-color: #F2EACB;
+  		border: 2px solid rgba(var(--primary-rgb), 0.65);
         position: relative;
         z-index: 1;
 
@@ -1244,11 +1246,7 @@
 
         .cs-button-solid {
             color: var(--bodyTextColorWhite);
-            background-color: var(--headerColor);
-
-			&::before {
-				background: var(--headerColor);
-			}
+            background-color: #1a1a1a;
         }
 
         .cs-background {
@@ -1284,7 +1282,8 @@
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
 		#cta-697 {
-			background-color: #201B17;
+			background-color: #241E19;
+        	border: 2px solid var(--primary);
 		
 			.cs-title {
 				color: var(--bodyTextColorWhite);
@@ -1313,7 +1312,8 @@
         width: 100%;
         max-width: calc(1280/16 * 1rem);
         margin: var(--sectionPadding);
-		background: #EEDFAF;
+		background-color: #F6F0D6;
+		border: 2px solid rgba(var(--primary-rgb), 0.5);
 		border-radius: 100vw;
         margin-left: auto;
         margin-right: auto;
@@ -1477,15 +1477,16 @@
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
 		#cta-1185 {
-			background-color: #201B17;
+			background-color: transparent;
+        	border: 2px solid rgba(var(--primary-rgb), 0.6);
 
 			.cs-title {
 				color: var(--bodyTextColorWhite);
 			}
 
 			.cs-input {
-				background-color: var(--dark);
 				color: var(--bodyTextColorWhite);
+				background: var(--medium);
 			}
 
 			.cs-button-solid {
