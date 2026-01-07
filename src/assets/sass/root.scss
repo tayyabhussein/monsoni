@@ -24,7 +24,7 @@
 
 		/* Dark Mode Styles */
 		--dark: #251f1a; 
-		--medium: #1E1915;
+		--medium: #282420;
 		--accent: #46413C;
 
 		/* 13px - 16px */
@@ -1487,7 +1487,7 @@
 	body.dark-mode {
 		#cta-1185 {
 			background-color: transparent;
-        	border: 2px solid rgba(var(--primary-rgb), 0.6);
+        	border: 1px solid rgba(var(--primary-rgb), 0.45);
 
 			.cs-title {
 				color: var(--bodyTextColorWhite);
