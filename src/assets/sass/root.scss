@@ -1312,7 +1312,7 @@
                                 
 
 /*-- -------------------------- -->
-<---            CTA             -->
+<---         Newsletter         -->
 <--- -------------------------- -*/
 
 /* Mobile - 360px */
@@ -1515,7 +1515,7 @@
 }
 
 /*-- -------------------------- -->
-<---         Newsletter         -->
+<---     Newsletter Padding     -->
 <--- -------------------------- -*/
 
 /* Mobile - 360px */
@@ -1524,255 +1524,9 @@
         /* 120px - 200px */
         padding-top: clamp(7.5rem, 15vw, 12.5rem);
         position: relative;
-
-        .cs-container {
-            width: 100%;
-            /* reset on desktop */
-            max-width: calc(700/16 * 1rem);
-            margin: auto;
-            display: flex;
-            justify-content: flex-start;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: calc(40/16 * 1rem);
-        }
-
-        .cs-logo-group {
-            /* takes up all the space, lets the other ul's wrap below it */
-            width: 100%;
-            position: relative;
-        }
-
-        .cs-logo {
-            width: calc(197/16 * 1rem);
-            height: auto;
-            display: block;
-            margin-bottom: calc(24/16 * 1rem);
-        }
-
-        .cs-logo-img {
-            width: 100%;
-            height: auto;
-
-            &.dark {
-                display: none;
-            }
-        } 
-        
-        .cs-text {
-            color: var(--bodyTextColor);
-        }
-        
-        .cs-nav {
-            width: 100%;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            flex-direction: column;
-            gap: calc(12/16 * 1rem);
-        }
-
-        .cs-nav-li {
-            list-style: none;
-            display: flex;
-            justify-content: flex-start;
-            align-items: flex-start;
-        }
-
-        .cs-header {
-            font-size: calc(16/16 * 1rem);
-            line-height: 1.2em;
-            text-transform: uppercase;
-            font-weight: 700;
-            margin-bottom: calc(12/16 * 1rem);
-            color: var(--headerColor);
-            position: relative;
-            display: block;
-        }
-
-        .cs-nav-link {
-            font-size: calc(16/16 * 1rem);
-            text-decoration: none;
-            line-height: 1.5em;
-            color: var(--bodyTextColor);
-            position: relative;
-            display: inline-block;
-            transition: color 0.3s;
-
-            &:before {
-                /* underline */
-                content: "";
-                width: 0%;
-                height: calc(2/16 * 1rem);
-                background: currentColor;
-                opacity: 1;
-                position: absolute;
-                display: block;
-                bottom: calc(-2/16 * 1rem);
-                left: 0;
-                transition: width 0.3s;
-            }
-
-            &:hover {
-                color: var(--primary);
-                &:before {
-                    width: 100%;
-                }
-            }
-        }
-
-        .cs-icon {
-            width: calc(24/16 * 1rem);
-            height: auto;
-            margin-right: calc(12/16 * 1rem);
-        }
-
-        .cs-bottom {
-            max-width: calc(1280/16 * 1rem);
-            margin: auto;
-            margin-top: calc(32/16 * 1rem);
-            padding-top: calc(24/16 * 1rem);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .cs-copyright,
-        .cs-copyright-link {
-            font-size: calc(16/16 * 1rem);
-            line-height: 1.5em;
-            color: var(--bodyTextColor);
-        }
-
-        .cs-copyright-link {
-            text-decoration: none;
-            transition: color 0.3s;
-            &:hover {
-                color: var(--primary);
-            }
-        }
-
-        .cs-background {
-            width: 100%;
-            height: 100%;
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: -1;
-
-            &:before {
-                /* background color overlay */
-                content: "";
-                position: absolute;
-                display: block;
-                height: 100%;
-                width: 100%;
-                background: -moz-linear-gradient(
-                    left,
-                    rgba(26, 26, 26, 0.94) 0%,
-                    rgba(26, 26, 26, 1) 100%
-                ); /* FF3.6-15 */
-                background: -webkit-linear-gradient(
-                    left,
-                    rgba(26, 26, 26, 0.94) 0%,
-                    rgba(26, 26, 26, 1) 100%
-                ); /* Chrome10-25,Safari5.1-6 */
-                background: linear-gradient(
-                    to right,
-                    rgba(26, 26, 26, 0.94) 0%,
-                    rgba(26, 26, 26, 1) 100%
-                ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-                opacity: 0.97;
-                top: 0;
-                left: 0;
-                z-index: 1;
-            }
-
-            img {
-                position: absolute;
-                top: 0;
-                left: 0;
-                height: 100%;
-                width: 100%;
-                /* Makes img tag act as a background image */
-                object-fit: cover;
-            }
-        }
-
-        .cs-graphic {
-            width: 100%;
-            height: auto;
-            position: absolute;
-            top: 0;
-            left: 0;
-        }
     }
 }
 
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-    #cs-footer-1185 {
-        .cs-container {
-            row-gap: 0;
-            flex-direction: row;
-            justify-content: space-between;
-            row-gap: calc(40/16 * 1rem);
-        }
-
-        .cs-nav {
-            width: auto;
-        }
-    }
-}
-
-/* Small Desktop - 1024px */
-@media only screen and (min-width: 64rem) {
-    #cs-footer-1185 {
-        .cs-container {
-            max-width: calc(1280/16 * 1rem);
-            flex-wrap: nowrap;
-            /* align everything to the right */
-            justify-content: flex-end;
-            column-gap: calc(84/16 * 1rem);
-        }
-
-        .cs-logo-group {
-            width: 30%;
-            max-width: calc(387/16 * 1rem);
-            /* pushes away from everything to the right */
-            margin-right: auto;
-        }
-
-        .cs-text {
-            width: 100%;
-        }
-    }
-}
-
-/* Large Desktop - 1800px */
-@media only screen and (min-width: 112.5rem) {
-    #cs-footer-1185 {
-        padding-top: 12vw;
-    }
-}
-
-/* Dark Mode */
-@media only screen and (min-width: 0rem) {
-	body.dark-mode {
-		#cs-footer-1185 {
-			.cs-text,
-			.cs-nav-link,
-			.cs-copyright,
-			.cs-copyright-link,
-			.cs-header {
-				color: var(--bodyTextColorWhite);
-			}
-		}
-	}
-}
 
 /*-- -------------------------- -->
 <---           Footer           -->
@@ -1781,7 +1535,6 @@
 /* Mobile */
 @media only screen and (min-width: 0em) {
     #footer {
-     
         padding: calc(84 / 16 * 1rem) 0 calc(20 / 16 * 1rem);
         font-size: min(4vw, 1.2em);
 
@@ -1799,7 +1552,7 @@
 
                 img {
                     display: block;
-                    height: clamp(2.75rem, 7.82vw, 3.75rem);
+                    height: 2rem;
                     width: auto;
                 }
             }
@@ -1814,7 +1567,7 @@
                 flex-wrap: wrap;
                 justify-content: space-between;
                 margin: auto;
-                max-width: calc(307 / 16 * 1rem);
+                max-width: calc(243 / 16 * 1rem);
                 width: 96%;
                 ul {
                     margin-top: 0;
@@ -1825,12 +1578,12 @@
                         opacity: 0.9;
                         margin-bottom: calc(12 / 16 * 1rem);
                         list-style: none;
-                        color: #fff;
+                        color: var(--bodyTextColor);
 
                         a {
                             text-decoration: none;
                             line-height: calc(21 / 18 * 1em);
-                            color: #fff;
+                            color: var(--bodyTextColor);
                             transition: color 0.3s;
                             &:hover {
                                 color: var(--primary);
@@ -1840,11 +1593,10 @@
                     h2 {
                         position: relative;
                         margin-bottom: calc(37 / 16 * 1rem);
-                        text-transform: uppercase;
                         font-size: calc(18 / 16 * 1rem);
                         line-height: calc(21 / 18 * 1em);
                         font-weight: bold;
-                        color: var(--primary);
+                        color: var(--headerColor);
 
                         &:before {
                             position: absolute;
@@ -1853,7 +1605,7 @@
                             content: "";
                             opacity: 1;
                             display: block;
-                            background: var(--primary);
+                            background: var(--headerColor);
                             height: calc(2 / 16 * 1rem);
                             width: calc(97 / 16 * 1rem);
                         }
@@ -1894,24 +1646,28 @@
             width: 96%;
             font-size: calc(16 / 16 * 1rem);
             line-height: calc(36 / 16 * 1rem);
-            color: #fff;
+            color: var(--bodyTextColor);
             text-align: center;
 
             a {
                 text-decoration: none;
-                font-size: calc(16 / 16 * 1rem);
-                color: var(--primary);
+                color: var(--bodyTextColor);
 
                 &:hover {
                     text-decoration: underline;
                 }
             }
-
-            .copyright {
-                display: block;
-                font-size: calc(16 / 16 * 1rem);
-            }
         }
+
+		p {
+			font-size: var(--bodyFontSize);
+		}
+
+		a, 
+		li, 
+		.copyright {
+			font-size: 0.9375rem;
+		}
     }
 }
 
@@ -1937,7 +1693,6 @@
 
             .logo {
                 margin-left: 0;
-                height: calc(40 / 16 * 1rem);
                 text-align: left;
             }
 
