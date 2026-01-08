@@ -1116,7 +1116,7 @@
 
 		.cs-int-title {
 			/* 39px - 49px */
-			font-size: clamp(2.4375rem, 4.5vw, 3.0625rem);
+			font-size: clamp(2.4375rem, 4.5vw, 3.825rem);
 			font-weight: 900;
 			line-height: 1.2em;
 			text-align: center;
@@ -1134,7 +1134,7 @@
 
 		.cs-link {
 			/* 14px - 16px */
-			font-size: clamp(0.875rem, 1.5vw, 1rem);
+			font-size: clamp(0.875rem, 1.5vw, 1.05rem);
 			line-height: 1.2em;
 			text-decoration: none;
 			color: var(--bodyTextColorWhite);
