@@ -1097,6 +1097,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0px) {
 	#banner-310 {
+		background: linear-gradient(
+		to bottom,
+			#E8D38A 0%,    
+			#F2E8B8 30%,   
+			#FBF8ED 75%    
+		);
 		/* 144px - 252px */
 		padding-top: clamp(9rem, 25vw, 15.75rem);
 		/* 80px - 140px */
@@ -1122,7 +1128,7 @@
 			text-align: center;
 			max-width: calc(700 / 16 * 1rem);
 			margin: 0 auto calc(12 / 16 * 1rem);
-			color: var(--bodyTextColorWhite);
+			color: var(--headerColor);
 			position: relative;
 		}
 
@@ -1137,7 +1143,7 @@
 			font-size: clamp(0.875rem, 1.5vw, 1.05rem);
 			line-height: 1.2em;
 			text-decoration: none;
-			color: var(--bodyTextColorWhite);
+			color: var(--headerColor);
 			position: relative;
 			display: flex;
 			justify-content: center;
@@ -1164,7 +1170,7 @@
 			}
 
 			&.cs-active {
-				color: var(--primaryLight);
+				color: #BF9E32;
 			}
 		}
 
@@ -1198,6 +1204,42 @@
 				height: 100%;
 				width: 100%;
 				object-fit: cover;
+			}
+		}
+	}
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0px) {
+	body.dark-mode {
+		#banner-310 {
+			background: linear-gradient(
+			to bottom,
+				#3A2F22 0%,   
+				#2E251D 35%,  
+				#251F1A 80%   
+			);
+			
+			.cs-int-title {
+				color: var(--bodyTextColorWhite);
+			}
+
+			.cs-link {
+				color: var(--bodyTextColorWhite);
+
+				&.cs-active {
+					color: var(--primaryLight);
+				}
+
+				&:after {
+					background: url("/assets/svgs/chevron-dark.svg");
+				}
+			}
+
+			.cs-background {
+				&:before {
+					background: var(--bodyTextColorWhite);
+				}
 			}
 		}
 	}
