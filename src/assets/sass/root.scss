@@ -60,6 +60,10 @@
 		padding: 0;
 	}
 
+	span, button {
+		font-family: inherit;
+	}
+
 	.cs-topper {
 		font-size: var(--topperFontSize);
 		line-height: 1.2em;
