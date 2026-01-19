@@ -125,6 +125,11 @@
             /* 45px - 54px */
             height: clamp(2.8125rem, 3vw, 3.375rem);
             width: auto;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            /* If seams are still a problem, try:
+            transform: rotate(135deg) translateZ(0);
+            */
         }
 
         .cs-h3 {
@@ -145,6 +150,10 @@
             margin: 0;
             color: var(--bodyTextColor);
             transition: color 0.3s;
+        }
+
+        .cs-text {
+            margin-bottom: calc(16 / 16 * 1rem);
         }
     }
 }
@@ -754,7 +763,7 @@
 
         .cs-item-text {
             /* 14px - 16px */
-            font-size: clamp(0.875rem, 1.6vw, 1rem);
+            font-size: clamp(0.875rem, 1.6vw, 1.1rem);
             line-height: 1.5em;
             margin: 0;
             max-width: calc(300 / 16 * 1rem);
@@ -845,5 +854,98 @@
         }
     }
 }
+
+/*-- -------------------------- -->
+<---            CTA             -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #cta-51 {
+        padding: var(--sectionPadding);
+        position: relative;
+
+        .cs-container {
+            width: 100%;
+            max-width: calc(1280 / 16 * 1rem);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 48px - 64px */
+            gap: clamp(3rem, 6vw, 4rem);
+        }
+
+        .cs-content {
+            /* set text align to left if content needs to be left aligned */
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            /* centers content horizontally, set to flex-start to left align */
+            align-items: center;
+        }
+
+        .cs-title {
+            color: var(--headerColor);
+        }
+
+        .cs-text {
+            margin-bottom: calc(16 / 16 * 1rem);
+            color: var(--bodyTextColor);
+            &:last-of-type {
+                margin-bottom: calc(32 / 16 * 1rem);
+            }
+        }
+
+        .cs-picture {
+            height: 100%;
+            width: 100%;
+            display: block;
+            position: absolute;
+            z-index: -1;
+            top: 0;
+            left: 0;
+            z-index: -1;
+
+            &:before {
+                /* black color overlay */
+                content: "";
+                position: absolute;
+                display: block;
+                height: 100%;
+                width: 100%;
+                background: #000;
+                opacity: 0.8;
+                top: 0;
+                left: 0;
+                z-index: 1;
+            }
+
+            img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #cta-51 {
+            .cs-title,
+            .cs-text {
+                color: var(--bodyTextColorWhite);
+            }
+        }
+    }
+}
+
+                                
                                 
                                 
