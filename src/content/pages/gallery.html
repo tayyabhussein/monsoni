@@ -1,0 +1,123 @@
+---
+title: "Gallery | Code Stitch Web Designs"
+description: "Meta description for the page"
+permalink: "/gallery/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/gallery.css">
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <span class="cs-int-title">Gallery</span>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Portfolio</a>
+                <a href="/gallery/" class="cs-link cs-active">Gallery</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--        Logos, Graphic Design, & Branding     -->
+    <!-- ============================================ -->
+
+    <section id="gallery">
+        <div class="cs-container">
+            <!-- Center Text-->
+            <div class="cs-content">
+                <h2 class="cs-title">Logos, Graphic Design, & Branding</h2>
+                <p class="cs-text">If a picture paints a thousand words, then investing in custom photography and graphic design can make your website look beautiful, genuine, and truly unique to your brand.</p>
+            </div>
+            <div class="cs-image-group">
+                <!-- Row 1-->
+                <div class="cs-row cs-row-1">
+                    <!-- To add more images, copy and paste this row's picture tags here in order from cs-picture-1 to cs-picture-3 and they will maintain the same layout-->
+                    <a href="/assets/images/portfolio/astronaut.jpg" data-lightbox="gallery" data-image-alt="astronaut" tabindex="0">
+                        <picture class="cs-picture cs-picture1">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/astronaut.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/astronaut.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/astronaut.jpg" alt="astronaut" loading="lazy" width="420" height="567">
+                        </picture>
+                    </a>
+                    <a href="/assets/images/portfolio/chain1.jpg" data-lightbox="gallery" data-image-alt="chain" tabindex="0">
+                        <picture class="cs-picture cs-picture2">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/chain1.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/chain1.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/chain1.jpg" alt="chain" loading="lazy" width="420" height="629">
+                        </picture>
+                    </a>
+                    <a href="/assets/images/portfolio/chain2.jpg" data-lightbox="gallery" data-image-alt="chain" tabindex="0">
+                        <picture class="cs-picture cs-picture3">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/chain2.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/chain2.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/chain2.jpg" alt="chain" loading="lazy" width="420" height="512">
+                        </picture>
+                    </a>
+                </div>
+                <!-- Row 2 -->
+                <div class="cs-row cs-row-2">
+                    <!-- To add more images, copy and paste this row's picture tags here in order from cs-picture-1 to cs-picture-3 and they will maintain the same layout-->
+                    <a href="/assets/images/portfolio/bewise.jpg" data-lightbox="gallery" data-image-alt="quote" tabindex="0">
+                        <picture class="cs-picture cs-picture1">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/bewise.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/bewise.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/bewise.jpg" alt="quote" loading="lazy" width="420" height="492">
+                        </picture>
+                    </a>
+                    <a href="/assets/images/portfolio/butterfly.jpg" data-lightbox="gallery" data-image-alt="butterfly" tabindex="0">
+                        <picture class="cs-picture cs-picture2">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/butterfly-m.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/butterfly.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/butterfly.jpg" alt="butterfly" loading="lazy" width="420" height="517">
+                        </picture>
+                    </a>
+                    <a href="/assets/images/portfolio/smiley1.jpg" data-lightbox="gallery" data-image-alt="smiley" tabindex="0">
+                        <picture class="cs-picture cs-picture3">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/smiley1-m.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/smiley1.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/smiley1.jpg" alt="smiley" loading="lazy" width="420" height="629">
+                        </picture>
+                    </a>
+                </div>
+                <!-- Row 3 -->
+                <div class="cs-row cs-row-3">
+                    <!-- To add more images, copy and paste this row's picture tags here in order from cs-picture-1 to cs-picture-3 and they will maintain the same layout-->
+                    <a href="/assets/images/portfolio/cat.jpg" data-lightbox="gallery" data-image-alt="cat" tabindex="0">
+                        <picture class="cs-picture cs-picture1">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/cat.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/cat.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/cat.jpg" alt="cat" loading="lazy" width="420" height="625">
+                        </picture>
+                    </a>
+                    <a href="/assets/images/portfolio/rap.jpg" data-lightbox="gallery" data-image-alt="rap" tabindex="0">
+                        <picture class="cs-picture cs-picture2">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/rap-m.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/rap.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/rap.jpg" alt="rap" loading="lazy" width="420" height="452">
+                        </picture>
+                    </a>
+                    <a href="/assets/images/portfolio/smiley2.jpg" data-lightbox="gallery" data-image-alt="smiley" tabindex="0">
+                        <picture class="cs-picture cs-picture3">
+                            <source media="(max-width: 600px)" srcset="/assets/images/portfolio/smiley2-m.jpg">
+                            <source media="(min-width: 601px)" srcset="/assets/images/portfolio/smiley2.jpg">
+                            <img decoding="async" src="/assets/images/portfolio/smiley2.jpg" alt="smiley" loading="lazy" width="420" height="629">
+                        </picture>
+                    </a>
+                </div>
+            </div>
+            <a href="/gallery" class="cs-button-solid">Discuss Your Project</a>
+        </div>
+    </section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

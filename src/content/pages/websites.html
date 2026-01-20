@@ -1,0 +1,96 @@
+---
+title: "Websites | Code Stitch Web Designs"
+description: "Meta description for the page"
+permalink: "/websites/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/websites.css">
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <span class="cs-int-title">Websites</span>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Portfolio</a>
+                <a href="/websites/" class="cs-link cs-active">Websites</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--                Web Portfolio                 -->
+    <!-- ============================================ -->
+
+    <section id="meet-team-547">
+        <div class="cs-container">
+            <div class="cs-content">
+                <h2 class="cs-title">Built By Us.</h2>
+                <p class="cs-text">
+                    We work closely with each client to design websites and automation systems that are fast, focused, and practical. Every project starts with strong foundations and is designed to support real business goals — not trends.
+                </p>
+            </div>
+            <ul class="cs-card-group">
+                <li class="cs-item">
+                    <a class="cs-link" href="https://gogeekhala.co.uk/en/" target="_blank" rel="noopener noreferrer">
+                        <picture class="cs-picture">
+                            <!--Mobile Image-->
+                            <source media="(max-width: 600px)" srcset="/assets/images/website1-m.webp">
+                            <!--Tablet and up Image-->
+                            <source media="(min-width: 601px)" srcset="/assets/images/website1.png">
+                            <img loading="lazy" decoding="async" src="/assets/images/website1.png" alt="website sample" width="778" height="400">
+                        </picture>
+                        <div class="cs-flex-group">
+                            <span class="cs-name">Gogee Khala</span>
+                            <span class="cs-desc">An Indian food website that stands out with translations available in both English and Urdu.</span>
+                            <span class="cs-button-solid">View Website</span>
+                        </div>
+                    </a>
+                </li>
+                <li class="cs-item">
+                    <a class="cs-link" href="http://giulianistore.netlify.app/" target="_blank" rel="noopener noreferrer">
+                        <picture class="cs-picture">
+                            <!--Mobile Image-->
+                            <source media="(max-width: 600px)" srcset="/assets/images/website2-m.webp">
+                            <!--Tablet and up Image-->
+                            <source media="(min-width: 601px)" srcset="/assets/images/website2.png">
+                            <img loading="lazy" decoding="async" src="/assets/images/website2.png" alt="website sample" width="778" height="400">
+                        </picture>
+                        <div class="cs-flex-group">
+                            <span class="cs-name">Giuliani</span>
+                            <span class="cs-desc">A highly customised website for smart shoes, featuring unique animations.</span>
+                            <span class="cs-button-solid">View Website</span>
+                        </div>
+                    </a>
+                </li>
+                <li class="cs-item">
+                    <a class="cs-link" href="https://fluego.co.uk/" target="_blank" rel="noopener noreferrer">
+                        <picture class="cs-picture">
+                            <!--Mobile Image-->
+                            <source media="(max-width: 600px)" srcset="/assets/images/website3-m.webp">
+                            <!--Tablet and up Image-->
+                            <source media="(min-width: 601px)" srcset="/assets/images/website3.png">
+                            <img loading="lazy" decoding="async" src="/assets/images/website3.png" alt="website sample" width="778" height="400">
+                        </picture>
+                        <div class="cs-flex-group">
+                            <span class="cs-name">Fluego</span>
+                            <span class="cs-desc">One of our best works showcasing exceptional design and functionality.</span>
+                            <span class="cs-button-solid">View Website</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

@@ -1,0 +1,160 @@
+/*-- -------------------------- -->
+<---       Web Portfolio        -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #meet-team-547 {
+        padding: var(--sectionPadding);
+
+        .cs-container {
+            width: 100%;
+            /* changes to 1280px at desktop */
+            max-width: calc(496 / 16 * 1rem);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 48px - 64px */
+            gap: clamp(3rem, 6vw, 4rem);
+        }
+
+        .cs-content {
+            /* set text aling to left if content needs to be left aligned */
+            text-align: center;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            /* centers content horizontally, set to flex-start to left align */
+            align-items: center;
+        }
+
+        .cs-card-group {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* 16px - 20px */
+            gap: clamp(1rem, 7.9vw, 3.5rem);
+        }
+
+        .cs-item {
+            /* changed to left at desktop */
+            text-align: center;
+            list-style: none;
+            width: 100%;
+            max-width: calc(522 / 16 * 1rem);
+            margin: 0;
+            padding: 0;
+            &:hover {
+                .cs-picture {
+                    img {
+                        transform: scale(1.1);
+                    }
+                }
+            }
+        }
+
+        .cs-picture {
+            width: 100%;
+            height: auto;
+            /* height divided by width, changed at desktop */
+            aspect-ratio: 1.9371428571;
+            /* clips image tag from overflowing on hover */
+            display: block;
+            position: relative;
+
+            img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 100%;
+                width: 100%;
+                object-fit: contain;
+                /* places top of the image at the top of the box */
+                object-position: top;
+                transition: transform 0.6s;
+                filter: drop-shadow(10px 10px 3px rgba(0, 0, 0, 0.4));
+            }
+        }
+
+        .cs-flex-group {
+            width: 100%;
+            /* 40px - 48px top and bottom */
+            /* 28px - 48px top and bottom */
+            padding: clamp(2.5rem, 7vw, 3rem) clamp(1.75rem, 7vw, 3rem);
+            /* prevents padding from affect height and width */
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cs-name {
+            /* 20px - 25px */
+            font-size: clamp(1.25rem, 2vw, 1.5625rem);
+            line-height: 1.2em;
+            font-weight: 700;
+            text-align: inherit;
+            margin: 0 0 calc(8 / 16 * 1rem) 0;
+            color: var(--headerColor);
+            display: block;
+        }
+
+        .cs-desc {
+            /* 16px - 20px */
+            font-size: var(--bodyFontSize);
+            line-height: 1.5em;
+            font-weight: 400;
+            text-align: center;
+            margin: 0 0 calc(24 / 16 * 1rem) 0;
+            color: var(--bodyTextColor);
+            display: block;
+        }
+
+        .cs-link {
+            text-decoration: none;
+        }
+    }
+}
+
+/* Small Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+    #meet-team-547 {
+        .cs-container {
+            max-width: calc(1280 / 16 * 1rem);
+        }
+
+        .cs-card-group {
+            flex-direction: row;
+            align-items: stretch;
+        }
+
+        .cs-picture {
+            /* width divided by height */
+            aspect-ratio: 1.9162162162;
+        }
+
+        .cs-flex-group {
+            align-items: flex-start;
+        }
+
+        .cs-desc {
+            text-align: left;
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #meet-team-547 {
+            .cs-name,
+            .cs-desc {
+                color: var(--bodyTextColorWhite);
+            }
+        }
+    }
+}
