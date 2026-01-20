@@ -1292,7 +1292,7 @@
 
 		.cs-button-solid {
 			color: var(--bodyTextColorWhite);
-			background-color: #1a1a1a;
+			background-color: var(--headerColor);
 
 			// make the hover overlay gold instead of black
 			&:before {
@@ -1347,6 +1347,10 @@
 			.cs-button-solid {
 				color: var(--headerColor);
 				background-color: var(--primary);
+
+				&:before {
+					background-color: var(--headerColor);
+				}
 
 				&:hover {
 					color: var(--bodyTextColorWhite);
