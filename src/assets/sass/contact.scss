@@ -85,46 +85,6 @@
             }
         }
 
-        .cs-button-solid {
-            font-size: calc(16 / 16 * 1rem);
-            /* 46px - 56px */
-            line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-            text-decoration: none;
-            font-weight: 700;
-            text-align: center;
-            margin: 0;
-            color: #fff;
-            min-width: calc(150 / 16 * 1rem);
-            padding: 0 calc(24 / 16 * 1rem);
-            background-color: var(--primary);
-            border-radius: calc(4 / 16 * 1rem);
-            display: inline-block;
-            position: relative;
-            z-index: 1;
-            /* prevents padding from adding to the width */
-            box-sizing: border-box;
-
-            &:before {
-                content: "";
-                position: absolute;
-                height: 100%;
-                width: 0%;
-                background: #000;
-                opacity: 1;
-                top: 0;
-                left: 0;
-                z-index: -1;
-                border-radius: calc(4 / 16 * 1rem);
-                transition: width 0.3s;
-            }
-
-            &:hover {
-                &:before {
-                    width: 100%;
-                }
-            }
-        }
-
         .cs-submit {
             width: 100%;
             border: none;
@@ -135,7 +95,7 @@
 
         .cs-right-section {
             width: 100%;
-            height: calc(320 / 16 * 1rem);
+            height: calc(208 / 16 * 1rem);
             /* 24px - 40px top & bottom */
             /* 20px - 40px left & right */
             padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
@@ -157,7 +117,7 @@
             line-height: 1.2em;
             font-weight: 700;
             margin-bottom: calc(8 / 16 * 1rem);
-            color: var(--bodyTextColorWhite);
+            color: var(--headerColor);
             display: block;
         }
 
@@ -166,8 +126,8 @@
             font-size: clamp(1rem, 3vw, 1.25rem);
             line-height: 1.2em;
             text-decoration: none;
-            margin-bottom: calc(20 / 16 * 1rem);
-            color: var(--bodyTextColorWhite);
+            margin-bottom: calc(32 / 16 * 1rem);
+            color: var(--bodyTextColor);
             display: block;
             position: relative;
 
@@ -190,10 +150,6 @@
                 &:before {
                     width: 100%;
                 }
-            }
-
-            &:last-of-type {
-                margin-bottom: 0;
             }
         }
 
@@ -234,6 +190,49 @@
                 /* Makes img tag act as a background image */
                 object-fit: cover;
             }
+        }
+
+        .cs-social {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .cs-li {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cs-social-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: calc(40 / 16 * 1rem);
+            height: calc(40 / 16 * 1rem);
+            border: 1px solid var(--secondary);
+            border-radius: 50%;
+            transition:
+                background-color 0.3s,
+                transform 0.3s;
+            &:hover {
+                background-color: var(--secondary);
+                transform: translateY(-0.25rem);
+
+                .cs-icon {
+                    /* turn icon white */
+                    filter: grayscale(1) brightness(1000%);
+                }
+            }
+        }
+
+        .cs-icon {
+            width: auto;
+            height: calc(15 / 16 * 1rem);
         }
     }
 }
@@ -284,7 +283,7 @@
 
         .cs-right-section {
             /* changes to 578px at 1300px wide */
-            height: calc(686 / 16 * 1rem);
+            height: calc(402 / 16 * 1rem);
             width: 40vw;
             max-width: calc(542 / 16 * 1rem);
             /* prevents flexbox from squishing it */
@@ -319,9 +318,7 @@
             }
         }
 
-        .cs-right-section {
-            height: calc(578 / 16 * 1rem);
-        }
+        
     }
 }
 
