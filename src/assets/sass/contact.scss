@@ -126,7 +126,6 @@
             font-size: clamp(1rem, 3vw, 1.25rem);
             line-height: 1.2em;
             text-decoration: none;
-            margin-bottom: calc(32 / 16 * 1rem);
             color: var(--bodyTextColor);
             display: block;
             position: relative;
@@ -234,6 +233,12 @@
             width: auto;
             height: calc(15 / 16 * 1rem);
         }
+
+        .border-group {
+        padding-left: 1.25rem;
+        margin-bottom: 2rem;
+        border-left: 0.25rem solid var(--primary);
+    }
     }
 }
 
@@ -283,7 +288,7 @@
 
         .cs-right-section {
             /* changes to 578px at 1300px wide */
-            height: calc(402 / 16 * 1rem);
+            height: calc(416 / 16 * 1rem);
             width: 40vw;
             max-width: calc(542 / 16 * 1rem);
             /* prevents flexbox from squishing it */
@@ -327,7 +332,9 @@
     body.dark-mode {
         #cs-contact-265 {
             .cs-text,
-            .cs-title {
+            .cs-title,
+            .cs-header,
+            .cs-link {
                 color: var(--bodyTextColorWhite);
             }
 
