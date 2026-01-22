@@ -1,0 +1,90 @@
+/*-- -------------------------- -->
+<---       Terms of Service     -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #terms-of-service {
+        padding: var(--sectionPadding);
+
+        .cs-container {
+            width: 100%;
+            max-width: calc(1280 / 16 * 1rem);
+            margin: auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cs-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .cs-title {
+            margin-bottom: calc(12 / 16 * 1rem);
+        }
+
+        .cs-updated {
+            font-size: calc(14 / 16 * 1rem);
+            opacity: 0.7;
+            margin-bottom: calc(32 / 16 * 1rem);
+        }
+
+        .cs-heading {
+            font-size: calc(20 / 16 * 1rem);
+            line-height: 1.3em;
+            font-weight: 600;
+            margin: calc(40 / 16 * 1rem) 0 calc(12 / 16 * 1rem);
+            color: var(--headerColor);
+        }
+
+        .cs-text {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            line-height: 1.6em;
+            margin: 0 0 calc(20 / 16 * 1rem) 0;
+            color: var(--bodyTextColor);
+            max-width: 100%;
+        }
+
+        .cs-list {
+            margin: 0 0 calc(24 / 16 * 1rem) 0;
+            padding-left: calc(20 / 16 * 1rem);
+            display: flex;
+            flex-direction: column;
+            gap: calc(12 / 16 * 1rem);
+
+            li {
+                font-size: clamp(1rem, 2vw, 1.25rem);
+                line-height: 1.6em;
+                color: var(--bodyTextColor);
+                list-style: disc;
+            }
+        }
+
+        a {
+            font-size: var(--bodyFontSize);
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #terms-of-service {
+            .cs-title,
+            .cs-heading,
+            .cs-text,
+            .cs-updated,
+            .cs-list li {
+                color: var(--bodyTextColorWhite);
+            }
+
+            .cs-updated {
+                opacity: 0.6;
+            }
+        }
+    }
+}

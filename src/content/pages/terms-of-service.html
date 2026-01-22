@@ -1,0 +1,122 @@
+---
+title: "Terms of Service | Code Stitch Web Designs"
+description: "Meta description for the page"
+permalink: "/terms-of-service/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 482, height: 536 }) | avif %}"/>
+    <link rel="stylesheet" href="/assets/css/terms-of-service.css">
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <span class="cs-int-title">Terms of Service.</span>
+            <div class="cs-breadcrumbs">
+                <a href="/" class="cs-link">Home</a>
+                <a href="/terms-of-service/" class="cs-link cs-active">Terms of Service</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--              Terms of Service                -->
+    <!-- ============================================ -->
+
+    <section id="terms-of-service">
+        <div class="cs-container">
+            <article class="cs-content">
+                <h2 class="cs-title">Terms of Service.</h2>
+                <p class="cs-text cs-updated">Last updated: January 22, 2026</p>
+
+                <h3 class="cs-heading">Agreement to Our Legal Terms</h3>
+                <p class="cs-text">
+                    Monsoni Ltd (“Monsoni”, “we”, “us”, or “our”) operates this website and related services.
+                    By accessing or using our services, you agree to be bound by these Terms of Service.
+                    If you do not agree, you must not use the services.
+                </p>
+
+                <h3 class="cs-heading">Our Services</h3>
+                <p class="cs-text">
+                    The services provided by Monsoni are for general informational purposes only and are not
+                    intended as legal, financial, or professional advice. Users accessing the site from outside
+                    the UK are responsible for compliance with local laws.
+                </p>
+
+                <h3 class="cs-heading">Intellectual Property</h3>
+                <p class="cs-text">
+                    All content on this website, including text, code, layouts, branding, and visual assets,
+                    is owned by or licensed to Monsoni and protected under applicable intellectual property laws.
+                    Content may not be reproduced or redistributed without prior written permission.
+                </p>
+
+                <h3 class="cs-heading">User Responsibilities</h3>
+                <p class="cs-text">
+                    By using the services, you confirm that you are at least 18 years old and will not use the
+                    site for unlawful or unauthorised purposes. Providing false or misleading information may
+                    result in restricted access.
+                </p>
+
+                <h3 class="cs-heading">Prohibited Use</h3>
+                <ul class="cs-list">
+                    <li>Scraping, harvesting, or extracting data</li>
+                    <li>Interfering with site security or functionality</li>
+                    <li>Uploading malicious or harmful material</li>
+                    <li>Using the services to mislead or defraud</li>
+                </ul>
+
+                <h3 class="cs-heading">Third-Party Links</h3>
+                <p class="cs-text">
+                    This site may include links to third-party websites. Monsoni does not control or endorse
+                    third-party content and is not responsible for their policies or practices.
+                </p>
+
+                <h3 class="cs-heading">Limitation of Liability</h3>
+                <p class="cs-text">
+                    To the fullest extent permitted by law, Monsoni shall not be liable for indirect, incidental,
+                    or consequential damages arising from your use of the services.
+                </p>
+
+                <h3 class="cs-heading">Governing Law</h3>
+                <p class="cs-text">
+                    These Terms are governed by and interpreted in accordance with the laws of England and Wales.
+                    Any disputes shall fall under the exclusive jurisdiction of its courts.
+                </p>
+
+                <h3 class="cs-heading">Contact</h3>
+                <p class="cs-text">
+                    For questions regarding these Terms, please contact us via our website or email us at
+                    <strong><a href="mailto:{{client.email}}">{{client.email}}</a></strong>.
+                </p>
+            </article>
+        </div>
+    </section>
+
+                                
+
+
+
+
+    <script>
+        const faqItems = Array.from(document.querySelectorAll('.cs-faq-item'));
+        for (const item of faqItems) {
+            const onClick = () => {
+            item.classList.toggle('active')
+        }
+        item.addEventListener('click', onClick)
+        }
+    </script>                        
+
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}
