@@ -223,8 +223,7 @@
                 transform: translateY(-0.25rem);
 
                 .cs-icon {
-                    /* turn icon white */
-                    filter: grayscale(1) brightness(1000%);
+                    filter: grayscale(1) brightness(0);
                 }
             }
         }
@@ -360,6 +359,17 @@
                     opacity: 0.5;
                 }
             }
+
+            
+        .cs-social-link {
+            
+            &:hover {
+
+                .cs-icon {
+                    filter: grayscale(1) brightness(1000%);
+                }
+            }
+        }
         }
     }
 }

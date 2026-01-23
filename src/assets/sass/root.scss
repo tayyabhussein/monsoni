@@ -471,7 +471,7 @@
 		}
 
 		.cs-logo {
-			width: 40%;
+			width: 31%;
 			max-width: calc(146 / 16 * 1rem);
 			height: 100%;
 			margin: 0 auto 0 0;
@@ -684,6 +684,10 @@
 				/* makes it white */
 				filter: grayscale(1) brightness(1000%);
 			}
+
+			.cs-logo img {
+      			filter: brightness(0) invert(1);
+    		}
 
 			.cs-line {
 				background-color: #fff;
@@ -994,7 +998,7 @@
 		}
 
 		.cs-logo {
-			width: 18.4%;
+			width: 12%;
 			max-width: calc(350 / 16 * 1rem);
 			height: calc(65 / 16 * 1rem);
 			/* margin-right auto pushes everything away from it to the right */
@@ -1080,6 +1084,10 @@
 				/* makes it turn white */
 				filter: grayscale(1) brightness(1000%);
 			}
+
+			.cs-logo img {
+      			filter: brightness(0) invert(1);
+    		}
 
 			.cs-li-link {
 				color: var(--bodyTextColorWhite);
@@ -1613,7 +1621,7 @@
 
             img {
                 display: block;
-                height: 2rem;
+                height: 1.68rem;
                 width: auto;
             }
         }
@@ -1653,6 +1661,10 @@
                     color: var(--primary);
                 }
             }
+
+			a.cs-social-link {
+        		transition: background-color 0.3s ease;
+    		}
 
             .footer-title {
                 position: relative;
@@ -1707,14 +1719,14 @@
         }
 
         .cs-social-link {
-            width: calc(32 / 16 * 1rem);
-            height: calc(32 / 16 * 1rem);
+            width: calc(35.2 / 16 * 1rem);
+            height: calc(35.2 / 16 * 1rem);
             background-color: var(--border-border-10, #E7E4DA);
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: background-color 0.3s;
+            transition: background-color 0.3s ease; /* CHANGED */
 
             &:hover {
                 background-color: var(--primary);
@@ -1722,7 +1734,7 @@
         }
 
         .cs-social-icon {
-            width: calc(12 / 16 * 1rem);
+            width: calc(15.2 / 16 * 1rem);
             height: auto;
             display: block;
         }
@@ -1782,11 +1794,14 @@
             }
         }
 
+		/* CHANGED: exclude social links so they keep bg transition */
 		.lists a,
 		.cs-bottom-link,
 		.cs-credit-link {
 			transition: color 0.3s ease;
 		}
+
+		
     }
 }
 
@@ -1815,6 +1830,10 @@
         .logo {
             margin-left: 0;
             text-align: left;
+
+			img {
+				height: 2.1rem;
+			}
         }
 
         .left-section p {
@@ -1891,6 +1910,10 @@
 				opacity: 0.9;
 			}
 
+			.logo img {
+				filter: brightness(0) invert(1);
+			}
+
 			.cs-bottom {
 				border-top: 1px solid rgba(var(--primary-rgb), 0.25);
 			}
@@ -1925,13 +1948,19 @@
             /* Social Icons - Dark Mode */
             .cs-social-link {
                 background-color: rgba(255, 255, 255, 0.12);
+				transition: background-color 0.3s ease; /* ADDED */
 
                 &:hover {
                     background-color: var(--primary);
                 }
             }
+
+			.cs-social-icon {
+				filter: brightness(0) invert(1);
+			}
 		}
 	}
 }
+
 
 
