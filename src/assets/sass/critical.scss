@@ -15,6 +15,7 @@
     #sbsr-1217 {
         padding: var(--sectionPadding);
         overflow: hidden;
+        background: var(--zan-hero-mist);
       
         padding-top: 12rem;
 
@@ -184,38 +185,6 @@
             margin-right: 0;
             display: block;
         }
-
-        .cs-number {
-            /* 25px - 39px */
-            font-size: clamp(1.5625rem, 3vw, 2.4375rem);
-            line-height: 1.2em;
-            font-weight: 900;
-            margin: 0;
-            color: var(--bodyTextColorWhite);
-            display: block;
-            z-index: 10;
-        }
-
-        .cs-desc {
-            /* 14px - 16px */
-            font-size: clamp(0.875rem, 1.5vw, 1rem);
-            line-height: 1.5em;
-            text-align: inherit;
-            width: 100%;
-            color: var(--bodyTextColorWhite);
-            position: relative;
-            z-index: 10;
-        }
-
-        .cs-graphic {
-            width: 150%;
-            height: auto;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: -1;
-        }
     }
 }
 
@@ -267,15 +236,13 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #sbsr-1217 {
-            background: var(--dark); 
-            
+        #sbsr-1217 {    
             .cs-button-solid {
                 &:last-of-type {
                     color: var(--bodyTextColorWhite);   
 
                     &:before {
-                        background: var(--accent);
+                        background: var(--accent-glow);
                     }
                 }
             }

@@ -15,7 +15,7 @@
 	:root {
 		--primary: #3EDCFF;
 		--primary-hover: #26C6E6;
-		--primary-rgb: 212, 175, 55;
+		--primary-rgb: 62, 220, 255;
 		--secondary: #7B7DFF;
 		--secondary-hover: #6769E8;
 		--third: #6FFFE9;
@@ -25,9 +25,10 @@
 		--bodyTextColorWhite: #fafbfc;
 
 		/* Dark Mode Styles */
-		--dark: #251f1a; 
-		--medium: #282420;
-		--accent: #46413C;
+		--dark: #070B14;
+		--medium: #0C1322;
+		--accent: #141D2E;
+		--accent-glow: #1B1F44;
 
 		/* 13px - 16px */
 		--topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
@@ -39,6 +40,28 @@
 
 		--headerFont: "Inter Tight", Arial, sans-serif;
 		--bodyFont: "Inter Tight", Arial, sans-serif;
+
+		  /* Gradient Light */
+			--zan-hero: linear-gradient(135deg, #3EDCFF 0%, #7B7DFF 52%, #B9A8FF 100%);
+			--zan-hero-mist: linear-gradient(180deg, #F4F8FB 0%, #E0F9FF 45%, rgba(0,0,0,0) 100%);
+
+			--zan-card-sheen: linear-gradient(135deg, #F4F8FB 0%, #E0F9FF 55%, #ECECFF 100%);
+			--zan-card-edge: linear-gradient(135deg, #EAF1F6 0%, #6FFFE9 55%, #7B7DFF 100%);
+
+			--zan-btn-primary: linear-gradient(135deg, #26C6E6 0%, #3EDCFF 55%, #6FFFE9 100%);
+			--zan-btn-secondary: linear-gradient(135deg, #6769E8 0%, #7B7DFF 55%, #B9A8FF 100%);
+	}
+
+	/* Gradient Dark Mode */
+	body.dark-mode {
+		--zan-hero: linear-gradient(135deg, #3EDCFF 0%, #8B8DFF 52%, #C4B8FF 100%);
+		--zan-hero-mist: linear-gradient(180deg, #070B14 0%, #0C1322 55%, rgba(0,0,0,0) 100%);
+
+		--zan-card-sheen: linear-gradient(135deg, #070B14 0%, #0C1322 55%, #141D2E 100%);
+		--zan-card-edge: linear-gradient(135deg, #141D2E 0%, #0E2A33 55%, #1B1F44 100%);
+
+		--zan-btn-primary: linear-gradient(135deg, #0E2A33 0%, #3EDCFF 55%, #6FFFE9 100%);
+		--zan-btn-secondary: linear-gradient(135deg, #1B1F44 0%, #8B8DFF 55%, #C4B8FF 100%);
 	}
 
 	html,
