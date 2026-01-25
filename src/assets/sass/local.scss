@@ -503,7 +503,7 @@
             }
 
             .cs-topper {
-                color: var(--primaryLight);
+                color: var(--primary);
             }
 
             .cs-title,
@@ -714,7 +714,7 @@
             width: calc(36 / 16 * 1rem);
             height: calc(36 / 16 * 1rem);
             border-radius: 50%;
-            background-color: var(--primaryLight);
+            background-color: var(--primary);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1059,7 +1059,7 @@
             background: var(--dark);
 
             .cs-topper {
-                color: var(--primaryLight);
+                color: var(--primary);
             }
 
             .cs-picture {
@@ -1120,7 +1120,7 @@
         }
 
         .cs-topper {
-            color: var(--secondary);
+            color: var(--primary-hover);
         }
 
         .cs-card-group {
@@ -1389,7 +1389,7 @@
     body.dark-mode {
         #blog-1347 {
             .cs-topper {
-                color: var(--primaryLight);
+                color: var(--primary);
             }
             .cs-title,
             .cs-text,
@@ -1720,7 +1720,7 @@
             }
 
             .cs-desc {
-                color: var(--primaryLight);
+                color: var(--primary);
             }
         }
     }
