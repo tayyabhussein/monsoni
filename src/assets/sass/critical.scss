@@ -11,24 +11,11 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    @keyframes gradientMove {
-        0% {
-            background-position: 0% 50%;
-        }
-        50% {
-            background-position: 100% 50%;
-        }
-        100% {
-            background-position: 0% 50%;
-        }
-    }
     
     #sbsr-1217 {
         padding: var(--sectionPadding);
         overflow: hidden;
-        background: linear-gradient(135deg, #EAD79B, #ffffff, #EAD79B);
-        background-size: 200% 200%;
-        animation: gradientMove 10s ease-in-out infinite;
+        background: linear-gradient(180deg, #F0F9FF 0%, #F4F7FD 100%);
         padding-top: 12rem;
 
         .cs-container {
@@ -83,7 +70,6 @@
             margin: 0;
             min-width: calc(150 / 16 * 1rem);
             padding: 0 calc(24 / 16 * 1rem);
-            background-color: var(--primary);
             display: inline-block;
             position: relative;
             z-index: 1;
@@ -92,7 +78,7 @@
             transition: color 0.3s;
 
             &:hover {
-                color: #fff;
+                
                 &:before {
                     width: 100%;
                 }
@@ -101,7 +87,11 @@
             // secondary outline button (second hero button)
             &:last-of-type {
                 background-color: transparent;
-                border: 2px solid var(--primary);     
+                border: 2px solid var(--primary);   
+                
+                &:before {
+                    background: var(--third);
+                }
             }
         }
 

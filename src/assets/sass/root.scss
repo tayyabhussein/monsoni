@@ -13,13 +13,14 @@
 @media only screen and (min-width: 0px) {
 	/* All elements in the library derive their variables and base styles from this central sheet, simplifying site-wide edits. For instance, if you want to modify how your h2's appear across the site, you just update it once in the global styles, and the changes apply everywhere. */
 	:root {
-		--primary: #d4af37;
-		--primaryLight: #ffba43;
+		--primary: #F5A623;
+		--primaryLight: #F5A623;
 		--primary-rgb: 212, 175, 55;
-		--secondary: #ffba43;
+		--secondary: #06B6D4;
 		--secondaryLight: #ffba43;
-		--headerColor: #1a1a1a;
-		--bodyTextColor: #4e4b66;
+		--third: #FFF4D6;
+		--headerColor: #1E1B2E;
+		--bodyTextColor: #475569;
 		--bodyTextColorWhite: #fafbfc;
 
 		/* Dark Mode Styles */
@@ -48,7 +49,7 @@
 		font-size: 100%;
 		transition: background-color 0.3s;
 		color: var(--bodyTextColor);
-		background: #FBF8ED;
+		background: #F4F7FD;
 	}
 
 	*,
@@ -131,7 +132,7 @@
 		text-align: center;
 
 		&:hover {
-			color: #fff;
+			color: var(--headerColor);
 
 			&:before {
 				width: 100%;
@@ -146,7 +147,7 @@
 			content: "";
 			opacity: 1;
 			display: block;
-			background-color: var(--headerColor);
+			background-color: var(--secondary);
 			height: 100%;
 
 			//Transition properties
@@ -1041,7 +1042,7 @@
 			line-height: 1.5em;
 			text-decoration: none;
 			margin: 0;
-			color: #121212;
+			color: var(--headerColor);
 			font-weight: 500;
 			display: block;
 			position: relative;
