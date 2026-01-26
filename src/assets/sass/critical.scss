@@ -15,9 +15,23 @@
     #sbsr-1217 {
         padding: var(--sectionPadding);
         overflow: hidden;
-        background: var(--zan-hero-mist);
-      
+        background: var(--zan-hero-mist);      
         padding-top: 12rem;
+
+          &::after {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(
+            circle at 70% 65%,
+            #B9A8FF 0%,
+            #7B7DFF 22%,
+            transparent 55%
+            );
+            opacity: 0.12; // keep subtle (0.08–0.16 sweet spot)
+            pointer-events: none;
+            z-index: 0;
+        }
 
         .cs-container {
             width: 100%;
@@ -82,16 +96,6 @@
                 
                 &:before {
                     width: 100%;
-                }
-            }
-
-            // secondary outline button (second hero button)
-            &:last-of-type {
-                background-color: transparent;
-                border: 2px solid var(--primary);   
-                
-                &:before {
-                    background: var(--third);
                 }
             }
         }
@@ -233,21 +237,5 @@
     }
 }
 
-/* Dark Mode */
-@media only screen and (min-width: 0rem) {
-    body.dark-mode {
-        #sbsr-1217 {    
-            .cs-button-solid {
-                &:last-of-type {
-                    color: var(--bodyTextColorWhite);   
-
-                    &:before {
-                        background: var(--accent-glow);
-                    }
-                }
-            }
-        }
-    }
-}
 
                                 
