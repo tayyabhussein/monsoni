@@ -13,12 +13,13 @@
 @media only screen and (min-width: 0rem) {
     
     #sbsr-1217 {
+        position: relative;
         padding: var(--sectionPadding);
         overflow: hidden;
         background: var(--zan-hero-mist);      
         padding-top: 12rem;
 
-          &::after {
+           &::after {
             content: "";
             position: absolute;
             inset: -20%;
@@ -236,6 +237,3 @@
         }
     }
 }
-
-
-                                
