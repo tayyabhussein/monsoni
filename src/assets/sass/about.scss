@@ -219,7 +219,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
   #sbs-r {
-    background: #fff;
+    background: linear-gradient(
+            180deg,
+            #F4F8FB 0%,
+            #ECF7FF 45%,
+            #F6FBFF 100%
+            );
     padding: var(--sectionPadding);
 
     .cs-container {
@@ -607,7 +612,12 @@
 @media only screen and (min-width: 0rem) {
     #RPsbs-313,
     #RPsbsr-313 {
-        background: #fff;
+        background: linear-gradient(
+            180deg,
+            #F4F8FB 0%,
+            #ECF7FF 45%,
+            #F6FBFF 100%
+            );
         padding: var(--sectionPadding);
 
         .cs-container {
@@ -707,8 +717,8 @@
                 left: 0;
                 height: 100%;
                 width: 100%;
-                /* makes image act like a background image */
-                object-fit: contain;
+                object-fit: cover;
+                border-radius: 1.5rem;
             }
         }
 
@@ -801,26 +811,6 @@
             color: var(--bodyTextColor);
         }
     }
-
-    #RPsbs-313 {
-        .cs-picture {
-            border: 5px solid #c9b88a;
-
-            img {
-                padding: 45px;
-                padding-top: 25px;
-            }
-        }
-    }
-
-    #RPsbsr-313 {
-        .cs-picture {
-            img {
-                border-radius: 1.5rem;
-                object-fit: cover;
-            }
-        }
-    }
 }
 
 /* Desktop - 1024px */
@@ -848,14 +838,6 @@
 
             img {
                 object-fit: cover; 
-            }
-        }
-    }
-
-    #RPsbs-313 {
-        .cs-picture {
-            img {
-                padding: 30px;
             }
         }
     }

@@ -16,6 +16,8 @@
 		--primary: #3EDCFF;
 		--primary-hover: #26C6E6;
 		--primary-rgb: 62, 220, 255;
+		--pearl: #EAF1F6;
+		--teal: #43C8A3;
 		--secondary: #7B7DFF;
 		--secondary-hover: #6769E8;
 		--third: #6FFFE9;
@@ -52,7 +54,7 @@
 			--zan-btn-secondary: linear-gradient(135deg, #6769E8 0%, #7B7DFF 55%, #B9A8FF 100%);
 	}
 
-	/* Gradient Dark Mode */
+	/* Gradient Dark Overrides */
 	body.dark-mode {
 		--zan-hero: linear-gradient(135deg, #3EDCFF 0%, #8B8DFF 52%, #C4B8FF 100%);
 		--zan-hero-mist: linear-gradient(180deg, #070B14 0%, #0C1322 55%, rgba(0,0,0,0) 100%);
@@ -168,7 +170,7 @@
 				#26C6E6 100%
 			);
 			opacity: 0;
-			transition: opacity 0.25s ease;
+			transition: opacity 0.5s ease;
 		}
 
 		&:hover {
@@ -485,7 +487,6 @@
 		/* prevents padding and border from affecting height and width */
 		box-sizing: border-box;
 		padding: calc(12 / 16 * 1rem) calc(16 / 16 * 1rem);
-		background-color: #fff;
 		box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 		position: fixed;
 		z-index: 10000;
@@ -597,7 +598,7 @@
 		.cs-line {
 			width: 100%;
 			height: 2px;
-			background-color: #1a1a1a;
+			background-color: var(--headerColor);
 			border-radius: 2px;
 			position: absolute;
 			left: 50%;
@@ -631,7 +632,7 @@
 
 		.cs-ul-wrapper {
 			height: 100vh;
-			background-color: #fff;
+			background: var(--zan-hero-mist);
 			box-shadow: inset rgba(0, 0, 0, 0.2) 0px 8px 24px;
 			opacity: 0;
 			position: absolute;
@@ -709,6 +710,7 @@
 			color: var(--headerColor);
 			display: inline-block;
 			position: relative;
+			
 
 			&:before {
 				/* active state underline */
@@ -752,7 +754,7 @@
     		}
 
 			.cs-line {
-				background-color: #fff;
+				background-color: var(--bodyTextColorWhite);
 			}
 
 			.cs-ul-wrapper {
@@ -849,7 +851,7 @@
 			&.cs-drop-link {
 				/* 14px - 16px */
 				font-size: clamp(0.875rem, 2vw, 1.25rem);
-				color: #fff;
+				color: var(--headerColor);
 			}
 		}
 	}
@@ -1013,7 +1015,7 @@
 
 			.cs-li-link {
 				&.cs-drop-link {
-					background-color: var(--medium);
+					
 
 					&:hover {
 						background-color: var(--light);
@@ -1040,7 +1042,6 @@
 		/* prevents padding and border from affecting height and width */
 		box-sizing: border-box;
 		padding: 0 calc(16 / 16 * 1rem);
-		background-color: #fff;
 		box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 		position: fixed;
 		z-index: 10000;

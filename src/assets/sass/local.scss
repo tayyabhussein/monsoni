@@ -12,6 +12,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #steps-1171 {
+        background: linear-gradient(
+            180deg,
+            #F4F8FB 0%,
+            #ECF7FF 45%,
+            #F6FBFF 100%
+            );
         padding: var(--sectionPadding);
         overflow: hidden;
         position: relative;
@@ -91,8 +97,8 @@
                 background-size: contain;
                 background-position: center;
                 background-repeat: no-repeat;
-                opacity: 1;
-                transform: rotate(135deg);     
+                opacity: 0.65;
+                transform: rotate(135deg);  
                 backface-visibility: hidden;
                 -webkit-backface-visibility: hidden;
                 /* If seams are still a problem, try:
@@ -102,6 +108,12 @@
         }
 
         .cs-picture {
+              background: radial-gradient(
+                circle at 50% 50%,
+                rgba(62, 220, 255, 0.18) 0%,
+                rgba(62, 220, 255, 0.08) 45%,
+                rgba(62, 220, 255, 0) 70%
+            );
             margin-bottom: calc(24 / 16 * 1rem);
             width: calc(88 / 16 * 1rem);
             height: calc(88 / 16 * 1rem);
@@ -136,6 +148,10 @@
             text-align: inherit;
             max-width: calc(342 / 16 * 1rem);
             margin: 0;
+        }
+
+        .arrow {
+            color: #3EDCFF;
         }
     }
 }
@@ -224,7 +240,6 @@
 @media only screen and (min-width: 0rem) {
     #RPsbs-313,
     #RPsbsr-313 {
-        background: #fff;
         padding: var(--sectionPadding);
 
         .cs-container {
@@ -325,7 +340,8 @@
                 height: 100%;
                 width: 100%;
                 /* makes image act like a background image */
-                object-fit: contain;
+                object-fit: cover;
+                border-radius: 1.5rem;
             }
         }
 
@@ -422,26 +438,6 @@
             margin-top: 2rem;
         }
     }
-
-    #RPsbs-313 {
-        .cs-picture {
-            border: 5px solid #c9b88a;
-
-            img {
-                padding: 45px;
-                padding-top: 25px;
-            }
-        }
-    }
-
-    #RPsbsr-313 {
-        .cs-picture {
-            img {
-                border-radius: 1.5rem;
-                object-fit: cover;
-            }
-        }
-    }
 }
 
 /* Desktop - 1024px */
@@ -469,14 +465,6 @@
 
             img {
                 object-fit: cover; 
-            }
-        }
-    }
-
-    #RPsbs-313 {
-        .cs-picture {
-            img {
-                padding: 30px;
             }
         }
     }
@@ -847,7 +835,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #services-1191 {
-        background: #fff;
+        background: linear-gradient(
+            180deg,
+            #F4F8FB 0%,
+            #ECF7FF 45%,
+            #F6FBFF 100%
+            );
         padding: var(--sectionPadding);
         /* prevents padding from affecting height and  */
         box-sizing: border-box;
