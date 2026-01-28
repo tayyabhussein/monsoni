@@ -587,10 +587,7 @@
     position: relative;
     overflow: hidden;
     padding: var(--sectionPadding);
-
-    /* Crystal base */
-    background: var(--bg-main); /* #F4F8FB */
-
+    
     /* Soft Zanarkand atmosphere */
     &::before {
       content: "";
