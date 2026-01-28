@@ -24,6 +24,7 @@
 		--third-hover: #ECECFF;
 		--headerColor: #1B2A3A;
 		--bodyTextColor: #3B4A5C;
+		--text-muted: #7A8A9E;
 		--bodyTextColorWhite: #fafbfc;
 		--bg-main: #F4F8FB;
 		--bg-surface: #EAF1F6;
@@ -357,7 +358,7 @@
 	}
 
 	body.dark-mode {
-		background-color: var(--dark);
+		background: var(--dark);
 
 		p,
 		li,

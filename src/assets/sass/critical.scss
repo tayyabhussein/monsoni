@@ -237,3 +237,12 @@
         }
     }
 }
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #sbsr-1217 {
+            background: var(--dark);
+        }
+    }
+}
