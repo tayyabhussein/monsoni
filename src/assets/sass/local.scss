@@ -12,12 +12,7 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #steps-1171 {
-        background: linear-gradient(
-            180deg,
-            #F4F8FB 0%,
-            #ECF7FF 45%,
-            #F6FBFF 100%
-            );
+
         padding: var(--sectionPadding);
         overflow: hidden;
         position: relative;
@@ -240,6 +235,7 @@
 @media only screen and (min-width: 0rem) {
     #RPsbs-313,
     #RPsbsr-313 {
+      
         padding: var(--sectionPadding);
 
         .cs-container {
@@ -327,26 +323,50 @@
         }
 
         .cs-picture {
-            border-radius: calc(24 / 16 * 1em);
-            /* clips img tag corners */
+            border-radius: 1.75rem;
             overflow: hidden;
             display: block;
             margin: auto;
 
+            // The Zanarkand "glass frame"
+            background: #EAF1F6;
+            border: 1px solid #CFE0EC;
+            box-shadow:
+                0 18px 40px rgba(27, 42, 58, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.75);
+
+            position: relative;
+
+            // Mist overlay to make the screenshot feel "in-world"
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                 background: linear-gradient(
+                    180deg,
+                    rgba(62, 220, 255, 0.06) 0%,
+                    rgba(224, 249, 255, 0.12) 60%,
+                    rgba(244, 248, 251, 0.10) 100%
+                );
+                mix-blend-mode: soft-light;
+            }
+
             img {
                 position: absolute;
-                top: 0;
-                left: 0;
-                height: 100%;
+                inset: 0;
                 width: 100%;
-                /* makes image act like a background image */
-                object-fit: cover;  
-                background: #EAF1F6;
-                border: 1px solid #CFE0EC;
-                box-shadow: 0 18px 40px rgba(27, 42, 58, 0.08);
-                border-radius: 1.5rem;
+                height: 100%;
+                object-fit: cover;
+
+                // makes it feel less "screenshot pasted in"
+                filter:
+                    saturate(0.88)
+                    contrast(0.97)
+                    brightness(0.995);
             }
         }
+
 
         .cs-picture1 {
             width: calc(522 / 16 * 1em);
@@ -485,6 +505,32 @@
         #RPsbsr-313 {
             background: var(--dark);
 
+            .cs-picture {
+                background: #0C1322;
+                border: 1px solid rgba(94, 230, 255, 0.18);
+                box-shadow:
+                    0 18px 50px rgba(0, 0, 0, 0.55),
+                    inset 0 1px 0 rgba(94, 230, 255, 0.10);
+
+                &::after {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(
+                    180deg,
+                    rgba(62, 220, 255, 0.06),
+                    rgba(139, 141, 255, 0.04)
+                    );
+                    pointer-events: none;
+                }
+
+                img {
+                    filter: saturate(0.9) contrast(1.02) brightness(0.92);
+                    background: #0C1322;
+                }
+            }
+
+
             .cs-image-group {
                 &:before,
                 &:after {
@@ -604,7 +650,6 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #RPsbsr-313 {
-            background: var(--dark);
 
             .cs-flex-group {
                 background: var(--medium);
