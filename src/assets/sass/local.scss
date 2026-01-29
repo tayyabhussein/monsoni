@@ -415,23 +415,14 @@
             flex: none;
             position: relative;
             z-index: 1;
-            background: #EAF1F6;
-            border: 1px solid #CFE0EC;
             box-shadow:
                 inset 0 1px 0 rgba(255,255,255,0.8),
                 0 8px 20px rgba(27,42,58,0.06);
-
-            &:before {
-                content: "";
-                width: 100%;
-                height: 100%;
-                background: var(--primary);
-                opacity: 0.1;
-                position: absolute;
-                display: block;
-                top: 0;
-                left: 0;
-            }
+            background: radial-gradient(circle at 50% 50%, rgba(62, 220, 255, 0.18) 0%, rgba(62, 220, 255, 0.08) 45%, rgba(62, 220, 255, 0) 70%);
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--primary);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;            
         }
 
         .cs-li-icon {
@@ -563,11 +554,7 @@
 
             .cs-quote-icon {
                 opacity: 0.2;
-            }
-
-            .cs-li-picture {
-                background: none;
-            }
+            }            
         }
     }
 }
