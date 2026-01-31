@@ -10,6 +10,12 @@
 @media only screen and (min-width: 0rem) {
   #sbs {
     padding: var(--sectionPadding);
+    background: linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 28%,
+            #F4FBFF 100%
+    );
 
     .cs-container {
       display: flex;
@@ -55,8 +61,13 @@
     .cs-picture2 {
       bottom: 0;
       right: 0;
-      background-color: #FBF8ED;
-      border: clamp(0.375em, 1.5vw, 0.75em) solid #FBF8ED;
+      background: linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 28%,
+            #F4FBFF 100%
+      );
+      border: clamp(0.375em, 1.5vw, 0.75em) solid transparent;
       height: calc(400 / 16 * 1em);
       width: calc(414 / 16 * 1em);
     }
@@ -87,37 +98,6 @@
       }
     }
 
-    .cs-flex-group {
-      position: relative;
-      border-radius: calc(16 / 16 * 1rem);
-      background-color: #f7f7f7;
-      padding: clamp(1rem, 3vw, 2rem);
-    }
-
-    .cs-flex-p {
-      margin: 0 0 calc(16 / 16 * 1rem);
-      font-size: clamp(0.875rem, 1.5vw, 1rem);
-      line-height: 1.5em;
-      color: #353535;
-    }
-
-    .cs-name {
-      display: block;
-      margin: 0 0 calc(4 / 16 * 1rem);
-      text-transform: uppercase;
-      font-size: calc(16 / 16 * 1rem);
-      line-height: 1.2em;
-      font-weight: bold;
-      color: var(--headerColor);
-    }
-
-    .cs-job {
-      display: block;
-      font-size: calc(14 / 16 * 1rem);
-      line-height: 1.5em;
-      color: #353535;
-    }
-
     .cs-quote-icon {
       position: absolute;
       bottom: calc(0 / 16 * 1rem);
@@ -127,11 +107,26 @@
     }
 
     .cs-quote {
-      margin: 0 0 calc(48 / 16 * 1rem) 0;
-      padding: clamp(1rem, 3vw, 2rem);
-      background-color: #F3F1E6;
-      border-radius: calc(16 / 16 * 1rem);
-      position: relative;
+        margin: 0 0 calc(36 / 16 * 1rem) 0;
+        padding: clamp(1rem, 3vw, 2rem);
+        border-radius: 1rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(27, 42, 58, 0.08);
+
+      /* subtle sheen */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(62, 220, 255, 0.10) 0%,
+          rgba(123, 125, 255, 0.08) 55%,
+          rgba(185, 168, 255, 0.08) 100%
+        );
+        pointer-events: none;
+      }
     }
 
     .cs-quote-text {
@@ -142,18 +137,62 @@
       display: block;
     }
 
-    .cs-job {
-      font-size: calc(14.1 / 16 * 1rem);
-      line-height: 1.5em;
-      color: #767676;
-      display: block;
-    }
-
     .cs-image-group {
       font-size: min(2.31vw, 0.7em);
       width: calc(631 / 16 * 1em);
       height: calc(636 / 16 * 1em);
       position: relative;
+    }
+
+    /* Quote card (THIS is the big fix) */
+    .cs-flex-group {
+      padding: clamp(1rem, 3vw, 2rem);
+      border-radius: 1rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(27, 42, 58, 0.08);
+
+      /* subtle sheen */
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(62, 220, 255, 0.10) 0%,
+          rgba(123, 125, 255, 0.08) 55%,
+          rgba(185, 168, 255, 0.08) 100%
+        );
+        pointer-events: none;
+      }
+    }
+
+    .cs-flex-p {
+      font-size: calc(23.2 / 16 * 1rem);
+      line-height: 1.5em;
+      margin: 0 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-name {
+      font-size: 1rem;
+      font-weight: bold;
+      line-height: 1.2em;
+      text-transform: uppercase;
+      margin: 0 0 0.25rem;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cs-job {
+      font-size: calc(14.1 / 16 * 1rem);
+      line-height: 1.5em;
+      color: var(--text-muted); 
+      display: block;
+      position: relative;
+      z-index: 1;
     }
   }
 }
@@ -182,6 +221,8 @@
 @media only screen and (min-width: 0rem) {
   body.dark-mode {
     #sbs {
+      background: var(--dark);
+
       .cs-title,
       .cs-text,
       .cs-h3,
@@ -271,10 +312,10 @@
     .cs-picture2 {
       bottom: 0;
       left: 0;
-      background-color: #FFF;
+      background: linear-gradient(180deg, #F4F8FB 0%, #ECF7FF 45%, #F6FBFF 100%);
       height: calc(400 / 16 * 1em);
       width: calc(414 / 16 * 1em);
-      border: clamp(0.375em, 1.5vw, 0.75em) solid #FFF;
+      border: clamp(0.375em, 1.5vw, 0.75em) solid transparent;
     }
 
     .cs-right {
@@ -479,8 +520,8 @@
     .cs-picture2 {
       bottom: 0;
       right: 0;
-      background-color: #FBF8ED;
-      border: clamp(0.375em, 1.5vw, 0.75em) solid #FBF8ED;
+      background: linear-gradient(180deg, #F4F8FB 0%, #ECF7FF 45%, #F6FBFF 100%);
+      border: clamp(0.375em, 1.5vw, 0.75em) solid transparent;
       height: calc(400 / 16 * 1em);
       width: calc(414 / 16 * 1em);
     }
@@ -932,6 +973,7 @@
             #E0F9FF 55%,
             #F4F8FB 100%
         );
+        
         .cs-picture1 {
             left: auto;
             right: 0;

@@ -12,6 +12,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #cs-contact-265 {
+        background: linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 28%,
+            #F4FBFF 100%
+        );
         padding: var(--sectionPadding);
 
         .cs-container {
@@ -330,6 +336,8 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #cs-contact-265 {
+            background: var(--dark);
+
             .cs-text,
             .cs-title,
             .cs-header,

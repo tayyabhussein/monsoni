@@ -5,6 +5,12 @@
 /* Mobile - 360px - Contains hover animation */
 @media only screen and (min-width: 0em) {
     #gallery {
+        background: linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 28%,
+            #F4FBFF 100%
+        );
         /* Centers button */
         text-align: center;
         padding: var(--sectionPadding);
@@ -132,7 +138,7 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #gallery {
-            background-color: var(--dark);
+            background: var(--dark);
         }
     }
 }

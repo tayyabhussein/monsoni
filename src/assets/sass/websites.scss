@@ -5,6 +5,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #meet-team-547 {
+        background: linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 28%,
+            #F4FBFF 100%
+        );
         padding: var(--sectionPadding);
 
         .cs-container {
@@ -82,14 +88,17 @@
 
         .cs-flex-group {
             width: 100%;
-            /* 40px - 48px top and bottom */
-            /* 28px - 48px top and bottom */
             padding: clamp(2.5rem, 7vw, 3rem) clamp(1.75rem, 7vw, 3rem);
-            /* prevents padding from affect height and width */
             box-sizing: border-box;
             display: flex;
             flex-direction: column;
             align-items: center;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(27, 42, 58, 0.1);
+            box-shadow: 0 18px 40px rgba(27, 42, 58, 0.08);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
         }
 
         .cs-name {
@@ -150,11 +159,22 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
+
         #meet-team-547 {
+            background: var(--dark);
+            
             .cs-name,
             .cs-desc {
                 color: var(--bodyTextColorWhite);
             }
+
+            .cs-flex-group {
+                background: rgba(12, 19, 34, 0.58);
+                border: 1px solid rgba(94, 230, 255, 0.12);
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(94, 230, 255, 0.08);
+            }
         }
+
+        
     }
 }
