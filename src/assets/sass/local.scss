@@ -1497,6 +1497,11 @@
     #meet-team-547 {
         padding: var(--sectionPadding);
 
+        background:
+            radial-gradient(900px 520px at 20% 0%, rgba(94, 230, 255, 0.14), transparent 60%),
+            radial-gradient(900px 520px at 82% 18%, rgba(139, 141, 255, 0.10), transparent 64%),
+            linear-gradient(180deg, #F6FBFF 0%, #ECF7FF 45%, #F4F8FB 100%);
+
         .cs-container {
             width: 100%;
             /* changes to 1280px at desktop */
@@ -1538,7 +1543,9 @@
             max-width: calc(522 / 16 * 1rem);
             margin: 0;
             padding: 0;
+
             &:hover {
+                
                 .cs-picture {
                     img {
                         transform: scale(1.1);
@@ -1546,6 +1553,8 @@
                 }
             }
         }
+
+        
 
         .cs-picture {
             width: 100%;
@@ -1580,6 +1589,12 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            border-radius: 1.5rem;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(27, 42, 58, 0.10);
+            box-shadow: 0 18px 40px rgba(27, 42, 58, 0.08);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
         }
 
         .cs-name {
@@ -1640,13 +1655,24 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #meet-team-547 {
+    #meet-team-547 {
+            background: var(--dark);
+
             .cs-name,
             .cs-desc {
                 color: var(--bodyTextColorWhite);
             }
+        
+
+        .cs-flex-group {
+            background: rgba(12, 19, 34, 0.58);
+            border: 1px solid rgba(94, 230, 255, 0.12);
+            box-shadow:
+            0 18px 50px rgba(0, 0, 0, 0.55),
+            inset 0 1px 0 rgba(94, 230, 255, 0.08);        
         }
     }
+}
 }
 
 /*-- -------------------------- -->
@@ -1657,6 +1683,11 @@
 @media only screen and (min-width: 0rem) {
     #reviews-67 {
         padding: var(--sectionPadding);
+
+        background:
+            radial-gradient(900px 520px at 20% 0%, rgba(94, 230, 255, 0.14), transparent 60%),
+            radial-gradient(900px 520px at 84% 18%, rgba(139, 141, 255, 0.10), transparent 64%),
+            linear-gradient(180deg, #F6FBFF 0%, #ECF7FF 45%, #F4F8FB 100%);
 
         .cs-container {
             width: 100%;
@@ -1699,7 +1730,6 @@
             padding: calc(60 / 16 * 1rem) clamp(1rem, 3.2vw, 2rem) 0;
             /* 32px - 40px */
             padding-bottom: clamp(2rem, 5.4vw, 2.5rem);
-            box-shadow: 0px 20px 39px 0px rgba(0, 0, 0, 0.06);
             border-radius: 1.5rem;
             background: #FBF8ED;
             position: relative;
@@ -1709,6 +1739,26 @@
             align-items: center;
             /* Prevents padding from affecting height & width */
             box-sizing: border-box;
+            /* Zanarkand glass card */
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(27, 42, 58, 0.10);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 18px 45px rgba(27, 42, 58, 0.10);
+
+            /* soft highlight */
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                background: linear-gradient(
+                    180deg,
+                    rgba(94, 230, 255, 0.06),
+                    rgba(139, 141, 255, 0.04)
+                );
+                pointer-events: none;
+                opacity: 0.9;
+            }
 
             &:last-of-type {
                 margin-bottom: 0;
@@ -1720,6 +1770,10 @@
             height: calc(80 / 16 * 1rem);
             position: absolute;
             top: calc(-40 / 16 * 1rem);
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.90);
+            box-shadow: 0 12px 26px rgba(27, 42, 58, 0.18);
+            z-index: 2;
         }
 
         .cs-item-text {
@@ -1728,7 +1782,8 @@
             margin: 0 0 calc(20 / 16 * 1rem);
             padding-bottom: calc(20 / 16 * 1rem);
             color: var(--bodyTextColor);
-            border-bottom: 1px solid #E6E3D9;
+            /* divider */
+            border-bottom: 1px solid rgba(27, 42, 58, 0.12);
         }
 
         .cs-info {
@@ -1737,7 +1792,7 @@
             margin: auto 0 0 0;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: space-between;   
         }
 
         .cs-flex-group {
@@ -1758,7 +1813,7 @@
         .cs-desc {
             font-size: calc(14 / 16 * 1rem);
             font-weight: 400;
-            color: #7d799c;
+            color: rgba(27, 42, 58, 0.70);
             display: block;
         }
 
@@ -1783,6 +1838,8 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #reviews-67 {
+            background: var(--dark);
+
             .cs-title,
             .cs-text,
             .cs-item-text,
@@ -1791,7 +1848,24 @@
             }
 
             .cs-item {
-                background: var(--medium);
+                background: rgba(12, 19, 34, 0.58);
+                border: 1px solid rgba(94, 230, 255, 0.12);
+                box-shadow:
+                    0 18px 50px rgba(0, 0, 0, 0.55),
+                    inset 0 1px 0 rgba(94, 230, 255, 0.08);
+
+                &::before {
+                    opacity: 0.65;
+                }
+            }
+
+            .cs-item-img {
+                border-color: rgba(12, 19, 34, 0.90);
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.60);
+            }
+
+            .cs-item-text {
+                border-bottom: 1px solid rgba(94, 230, 255, 0.12);
             }
 
             .cs-desc {
