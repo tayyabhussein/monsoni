@@ -844,7 +844,17 @@
 			margin: 0;
 			box-sizing: border-box;
 			padding: 0 calc(24 / 16 * 1rem) 0 calc(24 / 16 * 1rem);
-			background-color: var(--primary);
+
+			/* Zanarkand glass */
+			background: var(--zan-hero-mist);
+			border: 1px solid rgba(94, 230, 255, 0.18);
+			border-radius: 0.75rem;
+			box-shadow:
+				0 18px 60px rgba(0, 0, 0, 0.35),
+				inset 0 1px 0 rgba(94, 230, 255, 0.10);
+			backdrop-filter: blur(10px);
+			-webkit-backdrop-filter: blur(10px);
+
 			opacity: 0;
 			display: flex;
 			visibility: hidden;
@@ -856,6 +866,21 @@
 			transform: scale(0);
 			transition: padding 0.3s, margin 0.3s, height 0.3s, opacity 0.3s, transform 0.3s, visibility 0.3s;
 			transform-origin: top right;
+			position: relative;
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				background: linear-gradient(
+					180deg,
+					rgba(94, 230, 255, 0.12),
+					rgba(139, 141, 255, 0.06),
+					transparent 70%
+				);
+				opacity: 0.75;
+			}
 		}
 
 		.cs-drop-li {
@@ -919,13 +944,19 @@
 			min-width: calc(200 / 16 * 1rem);
 			margin: 0;
 			padding: 0;
-			background-color: #fff;
-			box-shadow: rgba(149, 157, 165, 0.2) 0px 10px 16px;
+
+			/* Zanarkand glass (light mode) */
+			background: rgba(255, 255, 255, 0.72);
+			border: 1px solid rgba(27, 42, 58, 0.14);
+			border-radius: 0.75rem;
+			box-shadow:
+				0 18px 55px rgba(10, 18, 32, 0.10),
+				inset 0 1px 0 rgba(255, 255, 255, 0.55);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+
 			opacity: 0;
-			border-bottom: 5px solid var(--primary);
 			visibility: hidden;
-			/* if you have 8 or more links in your dropdown nav, uncomment the columns property to make the list into 2 even columns. Change it to 3 or 4 if you need extra columns. Then remove the transition delays on the cs-drop-li so they don't have weird scattered animations */
-			// columns: 2;
 			position: absolute;
 			top: 100%;
 			z-index: -100;
@@ -995,26 +1026,40 @@
 				text-decoration: none;
 				white-space: nowrap;
 				width: 100%;
-				/* prevents padding and border from affecting height and width */
 				box-sizing: border-box;
 				padding: calc(12 / 16 * 1rem);
+
+				/* remove grey blocks */
+				background: transparent;
 				color: var(--bodyTextColor);
-				background-color: #f7f7f7;
+
 				outline: none;
 				display: block;
-				transition: color 0.3s, background-color 0.3s;
-
-				&:hover {
-					background-color: #f0f0f0;
-				}
-
-				&:focus-visible {
-					outline: 2px solid var(--primary);
-					outline-offset: -2px;
-				}
+				position: relative;
+				transition: background-color 0.25s, color 0.25s;
 
 				&:before {
 					display: none;
+				}
+
+				/* subtle separators */
+				&::after {
+					content: "";
+					position: absolute;
+					left: calc(12 / 16 * 1rem);
+					right: calc(12 / 16 * 1rem);
+					bottom: 0;
+					height: 1px;
+					background: rgba(27, 42, 58, 0.10);
+				}
+
+				&:hover {
+					background: rgba(94, 230, 255, 0.10);
+				}
+
+				&:focus-visible {
+					outline: 2px solid rgba(94, 230, 255, 0.75);
+					outline-offset: -2px;
 				}
 			}
 		}
@@ -1026,21 +1071,28 @@
 	body.dark-mode {
 		#cs-navigation {
 			.cs-drop-ul {
-				background-color: var(--dark);
+				background: rgba(12, 19, 34, 0.78);
+				border: 1px solid rgba(94, 230, 255, 0.18);
+				box-shadow:
+					0 20px 70px rgba(0, 0, 0, 0.55),
+					inset 0 1px 0 rgba(94, 230, 255, 0.10);
 			}
 
 			.cs-li-link {
 				&.cs-drop-link {
-					
+					color: var(--bodyTextColorWhite);
+
+					&::after {
+						background: rgba(94, 230, 255, 0.12);
+					}
 
 					&:hover {
-						background-color: var(--light);
+						background: rgba(94, 230, 255, 0.10);
 					}
 				}
 			}
 
 			.cs-drop-icon {
-				/* turns it white */
 				filter: grayscale(1) brightness(1000%);
 			}
 		}
