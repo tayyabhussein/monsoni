@@ -9,6 +9,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #services-1666 {
+        background: linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 28%,
+            #F4FBFF 100%
+        );
         padding: var(--sectionPadding);
         position: relative;
         overflow: hidden;
@@ -97,12 +103,19 @@
             width: 100%;
             background-color: transparent;
             border: 1px solid #e8e8e8;
+            border-color: rgba(27, 42, 58, 0.10);
+            background-color: rgba(255, 255, 255, 0.55);
             padding: 0;
             box-sizing: border-box;
             transition: border-bottom 0.3s;
             border-radius: 0.75rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
 
             &.active {
+                border-color: rgba(94, 230, 255, 0.55);
+                box-shadow: 0 14px 40px rgba(7, 11, 20, 0.08);
+                
                 .cs-indicator {
                     &:before {
                         transform: translate(-50%, -50%) rotate(360deg);
@@ -164,7 +177,7 @@
                 content: '';
                 width: calc(16 / 16 * 1rem);
                 height: calc(2 / 16 * 1rem);
-                background-color: #767676;
+                background-color: rgba(27, 42, 58, 0.45);
                 opacity: 1;
                 border-radius: 2px;
                 position: absolute;
@@ -180,7 +193,7 @@
                 content: '';
                 width: calc(16 / 16 * 1rem);
                 height: calc(2 / 16 * 1rem);
-                background-color: #767676;
+                background-color: rgba(27, 42, 58, 0.45);
                 opacity: 1;
                 border-radius: 2px;
                 position: absolute;
@@ -281,7 +294,13 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #services-1666 {
-            background-color: var(--dark);
+             background:
+                linear-gradient(
+                to bottom,
+                    #060A12 0%,   /* must match banner end */
+                    #070B14 28%,
+                    #0A1120 100%
+                );
 
             .cs-title,
             .cs-text,
@@ -292,16 +311,26 @@
             }
 
             .cs-faq-item {
-                background-color: rgba(0, 0, 0, 0.4);
-                border-color: rgba(255, 255, 255, .1);
+                background-color: rgba(255, 255, 255, 0.04);
+                border-color: rgba(255, 255, 255, 0.10);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
             }
 
             .cs-faq-item.active {
-                border-color: var(--primary);
+                border-color: rgba(94, 230, 255, 0.55);
+                box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+            }
+
+             .cs-indicator {
+                &:before,
+                &:after {
+                background-color: rgba(255, 255, 255, 0.55);
+                }
             }
 
             .cs-faq-item.active .cs-button {
-                color: var(--secondary);
+                color: rgba(94, 230, 255, 0.95);
             }
 
             .cs-faq-item.active .cs-button:before,
@@ -319,7 +348,7 @@
             }
 
             .cs-floater {
-                opacity: 0.1;
+                opacity: 0.8;
             }
         }
     }

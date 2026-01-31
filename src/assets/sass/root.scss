@@ -1240,12 +1240,25 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0px) {
 	#banner-310 {
-		background: linear-gradient(
-		to bottom,
-			#E8D38A 0%,    
-			#F2E8B8 30%,   
-			#FBF8ED 75%    
-		);
+		/* Zanarkand Light: mist + cyan/violet glow */
+		background:
+			radial-gradient(
+				900px 420px at 70% 10%,
+				rgba(94, 230, 255, 0.18),
+				transparent 60%
+			),
+			radial-gradient(
+				800px 380px at 25% 18%,
+				rgba(139, 141, 255, 0.12),
+				transparent 62%
+			),
+			linear-gradient(
+				to bottom,
+				#F4FBFF 0%,
+				#EAF6FF 40%,
+				#F8FCFF 100%
+			);
+
 		/* 144px - 252px */
 		padding-top: clamp(9rem, 25vw, 15.75rem);
 		/* 80px - 140px */
@@ -1286,14 +1299,13 @@
 			font-size: clamp(0.875rem, 1.5vw, 1.05rem);
 			line-height: 1.2em;
 			text-decoration: none;
-			color: var(--headerColor);
+			color: rgba(27, 42, 58, 0.82);
 			position: relative;
 			display: flex;
 			justify-content: center;
 			align-items: center;
 
 			&:last-of-type {
-				/* remove the chevron on the last list item */
 				&::after {
 					display: none;
 				}
@@ -1310,10 +1322,12 @@
 				background-size: contain;
 				background-position: center;
 				background-repeat: no-repeat;
+				opacity: 0.55;
+				filter: saturate(0);
 			}
 
 			&.cs-active {
-				color: #BF9E32;
+				font-weight: bold;
 			}
 		}
 
@@ -1356,32 +1370,31 @@
 @media only screen and (min-width: 0px) {
 	body.dark-mode {
 		#banner-310 {
-			background: linear-gradient(
-			to bottom,
-				#3A2F22 0%,   
-				#2E251D 35%,  
-				#251F1A 80%   
-			);
-			
+			/* Zanarkand Dark: ink + aurora glow */
+			background:
+				
+				linear-gradient(
+					to bottom,
+					#070B14 0%,
+					#0A1120 45%,
+					#060A12 100%
+				);
+
 			.cs-int-title {
 				color: var(--bodyTextColorWhite);
 			}
 
 			.cs-link {
-				color: var(--bodyTextColorWhite);
+				color: rgba(255, 255, 255, 0.82);
 
 				&.cs-active {
-					color: var(--primary);
+					color: rgba(94, 230, 255, 0.95);
 				}
 
 				&:after {
 					background: url("/assets/svgs/chevron-dark.svg");
-				}
-			}
-
-			.cs-background {
-				&:before {
-					background: var(--bodyTextColorWhite);
+					opacity: 0.65;
+					filter: none;
 				}
 			}
 		}
