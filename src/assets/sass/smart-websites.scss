@@ -299,7 +299,7 @@
                 to bottom,
                     #060A12 0%,   /* must match banner end */
                     #070B14 28%,
-                    #0A1120 100%
+                    var(--dark) 100%
                 );
 
             .cs-title,
@@ -362,11 +362,14 @@
 @media only screen and (min-width: 0rem) {
     #RPsbs-313,
     #RPsbsr-313 {
-        background: linear-gradient(
-            180deg,
-            #F4F8FB 0%,
-            #E0F9FF 55%,
-            #F4F8FB 100%
+        background:
+        radial-gradient(900px 420px at 70% 6%, rgba(94, 230, 255, 0.12), transparent 60%),
+        radial-gradient(800px 380px at 25% 8%, rgba(139, 141, 255, 0.08), transparent 62%),
+        linear-gradient(
+            to bottom,
+            #F8FCFF 0%,
+            #EEF8FF 32%,
+            #F4FBFF 100%
         );
         padding: var(--sectionPadding);
 
@@ -636,6 +639,18 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #RPsbsr-313 {
+        background:
+		/* soft Zanarkand mist */
+		radial-gradient(900px 420px at 70% 8%, rgba(94, 230, 255, 0.12), transparent 60%),
+		radial-gradient(820px 380px at 28% 10%, rgba(139, 141, 255, 0.10), transparent 62%),
+
+		/* base blend layer – MUST start at #F8FCFF */
+		linear-gradient(
+			to bottom,
+			#F8FCFF 0%,
+			#EEF8FF 35%,
+			#F4FBFF 100%
+		);
         
         .cs-picture1 {
             left: auto;
@@ -730,6 +745,17 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #cta-51 {
+
+        background:
+            radial-gradient(900px 420px at 30% 12%, rgba(94, 230, 255, 0.10), transparent 60%),
+            radial-gradient(820px 380px at 72% 10%, rgba(139, 141, 255, 0.08), transparent 62%),
+
+            linear-gradient(
+            to bottom,
+            #F4FBFF 0%,   // MUST match the section above end
+            #F8FCFF 40%,
+            #EEF8FF 100%
+        );
         padding: var(--sectionPadding);
         position: relative;
 
@@ -806,6 +832,8 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #cta-51 {
+        background: var(--dark);
+        
             .cs-title,
             .cs-text {
                 color: var(--bodyTextColorWhite);

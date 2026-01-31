@@ -506,6 +506,8 @@
 		box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 		position: fixed;
 		z-index: 10000;
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
 
 		&:before {
 			/* black blurred overlay */
@@ -901,6 +903,9 @@
 /* Desktop - 1024px */
 @media only screen and (min-width: 1024px) {
 	#cs-navigation {
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		
 		.cs-dropdown {
 			position: relative;
 
