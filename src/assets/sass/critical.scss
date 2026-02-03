@@ -232,6 +232,9 @@
 			.cs-image-group {
 				&::after {
 					opacity: 0.10;
+                    background:
+                        none;
+
 				}
 
                 &::before {
