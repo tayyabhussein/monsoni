@@ -233,6 +233,15 @@
 				&::after {
 					opacity: 0.10;
 				}
+
+                &::before {
+                    background: radial-gradient(
+                    55% 45% at 64% 50%,   /* ← was 58% */
+                    rgba(120, 180, 255, 0.10),
+                    rgba(120, 180, 255, 0.04) 42%,
+                    transparent 72%
+                    );
+                }
 			}
 
 			/* dark-mode shadow (unchanged) */
