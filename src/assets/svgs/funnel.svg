@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="41"
+    height="40"
+    viewBox="0 0 64 64"
+    fill="none">
+
+    <defs>
+        <!-- Zanarkand crystal gradient -->
+        <linearGradient id="zanFill" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"  stop-color="#5EE6FF"/>
+            <stop offset="55%" stop-color="#7B8DFF"/>
+            <stop offset="100%" stop-color="#B9A8FF"/>
+        </linearGradient>
+
+        <!-- very subtle glow for UI-size icons -->
+        <filter id="zanGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0.9" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <g
+        filter="url(#zanGlow)"
+        stroke="url(#zanFill)"
+        stroke-width="3"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        fill="none">
+
+        <polygon points="8.5 8.46 55.5 8.46 55.38 15 36 34 36 55.54 26 50 26 34 8.5 15 8.5 8.46"/>
+
+        <line x1="8.5" y1="14.47" x2="55.5" y2="14.47"/>
+
+    </g>
+</svg>

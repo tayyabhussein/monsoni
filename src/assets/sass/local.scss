@@ -217,6 +217,10 @@
                     background-image: url("/assets/svgs/curved-arrow-white.svg");
                 }
             }
+
+            .cs-icon {
+                filter: grayscale(1) brightness(1000%);
+            }
         }
     }
 }
@@ -547,7 +551,11 @@
 
             .cs-quote-icon {
                 opacity: 0.2;
-            }            
+            }
+            
+            .cs-li-icon {
+                filter: grayscale(1) brightness(1000%);
+            }
         }
     }
 }
@@ -979,6 +987,7 @@
             img {
                 width: 100%;
                 height: auto;
+                filter: drop-shadow(0 26px 70px rgba(20, 35, 55, 0.38));
             }
         }
 
@@ -1073,7 +1082,7 @@
             img {
                 width: 100%;
                 height: auto;
-                max-height: calc(450 / 16 * 1rem);
+                max-height: calc(474 / 16 * 1rem);
                 object-fit: contain;
             }
         }
@@ -1146,6 +1155,10 @@
 
             .cs-topper {
                 color: var(--primary);
+            }
+
+            .cs-image img {
+                filter: drop-shadow(0 28px 80px rgba(0, 0, 0, 0.55));
             }
 
             .cs-picture {

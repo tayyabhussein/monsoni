@@ -19,6 +19,8 @@
 		--primary-rgb: 62, 220, 255;
 		--pearl: #EAF1F6;
 		--teal: #43C8A3;
+		--teal-medium: #5EE6FF;
+		--teal-light: #1FB3D8;
 		--secondary: #7B7DFF;
 		--secondary-hover: #6769E8;
 		--third: #6FFFE9;
@@ -268,7 +270,7 @@
 
 			&:hover {
 				color: var(--bodyTextColorWhite);
-				border-color: #5EE6FF; // slightly brighter water edge
+				border-color: var(--teal-medium); // slightly brighter water edge
 				box-shadow: 0 0 0 4px rgba(94, 230, 255, 0.14);
 
 				&::before {
@@ -943,6 +945,7 @@
 			width: calc(15 / 16 * 1rem);
 			height: auto;
 			display: inline-block;
+			opacity: 0.6;
 		}
 
 		.cs-drop-ul {
@@ -1864,7 +1867,7 @@
         .cs-social-link {
             width: calc(35.2 / 16 * 1rem);
             height: calc(35.2 / 16 * 1rem);
-            background-color: var(--border-border-10, #E7E4DA);
+            background-color: var(--border-border-10, var(--primary));
             border-radius: 50%;
             display: flex;
             justify-content: center;
@@ -2090,17 +2093,12 @@
 
             /* Social Icons - Dark Mode */
             .cs-social-link {
-                background-color: rgba(255, 255, 255, 0.12);
 				transition: background-color 0.3s ease; /* ADDED */
 
                 &:hover {
                     background-color: var(--primary);
                 }
             }
-
-			.cs-social-icon {
-				filter: brightness(0) invert(1);
-			}
 		}
 	}
 }
