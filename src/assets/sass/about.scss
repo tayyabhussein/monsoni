@@ -36,10 +36,11 @@
     }
 
     .cs-picture {
-      position: absolute;
       display: block;
       border-radius: calc(24 / 16 * 1em);
       overflow: hidden;
+      margin: auto;
+      position: relative;
 
       img {
         position: absolute;
@@ -214,6 +215,11 @@
     .cs-right {
       margin: 0;
     }
+
+    .cs-picture {
+      margin: none;
+      position: absolute;
+    } 
   }
 }
 
@@ -287,10 +293,11 @@
     }
 
     .cs-picture {
-      position: absolute;
       display: block;
       border-radius: calc(24 / 16 * 1em);
       overflow: hidden;
+      margin: auto;
+      position: relative;
 
       img {
         position: absolute;
@@ -433,6 +440,11 @@
     .cs-right {
       margin: 0;
     }
+
+    .cs-picture {
+      margin: none;
+      position: absolute;
+    }
   }
 }
 
@@ -495,10 +507,11 @@
     }
 
     .cs-picture {
-      position: absolute;
       display: block;
       border-radius: calc(24 / 16 * 1em);
       overflow: hidden;
+      margin: auto;
+      position: relative;
 
       img {
         position: absolute;
@@ -622,6 +635,11 @@
 
     .cs-right {
       margin: 0;
+    }
+
+    .cs-picture {
+      margin: none;
+      position: absolute;
     }
   }
 }
@@ -754,6 +772,8 @@
                 0 18px 40px rgba(27, 42, 58, 0.10),
                 inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
+           
+            margin: auto;
             position: relative;
 
             // Mist overlay to make the screenshot feel "in-world"
@@ -899,10 +919,6 @@
         .cs-picture {
             margin: none;
             position: absolute;
-
-            img {
-                object-fit: cover; 
-            }
         }
     }
 }
