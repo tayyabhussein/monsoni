@@ -197,6 +197,12 @@
             }
         }
 
+        .border-group {
+            padding-left: 1.25rem;
+            margin-bottom: 2rem;
+            border-left: 0.25rem solid var(--primary);
+        }
+
         .cs-social {
             width: 100%;
             margin: 0;
@@ -219,31 +225,56 @@
             align-items: center;
             width: calc(40 / 16 * 1rem);
             height: calc(40 / 16 * 1rem);
-            border: 1px solid var(--secondary);
             border-radius: 50%;
-            transition:
-                background-color 0.3s,
-                transform 0.3s;
-            &:hover {
-                background-color: var(--secondary);
-                transform: translateY(-0.25rem);
 
-                .cs-icon {
-                    filter: grayscale(1) brightness(0);
-                }
+            /* Zanarkand ring + soft inner glow */
+            border: 1px solid rgba(94, 230, 255, 0.55);
+            background: radial-gradient(
+                circle at 50% 45%,
+                rgba(94, 230, 255, 0.14) 0%,
+                rgba(123, 141, 255, 0.08) 45%,
+                rgba(185, 168, 255, 0) 72%
+            );
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.65),
+                0 10px 24px rgba(27, 42, 58, 0.08);
+
+            transition:
+                transform 0.3s,
+                border-color 0.3s,
+                background 0.3s,
+                box-shadow 0.3s;
+
+            &:hover {
+                transform: translateY(-0.25rem);
+                border-color: rgba(123, 141, 255, 0.8);
+                background: radial-gradient(
+                    circle at 50% 45%,
+                    rgba(94, 230, 255, 0.20) 0%,
+                    rgba(123, 141, 255, 0.12) 45%,
+                    rgba(185, 168, 255, 0) 72%
+                );
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+                    0 14px 30px rgba(27, 42, 58, 0.12);
             }
         }
 
+        /* Make ANY icon source (gold/black/whatever) render as Zanarkand cyan */
         .cs-icon {
             width: auto;
             height: calc(15 / 16 * 1rem);
-        }
+            display: block;
 
-        .border-group {
-        padding-left: 1.25rem;
-        margin-bottom: 2rem;
-        border-left: 0.25rem solid var(--primary);
-    }
+            /* maps icon colour to #1B2A3A */
+    filter: brightness(0) saturate(100%)
+            invert(14%)
+            sepia(18%)
+            saturate(1200%)
+            hue-rotate(169deg)
+            brightness(92%)
+            contrast(95%);
+        }
     }
 }
 
@@ -313,7 +344,7 @@
     }
 }
 
-/* Small Desktop - 1300px */
+/* Large Desktop - 1300px */
 @media only screen and (min-width: 81.25rem) {
     #cs-contact-265 {
         #cs-form-265 {
@@ -368,16 +399,25 @@
                 }
             }
 
-            
-        .cs-social-link {
-            
-            &:hover {
+            .cs-social-link {
+            border-color: rgba(94, 230, 255, 0.30);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.10),
+                0 12px 30px rgba(0, 0, 0, 0.35);
 
-                .cs-icon {
-                    filter: grayscale(1) brightness(1000%);
-                }
+            &:hover {
+                border-color: rgba(94, 230, 255, 0.55);
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                    0 16px 36px rgba(0, 0, 0, 0.45);
             }
         }
+
+        .cs-icon {
+            /* keep the same Zanarkand tint, just a touch brighter on dark bg */
+            filter: brightness(0) saturate(100%) invert(79%) sepia(23%) saturate(1779%) hue-rotate(154deg) brightness(112%) contrast(102%);
+            opacity: 1;
+        }        
         }
     }
 }
