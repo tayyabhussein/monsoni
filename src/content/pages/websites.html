@@ -43,10 +43,35 @@ permalink: "/websites/"
                     <a class="cs-link" href="https://gogeekhala.co.uk/en/" target="_blank" rel="noopener noreferrer">
                         <picture class="cs-picture">
                             <!--Mobile Image-->
-                            <source media="(max-width: 600px)" srcset="/assets/images/website1-m.webp">
-                            <!--Tablet and up Image-->
-                            <source media="(min-width: 601px)" srcset="/assets/images/website1.png">
-                            <img loading="lazy" decoding="async" src="/assets/images/website1.png" alt="website sample" width="778" height="400">
+                            <source media="(max-width: 600px)"
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 482 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(max-width: 600px)"
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 482 }) | webp %}"
+                                    type="image/webp">
+                            <!--Tablet Image-->
+                            <source media="(max-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 802 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(max-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 802 }) | webp %}"
+                                    type="image/webp">
+                            <!--Desktop Image-->
+                            <source media="(min-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(min-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | webp %}"
+                                    type="image/webp">
+                            <img
+                                src="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | webp %}"
+                                alt="meeting"
+                                width="522"
+                                height="560"
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
+                                aria-hidden="true">
                         </picture>
                         <div class="cs-flex-group">
                             <span class="cs-name">Gogee Khala</span>
@@ -59,10 +84,35 @@ permalink: "/websites/"
                     <a class="cs-link" href="http://giulianistore.netlify.app/" target="_blank" rel="noopener noreferrer">
                         <picture class="cs-picture">
                             <!--Mobile Image-->
-                            <source media="(max-width: 600px)" srcset="/assets/images/website2-m.webp">
-                            <!--Tablet and up Image-->
-                            <source media="(min-width: 601px)" srcset="/assets/images/website2.png">
-                            <img loading="lazy" decoding="async" src="/assets/images/website2.png" alt="website sample" width="778" height="400">
+                            <source media="(max-width: 600px)"
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 482 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(max-width: 600px)"
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 482 }) | webp %}"
+                                    type="image/webp">
+                            <!--Tablet Image-->
+                            <source media="(max-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 802 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(max-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 802 }) | webp %}"
+                                    type="image/webp">
+                            <!--Desktop Image-->
+                            <source media="(min-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(min-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | webp %}"
+                                    type="image/webp">
+                            <img
+                                src="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | webp %}"
+                                alt="meeting"
+                                width="522"
+                                height="560"
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
+                                aria-hidden="true">
                         </picture>
                         <div class="cs-flex-group">
                             <span class="cs-name">Giuliani</span>
@@ -75,10 +125,35 @@ permalink: "/websites/"
                     <a class="cs-link" href="https://fluego.co.uk/" target="_blank" rel="noopener noreferrer">
                         <picture class="cs-picture">
                             <!--Mobile Image-->
-                            <source media="(max-width: 600px)" srcset="/assets/images/website3-m.webp">
-                            <!--Tablet and up Image-->
-                            <source media="(min-width: 601px)" srcset="/assets/images/website3.png">
-                            <img loading="lazy" decoding="async" src="/assets/images/website3.png" alt="website sample" width="778" height="400">
+                            <source media="(max-width: 600px)"
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 482 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(max-width: 600px)"
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 482 }) | webp %}"
+                                    type="image/webp">
+                            <!--Tablet Image-->
+                            <source media="(max-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 802 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(max-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 802 }) | webp %}"
+                                    type="image/webp">
+                            <!--Desktop Image-->
+                            <source media="(min-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | avif %}"
+                                    type="image/avif">
+                            <source media="(min-width: 1024px)"
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | webp %}"
+                                    type="image/webp">
+                            <img
+                                src="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | webp %}"
+                                alt="meeting"
+                                width="522"
+                                height="560"
+                                loading="eager"
+                                fetchpriority="high"
+                                decoding="async"
+                                aria-hidden="true">
                         </picture>
                         <div class="cs-flex-group">
                             <span class="cs-name">Fluego</span>
