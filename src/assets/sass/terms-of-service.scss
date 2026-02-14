@@ -6,6 +6,7 @@
 @media only screen and (min-width: 0rem) {
     #terms-of-service {
         padding: var(--sectionPadding);
+        background: linear-gradient(to bottom, #F8FCFF 0%, #EEF8FF 28%, #F4FBFF 100%);
 
         .cs-container {
             width: 100%;
