@@ -39,8 +39,11 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             <div class="cs-image-group">
                 <!--Big Background Image-->
                 <picture class="cs-picture">
+                    <!-- Mobile Image -->
                     <source media="(max-width: 600px)" srcset="/assets/images/cyber-city-01.png">
+                    <!-- Desktop Image -->
                     <source media="(min-width: 601px)" srcset="/assets/images/cyber-city-01.png">
+                    <!-- Fallback Image -->
                     <img loading="eager" fetchpriority="high" decoding="async" src="/assets/images/cyber-city-01.png" alt="meeting" width="522" height="560" aria-hidden="true">
                 </picture>
             </div>
