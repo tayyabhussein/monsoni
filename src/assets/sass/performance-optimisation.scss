@@ -96,7 +96,7 @@
 
         .cs-image-group {
             /* scaling the font size with the view width */
-            font-size: min(2.31vw, 0.7em);
+            font-size: min(2.8vw, 0.7em);
             /* using ems so we can use font size to scale the whole section */
             width: calc(631 / 16 * 1em);
             height: calc(636 / 16 * 1em);

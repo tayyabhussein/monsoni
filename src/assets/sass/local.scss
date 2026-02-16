@@ -308,7 +308,7 @@
 
         .cs-image-group {
             /* scaling the font size with the view width */
-            font-size: min(2.31vw, 0.7em);
+            font-size: min(2.8vw, 0.7em);
             /* using ems so we can use font size to scale the whole section */
             width: calc(631 / 16 * 1em);
             height: calc(636 / 16 * 1em);
@@ -971,7 +971,7 @@
 
         .cs-image {
             width: 100%;
-            max-width: calc(116.8 / 16 * 1rem);
+            max-width: calc(102.4 / 16 * 1rem);
             height: auto;
             display: block;
             position: relative;
