@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <!-- Zanarkand stroke gradient -->
+    <linearGradient id="zanStroke" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EE6FF"/>
+      <stop offset="55%" stop-color="#7B8DFF"/>
+      <stop offset="100%" stop-color="#B9A8FF"/>
+    </linearGradient>
+
+    <!-- Soft glow for stroke icons -->
+    <filter id="zanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    d="M6 7C6 5.11438 6 4.17157 6.58579 3.58579C7.17157 3 8.11438 3 10 3H12H14C15.8856 3 16.8284 3 17.4142 3.58579C18 4.17157 18 5.11438 18 7V12V17C18 18.8856 18 19.8284 17.4142 20.4142C16.8284 21 15.8856 21 14 21H12H10C8.11438 21 7.17157 21 6.58579 20.4142C6 19.8284 6 18.8856 6 17V12V7Z"
+    stroke="url(#zanStroke)"
+    stroke-width="2"
+    stroke-linejoin="round"
+    fill="none"
+    filter="url(#zanGlow)"
+  />
+
+  <path
+    d="M11.5 18H12.5"
+    stroke="url(#zanStroke)"
+    stroke-width="2"
+    stroke-linecap="round"
+    fill="none"
+    filter="url(#zanGlow)"
+  />
+
+</svg>

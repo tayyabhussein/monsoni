@@ -1,13 +1,50 @@
 ---
-title: "Websites | Code Stitch Web Designs"
-description: "Meta description for the page"
+title: "Websites | Portfolio | Monsoni"
+description: "A selection of websites built by Monsoni — fast, focused, and structured around real business goals and strong digital foundations."
 permalink: "/websites/"
+tags: "sitemap"
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
+
+    {# Above-the-fold/LCP: website1, website2, website3 (all 3). They are transparent, so we must keep them as PNG. #}
+    {# IMPORTANT: if your source files are actually .webp but contain transparency, DO NOT output AVIF/WEBP variants for these.
+       Serve PNG outputs from those sources. That’s what the | png filter does below. #}
+
+    <link rel="preload" as="image"
+        href="{% getUrl "/assets/images/website1.webp" | resize({ width: 1044 }) | png %}"
+        imagesrcset="
+            {% getUrl "/assets/images/website1.webp" | resize({ width: 482 }) | png %} 482w,
+            {% getUrl "/assets/images/website1.webp" | resize({ width: 802 }) | png %} 802w,
+            {% getUrl "/assets/images/website1.webp" | resize({ width: 1044 }) | png %} 1044w
+        "
+        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
+        fetchpriority="high">
+
+    <link rel="preload" as="image"
+        href="{% getUrl "/assets/images/website2.webp" | resize({ width: 1044 }) | png %}"
+        imagesrcset="
+            {% getUrl "/assets/images/website2.webp" | resize({ width: 482 }) | png %} 482w,
+            {% getUrl "/assets/images/website2.webp" | resize({ width: 802 }) | png %} 802w,
+            {% getUrl "/assets/images/website2.webp" | resize({ width: 1044 }) | png %} 1044w
+        "
+        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
+        fetchpriority="high">
+
+    <link rel="preload" as="image"
+        href="{% getUrl "/assets/images/website3.webp" | resize({ width: 1044 }) | png %}"
+        imagesrcset="
+            {% getUrl "/assets/images/website3.webp" | resize({ width: 482 }) | png %} 482w,
+            {% getUrl "/assets/images/website3.webp" | resize({ width: 802 }) | png %} 802w,
+            {% getUrl "/assets/images/website3.webp" | resize({ width: 1044 }) | png %} 1044w
+        "
+        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
+        fetchpriority="high">
+
     <link rel="stylesheet" href="/assets/css/websites.css">
+
 {% endblock %}
 
 {% block body %}
@@ -20,7 +57,7 @@ permalink: "/websites/"
         <div class="cs-container">
             <span class="cs-int-title">Websites.</span>
             <div class="cs-breadcrumbs">
-                <a href="/" class="cs-link">Portfolio</a>
+                <a href="/websites/" class="cs-link">Portfolio</a>
                 <a href="/websites/" class="cs-link cs-active">Websites</a>
             </div>
         </div>
@@ -38,40 +75,31 @@ permalink: "/websites/"
                     We work closely with each client to design websites and automation systems that are fast, focused, and practical. Every project starts with strong foundations and is designed to support real business goals — not trends.
                 </p>
             </div>
+
             <ul class="cs-card-group">
                 <li class="cs-item">
-                    <a class="cs-link" href="https://gogeekhala.co.uk/en/" target="_blank" rel="noopener noreferrer">
+                    <a class="cs-link" href="https://gogeekhala.netlify.app/en/" target="_blank" rel="noopener noreferrer">
                         <picture class="cs-picture">
                             <!--Mobile Image-->
                             <source media="(max-width: 600px)"
-                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 482 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(max-width: 600px)"
-                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 482 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 482 }) | png %}"
+                                    type="image/png">
                             <!--Tablet Image-->
                             <source media="(max-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 802 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(max-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 802 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 802 }) | png %}"
+                                    type="image/png">
                             <!--Desktop Image-->
                             <source media="(min-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(min-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | png %}"
+                                    type="image/png">
                             <img
-                                src="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | webp %}"
-                                alt="meeting"
+                                src="{% getUrl '/assets/images/website1.webp' | resize({ width: 1044 }) | png %}"
+                                alt="Gogee Khala website displayed on laptop and mobile"
                                 width="522"
                                 height="560"
                                 loading="eager"
                                 fetchpriority="high"
-                                decoding="async"
-                                aria-hidden="true">
+                                decoding="async">
                         </picture>
                         <div class="cs-flex-group">
                             <span class="cs-name">Gogee Khala</span>
@@ -80,39 +108,30 @@ permalink: "/websites/"
                         </div>
                     </a>
                 </li>
+
                 <li class="cs-item">
                     <a class="cs-link" href="http://giulianistore.netlify.app/" target="_blank" rel="noopener noreferrer">
                         <picture class="cs-picture">
                             <!--Mobile Image-->
                             <source media="(max-width: 600px)"
-                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 482 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(max-width: 600px)"
-                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 482 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 482 }) | png %}"
+                                    type="image/png">
                             <!--Tablet Image-->
                             <source media="(max-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 802 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(max-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 802 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 802 }) | png %}"
+                                    type="image/png">
                             <!--Desktop Image-->
                             <source media="(min-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(min-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | png %}"
+                                    type="image/png">
                             <img
-                                src="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | webp %}"
-                                alt="meeting"
+                                src="{% getUrl '/assets/images/website2.webp' | resize({ width: 1044 }) | png %}"
+                                alt="Giuliani smart shoe website displayed on laptop and mobile"
                                 width="522"
                                 height="560"
                                 loading="eager"
                                 fetchpriority="high"
-                                decoding="async"
-                                aria-hidden="true">
+                                decoding="async">
                         </picture>
                         <div class="cs-flex-group">
                             <span class="cs-name">Giuliani</span>
@@ -121,39 +140,30 @@ permalink: "/websites/"
                         </div>
                     </a>
                 </li>
+
                 <li class="cs-item">
-                    <a class="cs-link" href="https://fluego.co.uk/" target="_blank" rel="noopener noreferrer">
+                    <a class="cs-link" href="https://fluego.netlify.app/" target="_blank" rel="noopener noreferrer">
                         <picture class="cs-picture">
                             <!--Mobile Image-->
                             <source media="(max-width: 600px)"
-                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 482 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(max-width: 600px)"
-                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 482 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 482 }) | png %}"
+                                    type="image/png">
                             <!--Tablet Image-->
                             <source media="(max-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 802 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(max-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 802 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 802 }) | png %}"
+                                    type="image/png">
                             <!--Desktop Image-->
                             <source media="(min-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | avif %}"
-                                    type="image/avif">
-                            <source media="(min-width: 1024px)"
-                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | webp %}"
-                                    type="image/webp">
+                                    srcset="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | png %}"
+                                    type="image/png">
                             <img
-                                src="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | webp %}"
-                                alt="meeting"
+                                src="{% getUrl '/assets/images/website3.webp' | resize({ width: 1044 }) | png %}"
+                                alt="Fluego product website displayed on laptop and mobile"
                                 width="522"
                                 height="560"
                                 loading="eager"
                                 fetchpriority="high"
-                                decoding="async"
-                                aria-hidden="true">
+                                decoding="async">
                         </picture>
                         <div class="cs-flex-group">
                             <span class="cs-name">Fluego</span>

@@ -217,10 +217,6 @@
                     background-image: url("/assets/svgs/curved-arrow-white.svg");
                 }
             }
-
-            .cs-icon {
-                filter: grayscale(1) brightness(1000%);
-            }
         }
     }
 }
@@ -551,10 +547,6 @@
 
             .cs-quote-icon {
                 opacity: 0.2;
-            }
-            
-            .cs-li-icon {
-                filter: grayscale(1) brightness(1000%);
             }
         }
     }
@@ -1163,11 +1155,6 @@
 
             .cs-picture {
                 background-color: var(--medium);
-            }
-
-            .cs-icon {
-                /* turns it white */
-                filter: grayscale(1) brightness(1000%);
             }
 
             .cs-title,

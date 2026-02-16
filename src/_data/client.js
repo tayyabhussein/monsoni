@@ -1,8 +1,8 @@
 module.exports = {
     name: "Monsoni",
     email: "hello@monsoni.net",
-    phoneForTel: "",
-    phoneFormatted: "",
+    phoneForTel: "+44-0000-000-000",
+    phoneFormatted: "+44 0000 000 000",
     address: {
         lineOne: "First Address Line",
         lineTwo: "Second Address Line",

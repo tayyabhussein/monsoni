@@ -280,12 +280,8 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #RPsbsr-313 {
-        background: linear-gradient(
-            180deg,
-            #F4F8FB 0%,
-            #E0F9FF 55%,
-            #F4F8FB 100%
-        );
+        background: linear-gradient(to bottom, #F8FCFF 0%, #EEF8FF 28%, #F4FBFF 100%);
+        
         .cs-picture1 {
             left: auto;
             right: 0;
@@ -355,7 +351,7 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #RPsbsr-313 {
-            background: var(--dark);
+            background: linear-gradient(to bottom, #060A12 0%, #070B14 28%, var(--dark) 100%);
 
             .cs-flex-group {
                 background: var(--medium);

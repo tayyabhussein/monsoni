@@ -1,15 +1,22 @@
 ---
-title: "About | Code Stitch Web Designs"
-description: "Meta description for the page"
+title: "About Monsoni | Foundations First, Systems Second"
+description: "Learn how Monsoni builds strong digital foundations first, then layers in smart systems and automation designed for real-world business growth."
 permalink: "/about/"
+tags: "sitemap"
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 482, height: 536 }) | avif %}"/>
+
+    {# Above-the-fold/LCP: bridge2 (not transparent) #}
+    {# IMPORTANT: Use the real, existing file path to avoid broken pipeline URLs (same fix as Gallery). #}
+    <link rel="preload" as="image"
+          href="/assets/images/bridge2.webp"
+          fetchpriority="high">
+
     <link rel="stylesheet" href="/assets/css/about.css">
+
 {% endblock %}
 
 {% block body %}
@@ -38,20 +45,22 @@ permalink: "/about/"
             <div class="cs-left">
                 <picture class="cs-picture cs-picture1">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bridge2-m.webp" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bridge2-m.webp" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bridge2-m.webp" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 600px)" srcset="/assets/images/bridge2-m.webp">
                     <!--Tablet Image-->
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 1024px)" srcset="/assets/images/bridge2.webp">
                     <!--Desktop Image-->
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/bridge2.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <source media="(min-width: 1024px)" srcset="/assets/images/bridge2.webp">
+                    <img src="/assets/images/bridge2.webp"
+                         alt="Bridge 2"
+                         width="522"
+                         height="581"
+                         loading="eager"
+                         fetchpriority="high"
+                         decoding="async"
+                         aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-right">
                 <h2 class="cs-title">Real Results Always.</h2>
@@ -59,7 +68,7 @@ permalink: "/about/"
                     Monsoni takes a systems-based approach: we strengthen your digital foundations first, then layer in intelligent automation only when it’s ready to drive real growth.
                 </p>
                 <p class="cs-text">
-                    We don’t believe automation fixes broken systems. We believe automation amplifies what already works. That’s why every Monsoni project starts with clarity, performance, and structure — before AI ever enters the picture.
+                    We don’t believe automation fixes broken systems. We believe automation amplifies what already works. That’s why every Monsoni project starts with clarity, performance, and structure — before AI ever enters the picture.
                 </p>
                 <div class="cs-quote">
                     <span class="cs-quote-text">
@@ -68,13 +77,13 @@ permalink: "/about/"
                     <span class="cs-name">Tayyab Hussein</span>
                     <span class="cs-job">Founder, Monsoni</span>
                 </div>
-                <a href="/contact" class="cs-button-solid">Start Your Project</a>
+                <a href="/contact/" class="cs-button-solid">Start Your Project</a>
             </div>
         </div>
     </section>
 
     <!-- ============================================ -->
-    <!--               Foundations First               -->
+    <!--               Foundations First              -->
     <!-- ============================================ -->
 
     <section id="sbs-r">
@@ -83,26 +92,27 @@ permalink: "/about/"
             <div class="cs-left">
                 <picture class="cs-picture cs-picture1">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/city-outskirts2-m.webp" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/city-outskirts2-m.webp" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/city-outskirts2-m.webp" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 600px)" srcset="/assets/images/city-outskirts2-m.webp">
                     <!--Tablet Image-->
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 1024px)" srcset="/assets/images/city-outskirts2.webp">
                     <!--Desktop Image-->
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/city-outskirts2.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <source media="(min-width: 1024px)" srcset="/assets/images/city-outskirts2.webp">
+                    <img src="/assets/images/city-outskirts2.webp"
+                         alt="City Outskirts 2"
+                         width="522"
+                         height="581"
+                         loading="lazy"
+                         decoding="async"
+                         aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-right">
                 <h2 class="cs-title">Foundations First.</h2>
                 <p class="cs-text">
                     Most businesses are sold automation too early.
-                </p>              
+                </p>
                 <p class="cs-text">
                     Chatbots, AI tools, and workflows are added to slow websites with unclear messaging, weak search visibility, and poor trust signals. The result? More complexity, not growth.
                 </p>
@@ -139,9 +149,9 @@ permalink: "/about/"
                     Only once those foundations are strong, do we introduce automation — deliberately, selectively, and with intent.
                 </p>
                 <p class="cs-text">
-                    Automation isn’t the strategy. </br>It’s the multiplier.
+                    Automation isn’t the strategy. <br>It’s the multiplier.
                 </p>
-                <a href="/contact" class="cs-button-solid">Build Your Smart Foundation</a>
+                <a href="/smart-websites/" class="cs-button-solid">Build Your Smart Foundation</a>
             </div>
         </div>
     </section>
@@ -156,20 +166,21 @@ permalink: "/about/"
             <div class="cs-left">
                 <picture class="cs-picture cs-picture1">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bridge3-m.webp" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bridge3-m.webp" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bridge3-m.webp" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 600px)" srcset="/assets/images/bridge3-m.webp">
                     <!--Tablet Image-->
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 1024px)" srcset="/assets/images/bridge3.webp">
                     <!--Desktop Image-->
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/bridge3.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <source media="(min-width: 1024px)" srcset="/assets/images/bridge3.webp">
+                    <img src="/assets/images/bridge3.webp"
+                         alt="Bridge 3"
+                         width="522"
+                         height="581"
+                         loading="lazy"
+                         decoding="async"
+                         aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-right">
                 <h2 class="cs-title">Systems Second.</h2>
@@ -205,7 +216,7 @@ permalink: "/about/"
                 <p class="cs-text">
                     Every system is designed to reduce busywork, improve clarity, and help businesses operate more efficiently — not overwhelm them with tools they don’t need.
                 </p>
-                <a href="/contact" class="cs-button-solid">Build Your Smart System</a>
+                <a href="/automation-systems/" class="cs-button-solid">Build Your Smart System</a>
             </div>
         </div>
     </section>
@@ -220,20 +231,21 @@ permalink: "/about/"
             <div class="cs-image-group">
                 <picture class="cs-picture cs-picture1">
                     <!--Mobile Image-->
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/mountain-top-m.webp" | resize({ width: 482, height: 536 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/mountain-top-m.webp" | resize({ width: 482, height: 536 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/mountain-top-m.webp" | resize({ width: 482, height: 536 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 600px)" srcset="/assets/images/mountain-top-m.webp">
                     <!--Tablet Image-->
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 802, height: 892 }) | avif %}" type="image/avif">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 802, height: 892 }) | webp %}" type="image/webp">
-                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 802, height: 892 }) | jpeg %}" type="image/jpeg">
+                    <source media="(max-width: 1024px)" srcset="/assets/images/mountain-top.webp">
                     <!--Desktop Image-->
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
-                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/mountain-top.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <source media="(min-width: 1024px)" srcset="/assets/images/mountain-top.webp">
+                    <img src="/assets/images/mountain-top.webp"
+                         alt="Mountain Top"
+                         width="522"
+                         height="581"
+                         loading="lazy"
+                         decoding="async"
+                         aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-content">
                 <h2 class="cs-title">
@@ -254,13 +266,10 @@ permalink: "/about/"
                 <p class="cs-text">
                     Founded by a BSc (Hons) Software Engineering student, our work is grounded in a practical understanding of how software, infrastructure, and data flows actually work — not just how they’re marketed.
                 </p>
-                <a href="/about/" class="cs-button-solid">Book a Demo</a>
+                <a href="/contact/" class="cs-button-solid">Book a Demo</a>
             </div>
         </div>
     </section>
-
-
-
 
     {% include 'sections/cta.html' %}
 

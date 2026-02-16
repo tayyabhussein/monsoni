@@ -1,15 +1,28 @@
 ---
-title: "Performance Optimisation | Code Stitch Web Designs"
-description: "Meta description for the page"
+title: "Performance Optimisation | Google PageSpeed Insights | Monsoni"
+description: "Performance optimisation built for real users and Google PageSpeed Insights. Faster load times, better stability, and stronger search visibility — without bloat."
 permalink: "/performance-optimisation/"
+tags: "sitemap"
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 482, height: 536 }) | avif %}"/>
+
+    {# LCP/Hero: railway (above the fold) — preload ONE likely candidate (desktop), keep eager + high priority on the img #}
+    <link rel="preload" as="image"
+        href="{% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | avif %}"
+        imagesrcset="
+            {% getUrl "/assets/images/railway-m.webp" | resize({ width: 482, height: 536 }) | avif %} 482w,
+            {% getUrl "/assets/images/railway.webp" | resize({ width: 802, height: 892 }) | avif %} 802w,
+            {% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | avif %} 1044w
+        "
+        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
+        fetchpriority="high">
+
+    {# Remove unrelated construction.jpg preloads on this page #}
     <link rel="stylesheet" href="/assets/css/performance-optimisation.css">
+
 {% endblock %}
 
 {% block body %}
@@ -22,12 +35,11 @@ permalink: "/performance-optimisation/"
         <div class="cs-container">
             <span class="cs-int-title">Systems Performance.</span>
             <div class="cs-breadcrumbs">
-                <a href="/" class="cs-link">Services</a>
+                <a href="/performance-optimisation/" class="cs-link">Services</a>
                 <a href="/performance-optimisation/" class="cs-link cs-active">Performance Optimisation</a>
             </div>
         </div>
     </div>
-                                
 
     <!-- ============================================ -->
     <!--              Built For Speed.                -->
@@ -50,7 +62,16 @@ permalink: "/performance-optimisation/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/railway.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Railway"
+                        width="522"
+                        height="581"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
+                        aria-hidden="true"
+                        >
                 </picture>
             </div>
             <!-- Right Content Section-->
@@ -61,13 +82,13 @@ permalink: "/performance-optimisation/"
                 <p class="cs-text">
                     Research shows that if a website takes longer than 3 seconds to load, over 50% of visitors leave — before design, messaging, or automation ever come into the equation.
                 </p>
-                 <p class="cs-text">
+                <p class="cs-text">
                     At Monsoni, performance isn’t something we “optimise later.” <br>It’s built in from the start.
                 </p>
                 <p class="cs-text">
                     Because a slow system undermines everything built on top of it.
                 </p>
-                <a href="/about/" class="cs-button-solid">Performance First</a>
+                <a href="/contact/" class="cs-button-solid">Performance First</a>
             </div>
         </div>
     </section>
@@ -93,7 +114,14 @@ permalink: "/performance-optimisation/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/metrics.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/metrics.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/metrics.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/metrics.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/metrics.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Metrics"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
             <!-- Right Content Section-->
@@ -131,7 +159,7 @@ permalink: "/performance-optimisation/"
                 <p class="cs-text">
                     Strong PageSpeed results aren’t about chasing numbers. They signal that your website is efficient, well-structured, readable by search engines, and usable by real people.
                 </p>
-                <a href="/about/" class="cs-button-solid">Test Your Website’s Speed</a>
+                <a href="/contact/" class="cs-button-solid">Test Your Website’s Speed</a>
             </div>
         </div>
     </section>
@@ -157,7 +185,14 @@ permalink: "/performance-optimisation/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/study-room.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/study-room.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/study-room.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/study-room.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/study-room.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Study Room"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
             <!-- Right Content Section-->
@@ -195,7 +230,7 @@ permalink: "/performance-optimisation/"
                 <p class="cs-text">
                     If pages are heavy, bloated, or poorly structured, no amount of tooling fixes the core issue.
                 </p>
-                <a href="/about/" class="cs-button-solid">Start With the Foundations</a>
+                <a href="/contact/" class="cs-button-solid">Start With the Foundations</a>
             </div>
         </div>
     </section>
@@ -221,7 +256,14 @@ permalink: "/performance-optimisation/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/data-platform.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/data-platform.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/data-platform.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/data-platform.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/data-platform.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Data Platform"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
             <!-- Right Content Section-->
@@ -256,34 +298,26 @@ permalink: "/performance-optimisation/"
                 <p class="cs-text">
                     It’s the thing that brings everything else together.
                 </p>
-                <a href="/about/" class="cs-button-solid">Get a Performance Review</a>
+                <a href="/contact/" class="cs-button-solid">Get a Performance Review</a>
             </div>
         </div>
     </section>
 
-  
+    <!-- ============================================ -->
+    <!--                     CTA                      -->
+    <!-- ============================================ -->
 
-<!-- ============================================ -->
-<!--                     CTA                      -->
-<!-- ============================================ -->
-
-<section id="cta-51">
-    <div class="cs-container">
-        <div class="cs-content">
-            <h2 class="cs-title">Start Your Project.</h2>
-            <p class="cs-text">
-                If you’re ready to build systems that support your business — not complicate it — we should talk.
-            </p>
-            <a href="/contact/" class="cs-button-solid">Free Quote, No Hassle</a>
+    <section id="cta-51">
+        <div class="cs-container">
+            <div class="cs-content">
+                <h2 class="cs-title">Start Your Project.</h2>
+                <p class="cs-text">
+                    If you’re ready to build systems that support your business — not complicate it — we should talk.
+                </p>
+                <a href="/contact/" class="cs-button-solid">Free Quote, No Hassle</a>
+            </div>
         </div>
-    </div>
-</section>
-                                
-
-
-                                
-
-
+    </section>
 
     {% include 'sections/cta.html' %}
 

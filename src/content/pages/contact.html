@@ -1,15 +1,19 @@
 ---
-title: "Contact | Code Stitch Web Designs"
-description: "Meta description for the page"
+title: "Contact Monsoni | Start Your Project"
+description: "Discuss your website, automation, or performance goals. Share a brief overview and we’ll outline the next practical steps."
 permalink: "/contact/"
+tags: "sitemap"
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
+
     <link rel="stylesheet" href="/assets/css/contact.css">
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/cabinets.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 576, height: 640 }) | avif %}"/>
+
+    {# No above-the-fold / no LCP images on this page #}
+    {# Remove unnecessary image preloads to avoid wasted bandwidth #}
+
 {% endblock %}
 
 {% block body %}
@@ -38,65 +42,104 @@ permalink: "/contact/"
                 <div class="cs-content">
                     <h2 class="cs-title">Get in Touch.</h2>
                     <p class="cs-text">
-                        Planning a new website or reviewing your current setup? Start here. <br>Share a brief overview below. We’ll review it and outline the next steps.
+                        Planning a new website or reviewing your current setup? Start here. <br>
+                        Share a brief overview below. We’ll review it and outline the next steps.
                     </p>
                 </div>
+
                 <form id="cs-form-265" name="Contact Form" method="post">
                     <label>
                         Name
                         <input required type="text" id="name-265" name="name" placeholder="Your name">
                     </label>
+
                     <label>
                         Email
                         <input required type="text" id="email-265" name="email" placeholder="Your email address">
                     </label>
+
                     <label>
                         Phone
                         <input type="text" id="phone-265" name="phone" placeholder="Optional">
                     </label>
+
                     <label>
                         How Did You Find Us
                         <input type="text" id="find-265" name="find-us" placeholder="Search, referral, article, or other">
                     </label>
+
                     <label class="cs-label-message">
                         Message
-                        <textarea required name="Message" id="message-265" placeholder="Briefly describe what you’re working on, what’s not working, or what you’re trying to improve."></textarea>
+                        <textarea required name="Message" id="message-265"
+                            placeholder="Briefly describe what you’re working on, what’s not working, or what you’re trying to improve."></textarea>
                     </label>
+
                     <button class="cs-button-solid cs-submit" type="submit">Submit</button>
                 </form>
             </div>
+
             <div class="cs-right-section">
                 <div class="border-group">
-                <!--Email-->
-                <span class="cs-header">Email</span>
-                <a class="cs-link" href="mailto:{{ client.email }}">{{ client.email }}</a>
+                    <!-- Email -->
+                    <span class="cs-header">Email</span>
+                    <a class="cs-link" href="mailto:{{ client.email }}">{{ client.email }}</a>
+                </div>
+
+                <div class="border-group">
+                    <!-- Social -->
+                    <ul class="cs-social">
+                        <li class="cs-li">
+                            <a class="cs-social-link" href="" aria-label="visit twitter">
+                                <img class="cs-icon"
+                                     src="/assets/svgs/twitter2.svg"
+                                     alt="Twitter icon"
+                                     width="18"
+                                     height="15"
+                                     loading="lazy"
+                                     decoding="async"
+                                     aria-hidden="true">
+                            </a>
+                        </li>
+                        <li class="cs-li">
+                            <a class="cs-social-link" href="" aria-label="visit facebook">
+                                <img class="cs-icon"
+                                     src="/assets/svgs/facebook2.svg"
+                                     alt="Facebook icon"
+                                     width="10"
+                                     height="15"
+                                     loading="lazy"
+                                     decoding="async"
+                                     aria-hidden="true">
+                            </a>
+                        </li>
+                        <li class="cs-li">
+                            <a class="cs-social-link" href="" aria-label="visit linkedin">
+                                <img class="cs-icon"
+                                     src="/assets/svgs/linkedin2.svg"
+                                     alt="LinkedIn icon"
+                                     width="16"
+                                     height="15"
+                                     loading="lazy"
+                                     decoding="async"
+                                     aria-hidden="true">
+                            </a>
+                        </li>
+                        <li class="cs-li">
+                            <a class="cs-social-link" href="" aria-label="visit youtube">
+                                <img class="cs-icon"
+                                     src="/assets/svgs/youtube2.svg"
+                                     alt="YouTube icon"
+                                     width="21"
+                                     height="15"
+                                     loading="lazy"
+                                     decoding="async"
+                                     aria-hidden="true">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div class="border-group">
-                <!--Social-->
-                <ul class="cs-social">
-                    <li class="cs-li">
-                        <a class="cs-social-link" href="" aria-label="visit twitter">
-                            <img class="cs-icon" src="/assets/svgs/twitter2.svg" alt="icon" width="18" height="15" decoding="async" aria-hidden="true">
-                        </a>
-                    </li>
-                    <li class="cs-li">
-                        <a class="cs-social-link" href="" aria-label="visit facebook">
-                            <img class="cs-icon" src="/assets/svgs/facebook2.svg" alt="icon" width="10" height="15" decoding="async" aria-hidden="true">
-                        </a>
-                    </li>
-                    <li class="cs-li">
-                        <a class="cs-social-link" href="" aria-label="visit linkedin">
-                            <img class="cs-icon" src="/assets/svgs/linkedin2.svg" alt="icon" width="16" height="15" decoding="async" aria-hidden="true">
-                        </a>
-                    </li>
-                    <li class="cs-li">
-                        <a class="cs-social-link" href="" aria-label="visit youtube">
-                            <img class="cs-icon" src="/assets/svgs/youtube2.svg" alt="icon" width="21" height="15" decoding="async" aria-hidden="true">
-                        </a>
-                    </li>
-                </ul>
-            </div>
-            </div>
+
         </div>
     </section>
 

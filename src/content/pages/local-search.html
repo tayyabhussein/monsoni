@@ -1,15 +1,28 @@
 ---
-title: "Local Search | Code Stitch Web Designs"
-description: "Meta description for the page"
+title: "Local Search & Reviews | Local SEO & Google Profile | Monsoni"
+description: "Local visibility built on consistent signals. Google Business Profile optimisation, reviews, and ongoing web activity — so your business stays trusted and present in 2026."
 permalink: "/local-search/"
+tags: "sitemap"
 ---
 
 {% extends "layouts/base.html" %}
 
 {% block head %}
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 640, height: 600 }) | avif %}"/>
-    <link rel="preload" as="image" href="{% getUrl "/assets/images/construction.jpg" | resize({ width: 482, height: 536 }) | avif %}"/>
+
+    {# LCP/Hero: pyrefly-forest (above the fold) — preload ONE likely candidate (desktop) + include srcset/sizes for responsiveness #}
+    <link rel="preload" as="image"
+        href="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | avif %}"
+        imagesrcset="
+            {% getUrl "/assets/images/pyrefly-forest-m.webp" | resize({ width: 482, height: 536 }) | avif %} 482w,
+            {% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 802, height: 892 }) | avif %} 802w,
+            {% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | avif %} 1044w
+        "
+        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
+        fetchpriority="high">
+
+    {# Remove unrelated construction.jpg preloads on this page #}
     <link rel="stylesheet" href="/assets/css/local-search.css">
+
 {% endblock %}
 
 {% block body %}
@@ -22,12 +35,11 @@ permalink: "/local-search/"
         <div class="cs-container">
             <span class="cs-int-title">Local Search & Reviews.</span>
             <div class="cs-breadcrumbs">
-                <a href="/" class="cs-link">Services</a>
+                <a href="/local-search/" class="cs-link">Services</a>
                 <a href="/local-search/" class="cs-link cs-active">Local Search</a>
             </div>
         </div>
     </div>
-                                
 
     <!-- ============================================ -->
     <!--               Trust is Earned                -->
@@ -50,9 +62,18 @@ permalink: "/local-search/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Pyrefly Forest"
+                        width="522"
+                        height="581"
+                        loading="eager"
+                        fetchpriority="high"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-content">
                 <h2 class="cs-title">
@@ -91,13 +112,13 @@ permalink: "/local-search/"
                 <p class="cs-text">
                     Local SEO works when your website, Google profile, reviews, and activity all reinforce the same story.
                 </p>
-                <a href="/about/" class="cs-button-solid">Review Your Local Visibility</a>
+                <a href="/contact/" class="cs-button-solid">Review Your Local Visibility</a>
             </div>
         </div>
     </section>
 
     <!-- ============================================ -->
-    <!--             Google PageSpeed Insights.       -->
+    <!--             Google Business Profile          -->
     <!-- ============================================ -->
 
     <section id="RPsbs-313">
@@ -117,9 +138,17 @@ permalink: "/local-search/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/coffeeshop.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/coffeeshop.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/coffeeshop.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/coffeeshop.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/coffeeshop.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Coffeeshop"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-content">
                 <h2 class="cs-title">
@@ -158,7 +187,7 @@ permalink: "/local-search/"
                 <p class="cs-text">
                     An active one builds confidence.
                 </p>
-                <a href="/about/" class="cs-button-solid">Get Your Profile Right</a>
+                <a href="/contact/" class="cs-button-solid">Get Your Profile Right</a>
             </div>
         </div>
     </section>
@@ -184,9 +213,17 @@ permalink: "/local-search/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/hallway.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/hallway.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/hallway.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/hallway.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/hallway.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Hallway"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-content">
                 <h2 class="cs-title">
@@ -201,7 +238,7 @@ permalink: "/local-search/"
                 <p class="cs-text">
                     Search engines trust businesses that are reviewed and managed regularly. So do customers deciding who to contact.
                 </p>
-                <a href="/about/" class="cs-button-solid">Improve Your Review System</a>
+                <a href="/contact/" class="cs-button-solid">Improve Your Review System</a>
             </div>
         </div>
     </section>
@@ -227,9 +264,17 @@ permalink: "/local-search/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/echoing-light.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/echoing-light.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/echoing-light.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/echoing-light.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/echoing-light.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="Echoing Light"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-content">
                 <h2 class="cs-title">
@@ -265,13 +310,13 @@ permalink: "/local-search/"
                 <p class="cs-text">
                     Ongoing activity reinforces every other signal in your local presence and prevents your business from looking stale.
                 </p>
-                <a href="/about/" class="cs-button-solid">Build Web Activity</a>
+                <a href="/contact/" class="cs-button-solid">Build Web Activity</a>
             </div>
         </div>
     </section>
 
-        <!-- ============================================ -->
-    <!--               Trust is Earned                -->
+    <!-- ============================================ -->
+    <!--           When Local Presence Fails          -->
     <!-- ============================================ -->
 
     <section id="RPsbsr-313">
@@ -291,9 +336,17 @@ permalink: "/local-search/"
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts.webp" | resize({ width: 1044, height: 1162 }) | avif %}" type="image/avif">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts.webp" | resize({ width: 1044, height: 1162 }) | webp %}" type="image/webp">
                     <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/city-outskirts.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" type="image/jpeg">
-                    <img src="{% getUrl "/assets/images/city-outskirts.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}" alt="lawyers" width="522" height="581" loading="lazy" decoding="async">
+                    <img
+                        src="{% getUrl "/assets/images/city-outskirts.webp" | resize({ width: 1044, height: 1162 }) | jpeg %}"
+                        alt="City Outskirts"
+                        width="522"
+                        height="581"
+                        loading="lazy"
+                        decoding="async"
+                        aria-hidden="true">
                 </picture>
             </div>
+
             <!-- Right Content Section-->
             <div class="cs-content">
                 <h2 class="cs-title">
@@ -326,34 +379,26 @@ permalink: "/local-search/"
                 <p class="cs-text">
                     Not noise. <br>Not tricks. <br>Just the right structure.
                 </p>
-                <a href="/about/" class="cs-button-solid">Test Your Local Presence</a>
+                <a href="/contact/" class="cs-button-solid">Test Your Local Presence</a>
             </div>
         </div>
     </section>
 
-  
+    <!-- ============================================ -->
+    <!--                     CTA                      -->
+    <!-- ============================================ -->
 
-<!-- ============================================ -->
-<!--                     CTA                      -->
-<!-- ============================================ -->
-
-<section id="cta-51">
-    <div class="cs-container">
-        <div class="cs-content">
-            <h2 class="cs-title">Start Your Project.</h2>
-            <p class="cs-text">
-                If you’re ready to build systems that support your business — not complicate it — we should talk.
-            </p>
-            <a href="" class="cs-button-solid">Free Quote, No Hassle</a>
+    <section id="cta-51">
+        <div class="cs-container">
+            <div class="cs-content">
+                <h2 class="cs-title">Start Your Project.</h2>
+                <p class="cs-text">
+                    If you’re ready to build systems that support your business — not complicate it — we should talk.
+                </p>
+                <a href="/contact/" class="cs-button-solid">Free Quote, No Hassle</a>
+            </div>
         </div>
-    </div>
-</section>
-                                
-
-
-                                
-
-
+    </section>
 
     {% include 'sections/cta.html' %}
 
