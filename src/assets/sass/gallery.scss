@@ -2,7 +2,7 @@
 <--- Logos, Graphic Design, & Branding -->
 <--- --------------------------------- -*/
 
-/* Mobile - 360px - Contains hover animation */
+/* Base (keeps your current desktop behaviour) */
 @media only screen and (min-width: 0em) {
     #gallery {
         background: linear-gradient(
@@ -11,14 +11,12 @@
             #EEF8FF 28%,
             #F4FBFF 100%
         );
-        /* Centers button */
         text-align: center;
         padding: var(--sectionPadding);
         position: relative;
-        /* Prevents overflow from the image going off screen */
         overflow: hidden;
         background-color: #f7f7f7;
-        
+
         .cs-container {
             width: 100%;
             max-width: calc(1322 / 16 * 1em);
@@ -26,12 +24,10 @@
         }
 
         .cs-content {
-            /* set text align to left if content needs to be left aligned */
             text-align: center;
             width: 100%;
             display: flex;
             flex-direction: column;
-            /* centers content horizontally, set to flex-start to left align */
             align-items: center;
         }
 
@@ -39,8 +35,8 @@
             margin-bottom: 2rem;
         }
 
+        /* Desktop / larger screens can keep your original “3 columns of stacked tiles” */
         .cs-image-group {
-            /* used rem so it doesn't scale with the font size of on parent */
             font-size: min(1.1vw, 1em);
             width: 100%;
             max-width: calc(1322 / 16 * 1em);
@@ -63,6 +59,7 @@
         .cs-picture {
             display: block;
             position: relative;
+
             img {
                 width: 100%;
                 height: 100%;
@@ -70,17 +67,18 @@
                 position: absolute;
                 top: 0;
                 left: 0;
-                border-radius: 1.5em; 
+                border-radius: 1.5em;
                 transition: transform 0.7s;
                 cursor: pointer;
+
                 &:hover {
                     transform: scale(1.09);
-                    transition: transform 0.7s;
                     outline: none !important;
                 }
             }
         }
 
+        /* Your original fixed tile sizes (used for desktop) */
         .cs-row-1 {
             .cs-picture1 {
                 width: calc(420 / 16 * 1em);
@@ -130,6 +128,56 @@
                 width: calc(420 / 16 * 1em);
                 height: calc(629 / 16 * 1em);
             }
+        }
+    }
+}
+
+/* ✅ Mobile fix ONLY (restores the old “3 columns on phone” look) */
+@media only screen and (max-width: 600px) {
+    #gallery {
+        .cs-image-group {
+            /* switch to a tight 3-col grid like your “good” screenshot */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: calc(12 / 16 * 1rem);
+            align-items: start;
+        }
+
+        /* flatten the 3 “row” wrappers so pictures flow into the grid */
+        .cs-row {
+            display: contents;
+        }
+
+        /* make every tile responsive */
+        .cs-picture {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: calc(16 / 16 * 1rem);
+            overflow: hidden;
+        }
+
+        /* keep the exact proportions of your original sizes */
+        .cs-row-1 {
+            .cs-picture1 { aspect-ratio: 420 / 567; }
+            .cs-picture2 { aspect-ratio: 420 / 629; }
+            .cs-picture3 { aspect-ratio: 420 / 512; }
+        }
+
+        .cs-row-2 {
+            .cs-picture1 { aspect-ratio: 420 / 492; }
+            .cs-picture2 { aspect-ratio: 420 / 517; }
+            .cs-picture3 { aspect-ratio: 420 / 629; }
+        }
+
+        .cs-row-3 {
+            .cs-picture1 { aspect-ratio: 420 / 625; }
+            .cs-picture2 { aspect-ratio: 420 / 452; }
+            .cs-picture3 { aspect-ratio: 420 / 629; }
+        }
+
+        /* on mobile we want “normal” rounding (not em-based) */
+        .cs-picture img {
+            border-radius: inherit;
         }
     }
 }
