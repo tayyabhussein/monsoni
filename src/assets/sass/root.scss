@@ -505,7 +505,7 @@
 		/* prevents padding and border from affecting height and width */
 		box-sizing: border-box;
 		padding: calc(12 / 16 * 1rem) calc(16 / 16 * 1rem);
-		box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+		box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 12px;
 		position: fixed;
 		z-index: 10000;
 		backdrop-filter: blur(10px);
