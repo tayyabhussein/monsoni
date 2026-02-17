@@ -505,13 +505,28 @@
 		/* prevents padding and border from affecting height and width */
 		box-sizing: border-box;
 		padding: calc(12 / 16 * 1rem) calc(16 / 16 * 1rem);
-		
+		box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 		position: fixed;
 		z-index: 10000;
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
 
-	
+		&:before {
+			/* black blurred overlay */
+			content: "";
+			width: 0%;
+			height: 100vh;
+			background: rgba(0, 0, 0, 0.6);
+			opacity: 0;
+			display: block;
+			position: absolute;
+			top: 100%;
+			right: 0;
+			z-index: -11;
+			transition: width 0.5s, opacity 0.3s;
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+		}
 
 		&.cs-active {
 			&:before {
