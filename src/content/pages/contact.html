@@ -75,6 +75,7 @@ tags: "sitemap"
                     </label>
 
                     <button class="cs-button-solid cs-submit" type="submit">Submit</button>
+                    <p id="form-status"></p>
                 </form>
             </div>
 
@@ -145,6 +146,7 @@ tags: "sitemap"
 
     <script>
         const form = document.getElementById("cs-form-265");
+        const status = document.getElementById("form-status");
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -155,6 +157,7 @@ tags: "sitemap"
             
             button.disabled = true;
             button.innerText = "Sending...";
+            status.innerText = "";
 
             const formData = new FormData(form);
 
@@ -175,22 +178,21 @@ tags: "sitemap"
                 });
 
                 let result;
-
                 try {
                     result = await res.json();
                 } catch  {
                     throw new Error("Invalid response from server");
                 }
 
-                if (result.ok) {
-                    alert("Message sent!");
+                if (res.ok && result.ok) {
+                    status.innerText = "✅ Message sent. We’ll be in touch shortly.";
                     form.reset();
                 } else {
-                    alert("Something went wrong, please try again.");
+                    status.innerText = "❌ Something went wrong. Please try again.";
                 }
 
             } catch (err) {
-                alert("Server waking up — please try again in a few seconds.");
+                status.innerText = "⚠️ Server waking up — please try again in a few seconds.";
             } finally {
                 button.disabled = false;
                 button.innerText = "Submit";
