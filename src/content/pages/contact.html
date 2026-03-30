@@ -158,6 +158,7 @@ tags: "sitemap"
             button.disabled = true;
             button.innerText = "Sending...";
             status.innerText = "";
+            status.style.color = ""; // reset colour
 
             const formData = new FormData(form);
 
@@ -185,13 +186,16 @@ tags: "sitemap"
                 }
 
                 if (res.ok && result.ok) {
+                    status.style.color = "green";
                     status.innerText = "✅ Message sent. We’ll be in touch shortly.";
                     form.reset();
                 } else {
+                    status.style.color = "red";
                     status.innerText = "❌ Something went wrong. Please try again.";
                 }
 
             } catch (err) {
+                status.style.color = "orange";
                 status.innerText = "⚠️ Server waking up — please try again in a few seconds.";
             } finally {
                 button.disabled = false;
