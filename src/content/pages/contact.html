@@ -55,7 +55,7 @@ tags: "sitemap"
 
                     <label>
                         Email
-                        <input required type="text" id="email-265" name="email" placeholder="Your email address">
+                        <input required type="email" id="email-265" name="email" placeholder="Your email address">
                     </label>
 
                     <label>
@@ -70,7 +70,7 @@ tags: "sitemap"
 
                     <label class="cs-label-message">
                         Message
-                        <textarea required name="Message" id="message-265"
+                        <textarea required name="message" id="message-265"
                             placeholder="Briefly describe what you’re working on, what’s not working, or what you’re trying to improve."></textarea>
                     </label>
 
@@ -142,5 +142,54 @@ tags: "sitemap"
 
         </div>
     </section>
+
+    <script>
+        const form = document.getElementById("cs-form-265");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const button = form.querySelector(".cs-submit");
+            if (button.disabled) 
+                return;
+            
+            button.disabled = true;
+            button.innerText = "Sending...";
+
+            const formData = new FormData(form);
+
+            const data = {
+                name: formData.get("name"),
+                phone: formData.get("phone"),
+                email: formData.get("email"),
+                message: formData.get("message")
+            };
+
+            try {
+                const res = await fetch("https://monsoni-lead-engine.onrender.com/api/leads", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+
+                if (result.ok) {
+                    alert("Message sent!");
+                    form.reset();
+                } else {
+                    alert("Something went wrong");
+                }
+
+            } catch (err) {
+                alert("Network error");
+            }
+
+            button.disabled = false;
+            button.innerText = "Submit";
+        });
+    </script>
 
 {% endblock %}
