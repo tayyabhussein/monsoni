@@ -174,21 +174,27 @@ tags: "sitemap"
                     body: JSON.stringify(data)
                 });
 
-                const result = await res.json();
+                let result;
+
+                try {
+                    result = await res.json();
+                } catch  {
+                    throw new Error("Invalid response from server");
+                }
 
                 if (result.ok) {
                     alert("Message sent!");
                     form.reset();
                 } else {
-                    alert("Something went wrong");
+                    alert("Something went wrong, please try again.");
                 }
 
             } catch (err) {
-                alert("Network error");
+                alert("Server waking up — please try again in a few seconds.");
+            } finally {
+                button.disabled = false;
+                button.innerText = "Submit";
             }
-
-            button.disabled = false;
-            button.innerText = "Submit";
         });
     </script>
 
