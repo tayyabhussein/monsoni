@@ -276,28 +276,29 @@
             contrast(95%);
         }
 
-     #form-status {
-        margin-top: 1rem;
-        font-size: 0.9rem;
-        opacity: 0;
-        transition: opacity 0.3s ease;
+        #form-status {
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
 
-        &.show {
-            opacity: 1;
-        }
+            &.show {
+                opacity: 1;
+            }
 
-        &.success {
-            color: #0f766e; // muted teal (fits your palette)
-        }
+            &.success {
+                color: #1B2A3A;
+            }
 
-        &.error {
-            color: #b91c1c; // soft red, not aggressive
-        }
+            &.error {
+                color: #b91c1c;
+            }
 
-        &.warning {
-            color: #b45309; // amber/orange, more premium
+            &.warning {
+                color: #b45309;
+            }
         }
-    }
     }
 }
 
