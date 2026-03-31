@@ -157,8 +157,13 @@ tags: "sitemap"
             
             button.disabled = true;
             button.innerText = "Sending...";
+
+            // 🔄 Reset state
+            status
+                .classList
+                .remove("show");
             status.innerText = "";
-            status.style.color = ""; // reset colour
+            status.style.color = "";
 
             const formData = new FormData(form);
 
@@ -198,6 +203,11 @@ tags: "sitemap"
                 status.style.color = "orange";
                 status.innerText = "⚠️ Server waking up — please try again in a few seconds.";
             } finally {
+                // ✨ Trigger fade-in
+                status
+                    .classList
+                    .add("show");
+
                 button.disabled = false;
                 button.innerText = "Submit";
             }

@@ -275,6 +275,17 @@
             brightness(92%)
             contrast(95%);
         }
+
+        #form-status {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+
+            &.show {
+                opacity: 1;
+            }
+        }
     }
 }
 
