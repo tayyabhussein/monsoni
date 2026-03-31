@@ -60,12 +60,19 @@ tags: "sitemap"
 
                     <label>
                         Phone
-                        <input type="text" id="phone-265" name="phone" placeholder="Optional">
+                        <input type="tel" id="phone-265" name="phone" placeholder="Optional">
                     </label>
 
                     <label>
-                        How Did You Find Us
-                        <input type="text" id="find-265" name="find-us" placeholder="Search, referral, article, or other">
+                        How did you find us
+                        <select required id="find-265" name="find-us">
+                            <option value="" disabled selected>Select one</option>
+                            <option value="google">Google</option>
+                            <option value="referral">Referral</option>
+                            <option value="social">Social media</option>
+                            <option value="content">Article / content</option>
+                            <option value="other">Other</option>
+                        </select>
                     </label>
 
                     <label class="cs-label-message">
@@ -158,12 +165,12 @@ tags: "sitemap"
             button.disabled = true;
             button.innerText = "Sending...";
 
-            // 🔄 Reset state
+            // 🔄 Reset state (cleaner order)
+            status.innerText = "";
+            void status.offsetWidth; // force reflow for clean animation restart
             status
                 .classList
                 .remove("show", "success", "error", "warning");
-            void status.offsetWidth; // force reflow for clean animation restart
-            status.innerText = "";
 
             const formData = new FormData(form);
 
@@ -171,7 +178,8 @@ tags: "sitemap"
                 name: formData.get("name"),
                 phone: formData.get("phone"),
                 email: formData.get("email"),
-                message: formData.get("message")
+                message: formData.get("message"),
+                findUs: formData.get("find-us") // ✅ added
             };
 
             try {
