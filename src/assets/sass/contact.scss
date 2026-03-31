@@ -63,7 +63,8 @@
             }
 
             input,
-            textarea {
+            textarea,
+            select {
                 font-size: calc(16 / 16 * 1rem);
                 width: 100%;
                 height: calc(64 / 16 * 1rem);
@@ -74,6 +75,8 @@
                 /* prevents border & padding from affecting height */
                 box-sizing: border-box;
                 transition: border 0.3s;
+                background: transparent;
+                color: var(--text-muted);
 
                 &:hover {
                     border: 1px solid var(--primary);
