@@ -161,9 +161,9 @@ tags: "sitemap"
             // 🔄 Reset state
             status
                 .classList
-                .remove("show");
+                .remove("show", "success", "error", "warning");
+            void status.offsetWidth; // force reflow for clean animation restart
             status.innerText = "";
-            status.style.color = "";
 
             const formData = new FormData(form);
 
@@ -191,19 +191,25 @@ tags: "sitemap"
                 }
 
                 if (res.ok && result.ok) {
-                    status.style.color = "green";
+                    status
+                        .classList
+                        .add("success");
                     status.innerText = "✅ Message sent. We’ll be in touch shortly.";
                     form.reset();
                 } else {
-                    status.style.color = "red";
+                    status
+                        .classList
+                        .add("error");
                     status.innerText = "❌ Something went wrong. Please try again.";
                 }
 
             } catch (err) {
-                status.style.color = "orange";
+                status
+                    .classList
+                    .add("warning");
                 status.innerText = "⚠️ Server waking up — please try again in a few seconds.";
             } finally {
-                // ✨ Trigger fade-in
+                // ✨ Fade-in
                 status
                     .classList
                     .add("show");
