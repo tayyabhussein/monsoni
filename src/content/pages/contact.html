@@ -167,7 +167,7 @@ tags: "sitemap"
 
             // 🔄 Reset state (cleaner order)
             status.innerText = "";
-            void status.offsetWidth; // force reflow for clean animation restart
+            void status.offsetWidth;
             status
                 .classList
                 .remove("show", "success", "error", "warning");
@@ -175,11 +175,11 @@ tags: "sitemap"
             const formData = new FormData(form);
 
             const data = {
-                name: formData.get("name"),
+                name: formData.get("name")?.trim(),
                 phone: formData.get("phone"),
-                email: formData.get("email"),
-                message: formData.get("message"),
-                findUs: formData.get("find-us") // ✅ added
+                email: formData.get("email")?.trim(),
+                message: formData.get("message")?.trim(),
+                findUs: formData.get("find-us")
             };
 
             try {
@@ -203,7 +203,12 @@ tags: "sitemap"
                         .classList
                         .add("success");
                     status.innerText = "✅ Message sent. We’ll be in touch shortly.";
+
                     form.reset();
+                    document
+                        .getElementById("find-265")
+                        .selectedIndex = 0; // ✅ reset dropdown cleanly
+
                 } else {
                     status
                         .classList
@@ -217,7 +222,6 @@ tags: "sitemap"
                     .add("warning");
                 status.innerText = "⚠️ Server waking up — please try again in a few seconds.";
             } finally {
-                // ✨ Fade-in
                 status
                     .classList
                     .add("show");
