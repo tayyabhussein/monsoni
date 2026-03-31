@@ -276,27 +276,43 @@
             contrast(95%);
         }
 
-        #form-status {
+      #form-status {
             margin-top: 1.25rem;
             font-size: 0.9rem;
             font-weight: 500;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            padding: 0.6rem 0.9rem;
+            border-radius: 0.5rem;
+
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            transform: translateY(4px);
 
             &.show {
                 opacity: 1;
+                transform: translateY(0);
             }
 
             &.success {
                 color: #1B2A3A;
+                background: rgba(94, 230, 255, 0.12);
+                border: 1px solid rgba(94, 230, 255, 0.25);
             }
 
             &.error {
                 color: #b91c1c;
+                background: rgba(185, 28, 28, 0.08);
+                border: 1px solid rgba(185, 28, 28, 0.2);
             }
 
             &.warning {
                 color: #b45309;
+                background: rgba(180, 83, 9, 0.08);
+                border: 1px solid rgba(180, 83, 9, 0.2);
             }
         }
     }
