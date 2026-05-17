@@ -44,7 +44,8 @@
             font-weight: 500;
         }
 
-        input {
+        input,
+        select {
             width: 100%;
             min-height: calc(48 / 16 * 1rem);
             padding: 0 calc(16 / 16 * 1rem);
@@ -58,6 +59,17 @@
                 outline: none;
                 border-color: rgba(62, 220, 255, 0.75);
                 box-shadow: 0 0 0 3px rgba(62, 220, 255, 0.18);
+            }
+        }
+
+        select {
+            min-width: calc(136 / 16 * 1rem);
+            cursor: pointer;
+            text-transform: capitalize;
+
+            &:disabled {
+                cursor: wait;
+                opacity: 0.65;
             }
         }
 
@@ -185,7 +197,8 @@
                 color: var(--bodyTextColorWhite);
             }
 
-            input {
+            input,
+            select {
                 border-color: rgba(94, 230, 255, 0.2);
                 background: rgba(7, 11, 20, 0.85);
                 color: var(--bodyTextColorWhite);
