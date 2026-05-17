@@ -463,3 +463,59 @@ site_url: https://testing-decapbridge.netlify.app
 
 2. Push changes to the repo and test the authentication system. As the admin of the site, your login credentials to access the Decap dashboard are the same as your decapbridge.com credentials.
 3. Invite your client from your decapbridge dashboard. This will create a decapbridge collaborator account for them. From there, they will be able to access their Decap dashboard, reset their password etc.
+
+## Internal Tools
+
+### Internal Leads Dashboard
+
+The frontend includes a hidden internal leads dashboard at:
+
+/internal/leads/
+
+This page is used to view recent contact form leads from the protected backend lead engine.
+
+What it does:
+
+- Loads recent leads from the backend API
+- Requires an admin token before lead data can be viewed
+- Stores the entered token only in sessionStorage
+- Displays lead details in a simple internal dashboard table
+- Is hidden from public navigation
+- Is excluded from collections/sitemap
+- Includes noindex, nofollow
+
+Backend endpoint used:
+
+GET https://monsoni-lead-engine.onrender.com/api/leads
+
+Required request header:
+
+Authorization: Bearer <ADMIN_API_TOKEN>
+
+Security notes:
+
+- Do not hardcode ADMIN_API_TOKEN in frontend code.
+- Do not expose private environment variables in this repo.
+- The dashboard URL is hidden, but the page itself is not a full login system.
+- Lead data is protected by the backend API token check.
+
+Local testing:
+
+Run the frontend locally:
+
+npm install
+npm start
+
+Open:
+
+http://localhost:8080/internal/leads/
+
+Paste the admin token and click “Load leads”.
+
+Live testing:
+
+Open:
+
+https://monsoni.net/internal/leads/
+
+Paste the admin token and click “Load leads”.
