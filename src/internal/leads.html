@@ -1,0 +1,57 @@
+---
+title: "Internal Leads | Monsoni"
+description: "Internal lead dashboard for Monsoni."
+permalink: "/internal/leads/"
+eleventyExcludeFromCollections: true
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="/assets/css/internal-leads.css">
+    <script defer src="/assets/js/internal-leads.js"></script>
+{% endblock %}
+
+{% block body %}
+    <section id="internal-leads">
+        <div class="cs-container">
+            <div class="leads-header">
+                <p class="cs-topper">Internal</p>
+                <h1 class="cs-title">Contact Leads</h1>
+                <p class="cs-text">Paste the admin token for this session, then load the latest leads from the protected lead engine.</p>
+            </div>
+
+            <div class="leads-controls" aria-label="Lead dashboard controls">
+                <label class="token-field" for="admin-token">
+                    Admin token
+                    <input id="admin-token" type="password" autocomplete="new-password" placeholder="Paste admin token">
+                </label>
+
+                <div class="button-row">
+                    <button class="cs-button-solid" id="load-leads" type="button">Load leads</button>
+                    <button class="clear-button" id="clear-token" type="button">Clear token</button>
+                </div>
+            </div>
+
+            <p id="leads-status" class="leads-status" role="status" aria-live="polite"></p>
+
+            <div class="table-wrap" hidden>
+                <table class="leads-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Submitted at</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Source</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+{% endblock %}
