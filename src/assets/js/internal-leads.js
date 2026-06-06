@@ -6,8 +6,16 @@ const tokenInput = document.getElementById("admin-token");
 const loadButton = document.getElementById("load-leads");
 const clearButton = document.getElementById("clear-token");
 const statusMessage = document.getElementById("leads-status");
+const filterControls = document.getElementById("leads-filters");
+const searchInput = document.getElementById("lead-search");
+const statusFilter = document.getElementById("lead-status-filter");
+const clearFiltersButton = document.getElementById("clear-filters");
+const leadCount = document.getElementById("lead-count");
+const noResultsMessage = document.getElementById("leads-no-results");
 const tableWrap = document.querySelector(".table-wrap");
 const leadsBody = document.getElementById("leads-body");
+
+let allLeads = [];
 
 const setStatus = (message, type = "info") => {
     statusMessage.textContent = message;
@@ -48,6 +56,60 @@ const getLeadStatus = (lead) => (
     LEAD_STATUS_OPTIONS.includes(lead.lead_status) ? lead.lead_status : "new"
 );
 
+const getSearchValue = (value) => String(value ?? "").toLowerCase();
+
+const getLeadSearchText = (lead) => [
+    lead.name,
+    lead.email,
+    lead.phone,
+    lead.company,
+    lead.message,
+    lead.findUs,
+    getLeadStatus(lead),
+].map(getSearchValue).join(" ");
+
+const getFilteredLeads = () => {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const selectedStatus = statusFilter.value;
+
+    return allLeads.filter((lead) => {
+        if (selectedStatus && getLeadStatus(lead) !== selectedStatus) {
+            return false;
+        }
+
+        if (!searchTerm) {
+            return true;
+        }
+
+        return getLeadSearchText(lead).includes(searchTerm);
+    });
+};
+
+const updateFilterSummary = (filteredLeads) => {
+    leadCount.textContent = `Showing ${filteredLeads.length} of ${allLeads.length} lead${allLeads.length === 1 ? "" : "s"}`;
+};
+
+const renderFilteredLeads = () => {
+    const filteredLeads = getFilteredLeads();
+    const hasLeads = allLeads.length > 0;
+    const hasResults = filteredLeads.length > 0;
+
+    filterControls.hidden = !hasLeads;
+    noResultsMessage.hidden = !hasLeads || hasResults;
+    renderLeads(filteredLeads);
+    tableWrap.hidden = hasLeads && !hasResults;
+
+    if (hasLeads) {
+        updateFilterSummary(filteredLeads);
+    }
+};
+
+const clearFilters = () => {
+    searchInput.value = "";
+    statusFilter.value = "";
+    renderFilteredLeads();
+};
+
 const updateLeadStatus = async (select, leadId, previousValue) => {
     const token = getToken();
     const nextValue = select.value;
@@ -82,6 +144,10 @@ const updateLeadStatus = async (select, leadId, previousValue) => {
         }
 
         select.dataset.currentValue = nextValue;
+        allLeads = allLeads.map((lead) => (
+            lead.id === leadId ? { ...lead, lead_status: nextValue } : lead
+        ));
+        renderFilteredLeads();
         setStatus(`Lead status updated to ${nextValue}.`, "success");
     } catch (error) {
         select.value = previousValue;
@@ -150,6 +216,8 @@ const loadLeads = async () => {
 
     if (!token) {
         tableWrap.hidden = true;
+        filterControls.hidden = true;
+        noResultsMessage.hidden = true;
         setStatus("Paste your admin token before loading leads.", "error");
         tokenInput.focus();
         return;
@@ -168,6 +236,8 @@ const loadLeads = async () => {
 
         if (response.status === 401) {
             tableWrap.hidden = true;
+            filterControls.hidden = true;
+            noResultsMessage.hidden = true;
             setStatus("Unauthorized. Check your admin token.", "error");
             return;
         }
@@ -184,10 +254,13 @@ const loadLeads = async () => {
             throw new Error("Lead engine returned an unexpected response.");
         }
 
-        renderLeads(result.leads);
+        allLeads = result.leads;
+        renderFilteredLeads();
         setStatus(result.leads.length ? `Loaded ${result.leads.length} lead${result.leads.length === 1 ? "" : "s"}.` : "No leads found.", "success");
     } catch (error) {
         tableWrap.hidden = true;
+        filterControls.hidden = true;
+        noResultsMessage.hidden = true;
         setStatus(error.message || "Unable to load leads. Please try again.", "error");
     } finally {
         setLoading(false);
@@ -197,7 +270,12 @@ const loadLeads = async () => {
 const clearToken = () => {
     sessionStorage.removeItem(TOKEN_KEY);
     tokenInput.value = "";
+    allLeads = [];
+    searchInput.value = "";
+    statusFilter.value = "";
     tableWrap.hidden = true;
+    filterControls.hidden = true;
+    noResultsMessage.hidden = true;
     leadsBody.replaceChildren();
     setStatus("Token cleared for this browser session.");
     tokenInput.focus();
@@ -207,6 +285,9 @@ tokenInput.value = sessionStorage.getItem(TOKEN_KEY) || "";
 
 loadButton.addEventListener("click", loadLeads);
 clearButton.addEventListener("click", clearToken);
+searchInput.addEventListener("input", renderFilteredLeads);
+statusFilter.addEventListener("change", renderFilteredLeads);
+clearFiltersButton.addEventListener("click", clearFilters);
 tokenInput.addEventListener("input", () => {
     const token = getToken();
 

@@ -36,7 +36,26 @@
             box-shadow: 0 18px 55px rgba(10, 18, 32, 0.08);
         }
 
-        .token-field {
+        .leads-filters {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: end;
+            gap: calc(16 / 16 * 1rem);
+            width: 100%;
+            margin-bottom: calc(16 / 16 * 1rem);
+            padding: clamp(1rem, 3vw, 1.25rem);
+            border: 1px solid rgba(27, 42, 58, 0.12);
+            border-radius: calc(8 / 16 * 1rem);
+            background: rgba(255, 255, 255, 0.62);
+            box-shadow: 0 18px 55px rgba(10, 18, 32, 0.08);
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        .token-field,
+        .filter-field {
             display: grid;
             gap: calc(8 / 16 * 1rem);
             color: var(--headerColor);
@@ -122,6 +141,23 @@
             color: #b42318;
         }
 
+        .lead-count,
+        .leads-no-results {
+            margin: 0;
+            color: var(--bodyTextColor);
+            font-size: calc(15 / 16 * 1rem);
+            line-height: 1.45;
+        }
+
+        .lead-count {
+            font-weight: 600;
+        }
+
+        .leads-no-results {
+            margin-bottom: calc(16 / 16 * 1rem);
+            font-weight: 500;
+        }
+
         .table-wrap {
             width: 100%;
             overflow-x: auto;
@@ -176,6 +212,10 @@
             align-items: end;
         }
 
+        .leads-filters {
+            grid-template-columns: minmax(calc(260 / 16 * 1rem), 1fr) minmax(calc(180 / 16 * 1rem), auto) auto auto;
+        }
+
         .button-row {
             flex-wrap: nowrap;
         }
@@ -186,6 +226,7 @@
     body.dark-mode {
         #internal-leads {
             .leads-controls,
+            .leads-filters,
             .table-wrap {
                 border-color: rgba(94, 230, 255, 0.18);
                 background: rgba(12, 19, 34, 0.78);
@@ -193,6 +234,7 @@
             }
 
             .token-field,
+            .filter-field,
             th {
                 color: var(--bodyTextColorWhite);
             }
@@ -219,6 +261,11 @@
 
             .leads-status[data-type="error"] {
                 color: #fca5a5;
+            }
+
+            .lead-count,
+            .leads-no-results {
+                color: rgba(250, 251, 252, 0.88);
             }
 
             th {

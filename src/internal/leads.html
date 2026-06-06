@@ -35,6 +35,28 @@ eleventyExcludeFromCollections: true
 
             <p id="leads-status" class="leads-status" role="status" aria-live="polite"></p>
 
+            <div class="leads-filters" id="leads-filters" aria-label="Lead filters" hidden>
+                <label class="filter-field" for="lead-search">
+                    Search leads
+                    <input id="lead-search" type="search" autocomplete="off" placeholder="Search by name, email, phone, company, source, status, or message">
+                </label>
+
+                <label class="filter-field" for="lead-status-filter">
+                    Lead status
+                    <select id="lead-status-filter">
+                        <option value="">All statuses</option>
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="closed">Closed</option>
+                    </select>
+                </label>
+
+                <p id="lead-count" class="lead-count" aria-live="polite"></p>
+                <button class="clear-button filter-clear" id="clear-filters" type="button">Clear filters</button>
+            </div>
+
+            <p id="leads-no-results" class="leads-no-results" role="status" aria-live="polite" hidden>No leads match the current filters.</p>
+
             <div class="table-wrap" hidden>
                 <table class="leads-table">
                     <thead>
