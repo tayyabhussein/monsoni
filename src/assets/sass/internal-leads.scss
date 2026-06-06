@@ -213,7 +213,7 @@
         }
 
         .leads-filters {
-            grid-template-columns: minmax(calc(260 / 16 * 1rem), 1fr) minmax(calc(180 / 16 * 1rem), auto) auto auto;
+            grid-template-columns: minmax(calc(260 / 16 * 1rem), 1fr) minmax(calc(180 / 16 * 1rem), auto) auto auto auto;
         }
 
         .button-row {

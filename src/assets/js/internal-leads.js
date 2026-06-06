@@ -14,6 +14,7 @@ const leadCount = document.getElementById("lead-count");
 const noResultsMessage = document.getElementById("leads-no-results");
 const tableWrap = document.querySelector(".table-wrap");
 const leadsBody = document.getElementById("leads-body");
+const exportButton = document.getElementById("export-csv");
 
 let allLeads = [];
 
@@ -85,6 +86,86 @@ const getFilteredLeads = () => {
     });
 };
 
+const normalizeCsvValue = (value) => {
+    let text = String(value ?? "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+
+    if (/^[=+\-@]/.test(text)) {
+        text = `'${text}`;
+    }
+
+    const escaped = text.replace(/"/g, '""');
+    return `"${escaped}"`;
+};
+
+const createCsvRow = (cells) => cells.map(normalizeCsvValue).join(",");
+
+const getExportFilename = () => {
+    const date = new Date().toISOString().slice(0, 10);
+    return `monsoni-leads-${date}.csv`;
+};
+
+const buildLeadsCsv = (leads) => {
+    const header = [
+        "Submitted at",
+        "Name",
+        "Email",
+        "Phone",
+        "Source",
+        "Lead status",
+        "Message",
+    ];
+
+    const rows = [createCsvRow(header)];
+
+    leads.forEach((lead) => {
+        rows.push(createCsvRow([
+            formatDate(getLeadDate(lead)),
+            lead.name,
+            lead.email,
+            lead.phone,
+            lead.findUs,
+            getLeadStatus(lead),
+            lead.message,
+        ]));
+    });
+
+    return rows.join("\r\n");
+};
+
+const updateExportState = () => {
+    if (exportButton) {
+        exportButton.disabled = allLeads.length === 0;
+    }
+};
+
+const exportLeadsCsv = () => {
+    if (!allLeads.length) {
+        setStatus("Load leads before exporting CSV.", "error");
+        return;
+    }
+
+    const visibleLeads = getFilteredLeads();
+
+    if (!visibleLeads.length) {
+        setStatus("No visible leads to export. Change filters before exporting.", "error");
+        return;
+    }
+
+    const csvText = buildLeadsCsv(visibleLeads);
+    const blob = new Blob(["\uFEFF", csvText], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = getExportFilename();
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    setStatus(`Exported ${visibleLeads.length} visible lead${visibleLeads.length === 1 ? "" : "s"} to CSV.`, "success");
+};
+
 const updateFilterSummary = (filteredLeads) => {
     leadCount.textContent = `Showing ${filteredLeads.length} of ${allLeads.length} lead${allLeads.length === 1 ? "" : "s"}`;
 };
@@ -98,6 +179,8 @@ const renderFilteredLeads = () => {
     noResultsMessage.hidden = !hasLeads || hasResults;
     renderLeads(filteredLeads);
     tableWrap.hidden = hasLeads && !hasResults;
+
+    updateExportState();
 
     if (hasLeads) {
         updateFilterSummary(filteredLeads);
@@ -264,6 +347,7 @@ const loadLeads = async () => {
         setStatus(error.message || "Unable to load leads. Please try again.", "error");
     } finally {
         setLoading(false);
+        updateExportState();
     }
 };
 
@@ -278,6 +362,7 @@ const clearToken = () => {
     noResultsMessage.hidden = true;
     leadsBody.replaceChildren();
     setStatus("Token cleared for this browser session.");
+    updateExportState();
     tokenInput.focus();
 };
 
@@ -288,6 +373,9 @@ clearButton.addEventListener("click", clearToken);
 searchInput.addEventListener("input", renderFilteredLeads);
 statusFilter.addEventListener("change", renderFilteredLeads);
 clearFiltersButton.addEventListener("click", clearFilters);
+if (exportButton) {
+    exportButton.addEventListener("click", exportLeadsCsv);
+}
 tokenInput.addEventListener("input", () => {
     const token = getToken();
 
