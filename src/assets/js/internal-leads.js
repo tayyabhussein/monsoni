@@ -1,5 +1,7 @@
-const ENDPOINT = "https://monsoni-lead-engine.onrender.com/api/leads";
-const TOKEN_KEY = "monsoniAdminToken";
+const leadSystemConfig = window.LEAD_SYSTEM_CONFIG || {};
+const ENDPOINT = leadSystemConfig.endpoint;
+const TOKEN_KEY = leadSystemConfig.tokenStorageKey || "leadAdminToken";
+const CSV_FILENAME_PREFIX = leadSystemConfig.csvFilenamePrefix || "leads";
 const LEAD_STATUS_OPTIONS = ["new", "contacted", "closed"];
 
 const tokenInput = document.getElementById("admin-token");
@@ -102,7 +104,16 @@ const createCsvRow = (cells) => cells.map(normalizeCsvValue).join(",");
 
 const getExportFilename = () => {
     const date = new Date().toISOString().slice(0, 10);
-    return `monsoni-leads-${date}.csv`;
+    return `${CSV_FILENAME_PREFIX}-${date}.csv`;
+};
+
+const hasLeadEndpoint = () => {
+    if (ENDPOINT) {
+        return true;
+    }
+
+    setStatus("Lead system endpoint is not configured.", "error");
+    return false;
 };
 
 const buildLeadsCsv = (leads) => {
@@ -202,6 +213,11 @@ const updateLeadStatus = async (select, leadId, previousValue) => {
     const token = getToken();
     const nextValue = select.value;
 
+    if (!hasLeadEndpoint()) {
+        select.value = previousValue;
+        return;
+    }
+
     if (!token) {
         select.value = previousValue;
         setStatus("Paste your admin token before updating a lead status.", "error");
@@ -278,6 +294,10 @@ const createLeadStatusCell = (lead) => {
 const updateLeadAdminNotes = async (button, textarea, leadId) => {
     const token = getToken();
     const adminNotes = textarea.value;
+
+    if (!hasLeadEndpoint()) {
+        return;
+    }
 
     if (!leadId) {
         setStatus("Unable to save this note because the lead is missing an ID.", "error");
@@ -393,6 +413,13 @@ const getToken = () => tokenInput.value.trim();
 
 const loadLeads = async () => {
     const token = getToken();
+
+    if (!hasLeadEndpoint()) {
+        tableWrap.hidden = true;
+        filterControls.hidden = true;
+        noResultsMessage.hidden = true;
+        return;
+    }
 
     if (!token) {
         tableWrap.hidden = true;

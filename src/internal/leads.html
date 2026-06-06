@@ -10,6 +10,9 @@ eleventyExcludeFromCollections: true
 {% block head %}
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="/assets/css/internal-leads.css">
+    <script>
+        window.LEAD_SYSTEM_CONFIG = {{ leadSystem.publicConfigJson | safe }};
+    </script>
     <script defer src="/assets/js/internal-leads.js"></script>
 {% endblock %}
 

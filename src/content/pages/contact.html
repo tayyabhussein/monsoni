@@ -152,8 +152,12 @@ tags: "sitemap"
     </section>
 
     <script>
+        window.LEAD_SYSTEM_CONFIG = {{ leadSystem.publicConfigJson | safe }};
+
         const form = document.getElementById("cs-form-265");
         const status = document.getElementById("form-status");
+        const leadSystemConfig = window.LEAD_SYSTEM_CONFIG || {};
+        const leadApiEndpoint = leadSystemConfig.endpoint;
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -183,7 +187,11 @@ tags: "sitemap"
             };
 
             try {
-                const res = await fetch("https://monsoni-lead-engine.onrender.com/api/leads", {
+                if (!leadApiEndpoint) {
+                    throw new Error("Lead system endpoint is not configured.");
+                }
+
+                const res = await fetch(leadApiEndpoint, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -219,8 +227,10 @@ tags: "sitemap"
             } catch (err) {
                 status
                     .classList
-                    .add("warning");
-                status.innerText = "⚠️ Server waking up — please try again in a few seconds.";
+                    .add(err.message === "Lead system endpoint is not configured." ? "error" : "warning");
+                status.innerText = err.message === "Lead system endpoint is not configured."
+                    ? "Lead system endpoint is not configured."
+                    : "⚠️ Server waking up — please try again in a few seconds.";
             } finally {
                 status
                     .classList
