@@ -181,12 +181,14 @@ const renderFilteredLeads = () => {
     filterControls.hidden = !hasLeads;
     noResultsMessage.hidden = !hasLeads || hasResults;
     renderLeads(filteredLeads);
-    tableWrap.hidden = hasLeads && !hasResults;
+    tableWrap.hidden = !hasResults;
 
     updateExportState();
 
     if (hasLeads) {
         updateFilterSummary(filteredLeads);
+    } else {
+        leadCount.textContent = "";
     }
 };
 
@@ -385,8 +387,6 @@ const renderLeads = (leads) => {
 
         leadsBody.append(row, createLeadNotesRow(lead));
     });
-
-    tableWrap.hidden = false;
 };
 
 const getToken = () => tokenInput.value.trim();
