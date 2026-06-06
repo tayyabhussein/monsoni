@@ -66,6 +66,7 @@ const getLeadSearchText = (lead) => [
     lead.company,
     lead.message,
     lead.findUs,
+    lead.admin_notes,
     getLeadStatus(lead),
 ].map(getSearchValue).join(" ");
 
@@ -113,6 +114,7 @@ const buildLeadsCsv = (leads) => {
         "Source",
         "Lead status",
         "Message",
+        "Admin notes",
     ];
 
     const rows = [createCsvRow(header)];
@@ -126,6 +128,7 @@ const buildLeadsCsv = (leads) => {
             lead.findUs,
             getLeadStatus(lead),
             lead.message,
+            lead.admin_notes,
         ]));
     });
 
@@ -270,6 +273,100 @@ const createLeadStatusCell = (lead) => {
     return cell;
 };
 
+const updateLeadAdminNotes = async (button, textarea, leadId) => {
+    const token = getToken();
+    const adminNotes = textarea.value;
+
+    if (!leadId) {
+        setStatus("Unable to save this note because the lead is missing an ID.", "error");
+        return;
+    }
+
+    if (!token) {
+        setStatus("Paste your admin token before saving a private note.", "error");
+        tokenInput.focus();
+        return;
+    }
+
+    sessionStorage.setItem(TOKEN_KEY, token);
+    button.disabled = true;
+    textarea.disabled = true;
+    button.textContent = "Saving...";
+    setStatus("Saving private internal note...");
+
+    try {
+        const response = await fetch(`${ENDPOINT}/${encodeURIComponent(leadId)}/admin-notes`, {
+            method: "PATCH",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ admin_notes: adminNotes }),
+        });
+
+        if (response.status === 401) {
+            throw new Error("Unauthorized. Check your admin token.");
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to save private note. Please try again.");
+        }
+
+        allLeads = allLeads.map((lead) => (
+            lead.id === leadId ? { ...lead, admin_notes: adminNotes } : lead
+        ));
+        renderFilteredLeads();
+        setStatus("Private internal note saved.", "success");
+    } catch (error) {
+        setStatus(error.message || "Unable to save private note. Please try again.", "error");
+        button.disabled = false;
+        textarea.disabled = false;
+        button.textContent = "Save note";
+    }
+};
+
+const createLeadNotesRow = (lead) => {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    const notesWrap = document.createElement("div");
+    const label = document.createElement("label");
+    const labelText = document.createElement("span");
+    const textarea = document.createElement("textarea");
+    const button = document.createElement("button");
+
+    row.className = "lead-notes-row";
+    cell.className = "lead-notes-cell";
+    cell.colSpan = 7;
+    notesWrap.className = "lead-notes";
+    label.className = "lead-notes-field";
+    labelText.className = "lead-notes-label";
+    labelText.textContent = "Private internal notes";
+    textarea.className = "lead-notes-input";
+    textarea.placeholder = "Add private internal notes...";
+    textarea.value = lead.admin_notes || "";
+    textarea.dataset.leadNotesInput = lead.id || "";
+    textarea.setAttribute("aria-label", `Private internal notes for ${lead.name || lead.email || "lead"}`);
+    button.className = "clear-button lead-notes-save";
+    button.type = "button";
+    button.textContent = "Save note";
+    button.dataset.leadNotesSave = lead.id || "";
+
+    if (!lead.id) {
+        button.disabled = true;
+    }
+
+    button.addEventListener("click", () => {
+        updateLeadAdminNotes(button, textarea, lead.id);
+    });
+
+    label.append(labelText, textarea);
+    notesWrap.append(label, button);
+    cell.append(notesWrap);
+    row.append(cell);
+
+    return row;
+};
+
 const renderLeads = (leads) => {
     leadsBody.replaceChildren();
 
@@ -286,7 +383,7 @@ const renderLeads = (leads) => {
             createCell(lead.message),
         );
 
-        leadsBody.append(row);
+        leadsBody.append(row, createLeadNotesRow(lead));
     });
 
     tableWrap.hidden = false;
