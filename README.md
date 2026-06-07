@@ -474,6 +474,38 @@ The frontend includes a hidden internal leads dashboard at:
 
 This page is used to view recent contact form leads from the protected backend lead engine.
 
+### Lead System Setup
+
+Lead system settings live in `src/_data/leadSystem.js`. When this repository is cloned for a new client, updating this file is a required setup step. The current Monsoni site intentionally points at the live Monsoni lead backend; if a cloned client site forgets to change `leadSystem.endpoint`, public contact form submissions could be sent to the Monsoni backend.
+
+The frontend config flow is:
+
+- `src/_data/leadSystem.js` defines the public lead system config at build time.
+- `window.LEAD_SYSTEM_CONFIG` receives that config on the public contact form and internal leads dashboard pages.
+- The public contact form posts lead submissions to `window.LEAD_SYSTEM_CONFIG.endpoint`.
+- The internal lead dashboard reads the same endpoint, stores the admin token under the configured session storage key, and uses the configured CSV filename prefix for exports.
+
+Key config values:
+
+- `endpoint`: Base lead API URL. For Monsoni this is `https://monsoni-lead-engine.onrender.com/api/leads`; cloned client sites must change it to their own backend route.
+- `tokenStorageKey`: Browser `sessionStorage` key used by the internal dashboard for the admin token. The token is not hardcoded in the frontend.
+- `csvFilenamePrefix`: Prefix used for downloaded lead CSV filenames.
+
+Expected backend route contract:
+
+- `POST /api/leads`: Public contact form submission. Expects JSON fields `name`, `email`, `phone`, `findUs`, and `message`.
+- `GET /api/leads`: Internal dashboard lead list. Requires `Authorization: Bearer <ADMIN_API_TOKEN>` and returns `{ ok: true, leads: [...] }`.
+- `PATCH /api/leads/:id/lead-status`: Internal dashboard lead status update. Requires Bearer token auth and expects `{ leadStatus: "new" | "contacted" | "closed" }`.
+- `PATCH /api/leads/:id/admin-notes`: Internal dashboard private notes update. Requires Bearer token auth and expects `{ admin_notes: "..." }`.
+
+Expected field contract:
+
+- Public fields: `name`, `email`, `phone`, `findUs`, `message`.
+- Admin fields: `lead_status`, `admin_notes`.
+- Display fields: `id`, plus `submitted_at` or `created_at`.
+
+The backend remains the source of truth for validation. The frontend adds matching `maxlength` attributes where the browser supports them: `name` 120, `email` 254, `phone` 40, `message` 5000, and internal `admin_notes` 5000. The `findUs` public field is a select in the current contact form, so no `maxlength` attribute is applied there.
+
 What it does:
 
 - Loads recent leads from the backend API
@@ -484,7 +516,7 @@ What it does:
 - Is excluded from collections/sitemap
 - Includes noindex, nofollow
 
-Backend endpoint used:
+Backend endpoint used by the current Monsoni config:
 
 GET https://monsoni-lead-engine.onrender.com/api/leads
 

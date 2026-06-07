@@ -50,17 +50,17 @@ tags: "sitemap"
                 <form id="cs-form-265" name="Contact Form" method="post">
                     <label>
                         Name
-                        <input required type="text" id="name-265" name="name" placeholder="Your name">
+                        <input required type="text" id="name-265" name="name" placeholder="Your name" maxlength="120">
                     </label>
 
                     <label>
                         Email
-                        <input required type="email" id="email-265" name="email" placeholder="Your email address">
+                        <input required type="email" id="email-265" name="email" placeholder="Your email address" maxlength="254">
                     </label>
 
                     <label>
                         Phone
-                        <input type="tel" id="phone-265" name="phone" placeholder="Optional">
+                        <input type="tel" id="phone-265" name="phone" placeholder="Optional" maxlength="40">
                     </label>
 
                     <label>
@@ -78,7 +78,8 @@ tags: "sitemap"
                     <label class="cs-label-message">
                         Message
                         <textarea required name="message" id="message-265"
-                            placeholder="Briefly describe what you’re working on, what’s not working, or what you’re trying to improve."></textarea>
+                            placeholder="Briefly describe what you’re working on, what’s not working, or what you’re trying to improve."
+                            maxlength="5000"></textarea>
                     </label>
 
                     <button class="cs-button-solid cs-submit" type="submit">Submit</button>

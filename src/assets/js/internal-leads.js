@@ -366,6 +366,7 @@ const createLeadNotesRow = (lead) => {
     textarea.className = "lead-notes-input";
     textarea.placeholder = "Add private internal notes...";
     textarea.value = lead.admin_notes || "";
+    textarea.setAttribute("maxlength", "5000");
     textarea.dataset.leadNotesInput = lead.id || "";
     textarea.setAttribute("aria-label", `Private internal notes for ${lead.name || lead.email || "lead"}`);
     button.className = "clear-button lead-notes-save";
