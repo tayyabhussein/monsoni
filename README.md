@@ -480,6 +480,8 @@ Lead system settings live in `src/_data/leadSystem.js`. When this repository is 
 
 For the full two-repo clone-and-configure workflow, see [Client Clone Playbook: Monsoni Lead System](docs/client-clone-playbook.md).
 
+For maintaining the current live Monsoni baseline, use the [Lead System Operational Handoff](docs/lead-system-operational-handoff.md).
+
 The frontend config flow is:
 
 - `src/_data/leadSystem.js` defines the public lead system config at build time.
