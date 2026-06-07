@@ -49,9 +49,10 @@ const formatDate = (value) => {
 
 const getLeadDate = (lead) => lead.submitted_at || lead.created_at || "";
 
-const createCell = (text) => {
+const createCell = (text, label) => {
     const cell = document.createElement("td");
     cell.textContent = text || "";
+    cell.dataset.label = label;
     return cell;
 };
 
@@ -265,6 +266,8 @@ const createLeadStatusCell = (lead) => {
     const cell = document.createElement("td");
     const currentValue = getLeadStatus(lead);
 
+    cell.dataset.label = "Status";
+
     if (!lead.id) {
         cell.textContent = currentValue;
         return cell;
@@ -396,14 +399,15 @@ const renderLeads = (leads) => {
     leads.forEach((lead) => {
         const row = document.createElement("tr");
 
+        row.className = "lead-summary-row";
         row.append(
-            createCell(formatDate(getLeadDate(lead))),
-            createCell(lead.name),
-            createCell(lead.email),
-            createCell(lead.phone),
-            createCell(lead.findUs),
+            createCell(formatDate(getLeadDate(lead)), "Submitted"),
+            createCell(lead.name, "Name"),
+            createCell(lead.email, "Email"),
+            createCell(lead.phone, "Phone"),
+            createCell(lead.findUs, "Source"),
             createLeadStatusCell(lead),
-            createCell(lead.message),
+            createCell(lead.message, "Message"),
         );
 
         leadsBody.append(row, createLeadNotesRow(lead));
