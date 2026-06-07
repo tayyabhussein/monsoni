@@ -478,6 +478,8 @@ This page is used to view recent contact form leads from the protected backend l
 
 Lead system settings live in `src/_data/leadSystem.js`. When this repository is cloned for a new client, updating this file is a required setup step. The current Monsoni site intentionally points at the live Monsoni lead backend; if a cloned client site forgets to change `leadSystem.endpoint`, public contact form submissions could be sent to the Monsoni backend.
 
+For the full two-repo clone-and-configure workflow, see [Client Clone Playbook: Monsoni Lead System](docs/client-clone-playbook.md).
+
 The frontend config flow is:
 
 - `src/_data/leadSystem.js` defines the public lead system config at build time.
