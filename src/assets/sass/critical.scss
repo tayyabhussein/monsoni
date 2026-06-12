@@ -59,6 +59,13 @@
 			align-items: flex-start;
 		}
 
+		.cs-topper {
+			/* darker cyan than --primary so it stays readable on the light mist */
+			color: #0F7E9E;
+			letter-spacing: 0.14em;
+			margin-bottom: calc(12 / 16 * 1rem);
+		}
+
 		.cs-title {
 			font-size: clamp(2.375rem, 1.8052rem + 2.32vw, 4rem);
 		}
@@ -206,6 +213,24 @@
 	}
 }
 
+/* Gentle hero drift - skipped entirely for reduced-motion users */
+@media (prefers-reduced-motion: no-preference) {
+	#sbsr-1217 {
+		.cs-picture {
+			animation: hero-drift 14s ease-in-out infinite alternate;
+		}
+	}
+
+	@keyframes hero-drift {
+		from {
+			transform: translateY(0);
+		}
+		to {
+			transform: translateY(calc(-12 / 16 * 1rem));
+		}
+	}
+}
+
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
@@ -226,6 +251,10 @@
 			/* keep hero section glow subtle */
 			&::after {
 				opacity: 0.10;
+			}
+
+			.cs-topper {
+				color: var(--primary);
 			}
 
 			/* keep wash overlay even subtler in dark mode */

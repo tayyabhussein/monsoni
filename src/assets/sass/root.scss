@@ -141,6 +141,33 @@
 
 /* Components + Utilities */
 @media only screen and (min-width: 0px) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	/* Anchor targets stop short of the fixed navigation */
+	section[id],
+	div[id] {
+		scroll-margin-top: calc(96 / 16 * 1rem);
+	}
+
+	/* Visible focus for keyboard users, sitewide */
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	select:focus-visible,
+	textarea:focus-visible {
+		outline: 3px solid rgba(38, 198, 230, 0.85);
+		outline-offset: 2px;
+		border-radius: 0.25rem;
+	}
+
+	.cs-button-solid:focus-visible,
+	.cs-button-outline:focus-visible {
+		outline-offset: 4px;
+		border-radius: 100vw;
+	}
+
 	// Hidden screen reader skip nav button
 	.skip {
 		z-index: -1111111;
@@ -314,6 +341,21 @@
 			border-color: var(--bodyTextColorWhite);
 			color: var(--bodyTextColorWhite);
 		}
+	}
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
 	}
 }
 
@@ -1413,14 +1455,23 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #cta-697 {
-        padding: var(--sectionPadding); 	
+        width: calc(100% - 2rem);
+        max-width: calc(1280 / 16 * 1rem);
+        margin: clamp(3.75rem, 7.82vw, 6.25rem) auto;
+        /* 40px - 80px top and bottom, 24px - 80px sides */
+        padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 5vw, 5rem);
+        box-sizing: border-box;
         position: relative;
         z-index: 1;
-		border-radius: 1.75rem;
-		/* glass edge */
+        overflow: hidden;
+        border-radius: 1.75rem;
+        /* glass edge */
         border: 1px solid rgba(27, 42, 58, 0.10);
+        box-shadow:
+            0 18px 55px rgba(10, 18, 32, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.55);
 
-		/* Zanarkand mist slab (light) */
+        /* Zanarkand mist slab (light) */
         background:
             radial-gradient(800px 420px at 12% 0%, rgba(94, 230, 255, 0.18), transparent 60%),
             radial-gradient(700px 380px at 88% 30%, rgba(139, 141, 255, 0.12), transparent 65%),
@@ -1428,42 +1479,42 @@
 
         .cs-container {
             width: 100%;
-            max-width: calc(1280/16 * 1rem);
             margin: auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            /* 48px - 64px */
-            gap: clamp(3rem, 6vw, 4rem);
+            /* 32px - 48px */
+            gap: clamp(2rem, 5vw, 3rem);
         }
 
         .cs-content {
-            /* set text align to left if content needs to be left aligned */
             text-align: center;
             width: 100%;
             display: flex;
             flex-direction: column;
-            /* centers content horizontally, set to flex-start to left align */
             align-items: center;
-            /* 48px - 64px */
-            gap: clamp(3rem, 6vw, 4rem);
         }
 
         .cs-title {
             color: var(--headerColor);
-			margin-bottom: 1rem;
+            margin-bottom: 1rem;
         }
 
-        .cs-background {
-            width: 100%;
-            height: 100%;
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            z-index: -1;
-            /* makes it act like a background image */
-            object-fit: cover;
+        .cs-text {
+            max-width: calc(630 / 16 * 1rem);
+        }
+
+        .cs-button-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cs-button-outline {
+            /* long email addresses must wrap, not overflow */
+            overflow-wrap: anywhere;
+            line-height: 1.4em;
         }
     }
 }
@@ -1471,15 +1522,26 @@
 /* Small Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
     #cta-697 {
-        .cs-content {
-            text-align: left;
+        .cs-container {
             flex-direction: row;
             justify-content: space-between;
+            gap: clamp(2rem, 4vw, 4rem);
         }
 
-		.cs-title {
-			margin-bottom: 2rem; 
-		}
+        .cs-content {
+            text-align: left;
+            align-items: flex-start;
+            max-width: calc(700 / 16 * 1rem);
+        }
+
+        .cs-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .cs-button-group {
+            align-items: flex-end;
+            flex: none;
+        }
     }
 }
 
@@ -1492,201 +1554,6 @@
                 radial-gradient(700px 380px at 88% 28%, rgba(139, 141, 255, 0.10), transparent 66%),
                 linear-gradient(180deg, #0c1322 0%, #0a1020 100%);
         	border: 1px solid rgba(94, 230, 255, 0.18);
-		
-			.cs-title {
-				color: var(--bodyTextColorWhite);
-			}		
-		}
-	}
-}
-                                
-
-/*-- -------------------------- -->
-<---         Newsletter         -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-    #cta-1185 {
-        width: 100%;
-        max-width: calc(1280/16 * 1rem);
-        margin: var(--sectionPadding);
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: 0;
-
-		/* Zanarkand mist capsule */
-        background:
-            radial-gradient(700px 280px at 18% 0%, rgba(94, 230, 255, 0.18), transparent 62%),
-            radial-gradient(620px 260px at 82% 30%, rgba(139, 141, 255, 0.12), transparent 66%),
-            linear-gradient(180deg, #F6FBFF 0%, #ECF7FF 50%, #F4F8FB 100%);
-
-        border: 1px solid rgba(27, 42, 58, 0.12);
-        border-radius: 100vw;
-
-        /* soft lift */
-        box-shadow:
-            0 18px 55px rgba(10, 18, 32, 0.08),
-            inset 0 1px 0 rgba(255, 255, 255, 0.55);
-
-        /* 16px - 60px */
-        padding: calc(60 / 16 * 1rem) clamp(1rem, 7vw, 3.75rem);
-        box-sizing: border-box;
-
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-
-        position: relative;
-        z-index: 1;
-        overflow: hidden;
-        
-
-        .cs-content {
-            /* set text align to left if content needs to be left aligned */
-            text-align: center;
-            width: 100%;
-            /* changes to 100% at tablet */
-            max-width: calc(400/16 * 1rem);
-            display: flex;
-            flex-direction: column;
-            /* centers content horizontally, set to flex-start to left align */
-            align-items: center;
-            gap: calc(24/16 * 1rem);
-        }
-        .cs-title {
-            width: 100%;
-            font-size: calc(31/16 * 1rem);
-            margin: 0;
-            color: var(--headerColor);
-        }
-
-        .cs-form {
-            width: 100%;
-            max-width: calc(725/16 * 1rem);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: calc(16/16 * 1rem);
-            /* prevents flexbox from squishing it */
-            flex: none;
-        }
-
-        .cs-input {
-            font-size: calc(16/16 * 1rem);
-            width: 100%;
-            height: clamp(2.875rem, 5.5vw, 3.5rem);
-            margin: 0;
-            padding: 0;
-            padding-left: calc(20/16 * 1rem);
-            border: 1px solid rgba(27, 42, 58, 0.14);
-			border-radius: 100vw;
-            /* prevents padding from adding to width and height */
-            box-sizing: border-box;
-            display: block;
-            box-shadow:
-                inset 0 1px 0 rgba(255, 255, 255, 0.55),
-                0 10px 24px rgba(10, 18, 32, 0.06);
-
-            &::placeholder {
-                color: rgba(27, 42, 58, 0.55);
-            }
-
-			 &:focus {
-                outline: none;
-                border-color: rgba(94, 230, 255, 0.65);
-                box-shadow:
-                    0 0 0 3px rgba(94, 230, 255, 0.18),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-            }
-        }
-
-        .cs-button-solid {
-            font-size: calc(16/16 * 1rem);
-            /* 46px - 56px */
-            line-height: clamp(2.875rem, 5.5vw, 3.5rem);
-            text-decoration: none;
-            font-weight: 700;
-            text-align: center;
-            margin: 0;
-            color: var(--headerColor);
-            min-width: calc(150/16 * 1rem);
-            padding: 0 calc(24/16 * 1rem);
-            background-color: var(--primary);
-            display: inline-block;
-            position: relative;
-            z-index: 1;
-            /* prevents padding from adding to the width */
-            box-sizing: border-box;
-
-        }
-
-        .cs-submit {
-            width: 100%;
-            border: none;
-            transition: color 0.3s;
-
-            &:hover {
-                cursor: pointer;                
-            }
-        }
-    }
-}
-
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
-    #cta-1185 {
-        .cs-container {
-            padding-left: calc(60/16 * 1rem);
-            padding-right: calc(60/16 * 1rem);
-        }
-        .cs-content {
-            max-width: 100%;
-        }
-
-        .cs-form {
-            flex-direction: row;
-        }
-
-        .cs-input {
-            width: 100%;
-            max-width: calc(525/16 * 1rem);
-        }
-
-        .cs-submit {
-            width: auto;
-            min-width: calc(190/16 * 1rem);
-            /* prevents flexbox from squishing it */
-            flex: none;
-        }
-    }
-}
-
-/* Desktop - 1300px */
-@media only screen and (min-width: 81.25rem) {
-    #cta-1185 {
-        .cs-content {
-            flex-direction: row;
-        }
-
-        .cs-form {
-            width: 60%;
-        }
-    }
-}
-
-/* Dark Mode */
-@media only screen and (min-width: 0rem) {
-	body.dark-mode {
-		#cta-1185 {
-			background:
-                radial-gradient(700px 280px at 16% 0%, rgba(94, 230, 255, 0.14), transparent 62%),
-                radial-gradient(620px 260px at 84% 28%, rgba(139, 141, 255, 0.10), transparent 66%),
-                linear-gradient(180deg, #0c1322 0%, #0a1020 100%);
-        	border: 1px solid rgba(94, 230, 255, 0.18);
-
             box-shadow:
                 0 22px 70px rgba(0, 0, 0, 0.45),
                 inset 0 1px 0 rgba(94, 230, 255, 0.10);
@@ -1694,38 +1561,8 @@
 			.cs-title {
 				color: var(--bodyTextColorWhite);
 			}
-
-			.cs-input {
-				background: rgba(12, 19, 34, 0.75);
-                border: 1px solid rgba(94, 230, 255, 0.18);
-                color: var(--bodyTextColorWhite);
-
-				&::placeholder {
-                    color: rgba(255, 255, 255, 0.55);
-                }
-
-                &:focus {
-                    border-color: rgba(94, 230, 255, 0.65);
-                    box-shadow:
-                        0 0 0 3px rgba(94, 230, 255, 0.18),
-                        inset 0 1px 0 rgba(94, 230, 255, 0.10);
-                }
-			}
 		}
 	}
-}
-
-/*-- -------------------------- -->
-<---     Newsletter Padding     -->
-<--- -------------------------- -*/
-
-/* Mobile - 360px */
-@media only screen and (min-width: 0rem) {
-    #cs-footer-1185 {
-        /* 120px - 200px */
-        padding-top: clamp(7.5rem, 15vw, 12.5rem);
-        position: relative;
-    }
 }
 
 /*-- -------------------------- -->
@@ -1735,7 +1572,8 @@
 /* Mobile */
 @media only screen and (min-width: 0em) {
     #footer {
-        padding: 0 0 calc(20 / 16 * 1rem);
+        /* 32px - 64px top now the newsletter spacer section is gone */
+        padding: clamp(2rem, 6vw, 4rem) 0 calc(20 / 16 * 1rem);
         font-size: 0.9375rem; // 15px base
 
 		a,
