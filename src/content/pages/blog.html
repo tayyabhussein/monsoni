@@ -34,9 +34,9 @@ tags: "sitemap"
 
     <div id="blog-listing">        
         <div class="cs-container">
-            <h2 class="cs-title">Connecting: Live Field Reports.</h2>
-            {% if collections.post | length == 0 %}
-                <h1 class="cs-title">No Recent Posts</h1>
+            <h2 class="cs-title">Practical notes on smart websites and automation.</h2>
+            {% if not collections.post or collections.post.length == 0 %}
+                <p class="cs-text">We’re writing our first insights now — practical, plain-English notes on web foundations, automation, performance, and local visibility. In the meantime, <a href="/contact/">get in touch</a> if there’s a topic you’d like us to cover.</p>
             {% else %}
                 {%- for post in collections.post | reverse -%}
                     <article class="cs-article">
@@ -77,6 +77,8 @@ tags: "sitemap"
             {% endif %}
         </div>
 
-        {% include 'components/featured-posts.html' %}
+        {% if collections.featured and collections.featured.length > 0 %}
+            {% include 'components/featured-posts.html' %}
+        {% endif %}
     </div>
 {% endblock %}

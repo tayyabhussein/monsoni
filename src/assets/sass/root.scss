@@ -101,6 +101,40 @@
 		padding: 0;
 	}
 
+	/* Theme crossfade.
+	   The body already fades between themes (transition: background-color 0.3s
+	   above). Transparent sections inherit that smoothness for free, but any
+	   element that paints its own background/colour/border/shadow snaps unless
+	   it carries the same transition - so the main themed surfaces and text get
+	   it here. Note: gradient backgrounds (background-image) cannot interpolate
+	   in CSS and will still swap instantly; the fading colour layers underneath
+	   keep the overall switch feeling smooth. Disabled by the global
+	   prefers-reduced-motion rule below. */
+	main section,
+	main div[id],
+	#footer,
+	#cs-navigation,
+	h1, h2, h3, h4, h5, h6,
+	p, li, span, a, label,
+	input, select, textarea,
+	.cs-item,
+	.cs-item-text,
+	.cs-flex-group,
+	.cs-picture,
+	.cs-li-picture {
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease,
+			border-color 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	/* Logos swap white/black via filter in dark mode - fade that too */
+	#cs-navigation .cs-logo img,
+	#footer .logo img {
+		transition: filter 0.3s ease;
+	}
+
 	span, button {
 		font-family: inherit;
 	}
@@ -395,7 +429,26 @@
 		color: var(--bodyTextColor);
 
 		a {
-			color: var(--primary);
+			/* darker cyan than --primary so inline links stay readable on light surfaces */
+			color: #0F7E9E;
+			text-decoration-color: rgba(15, 126, 158, 0.45);
+
+			&:hover {
+				color: var(--primary-hover);
+			}
+		}
+	}
+
+	body.dark-mode {
+		p,
+		li {
+			a {
+				color: var(--primary);
+
+				&:hover {
+					color: var(--teal-medium);
+				}
+			}
 		}
 	}
 
@@ -1509,12 +1562,6 @@
             flex-direction: column;
             align-items: center;
             gap: 1rem;
-        }
-
-        .cs-button-outline {
-            /* long email addresses must wrap, not overflow */
-            overflow-wrap: anywhere;
-            line-height: 1.4em;
         }
     }
 }
