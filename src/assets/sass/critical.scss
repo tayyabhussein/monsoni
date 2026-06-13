@@ -19,6 +19,32 @@
 		/* Light mode hero mist */
 		background: var(--zan-hero-mist);
 
+		/* Dark-scene overlay. Gradients (background-image) cannot interpolate
+		   between themes, so the dark backdrop lives here at opacity 0 and
+		   crossfades in when .dark-mode is set - matching the 0.3s theme fade
+		   in root.scss. Killed by the global prefers-reduced-motion rule. */
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			z-index: 0;
+			background:
+				radial-gradient(
+					900px 520px at 65% 20%,
+					rgba(94, 230, 255, 0.06),
+					transparent 60%
+				),
+				linear-gradient(
+					to bottom,
+					#0a0f1c 0%,
+					#0b1224 45%,
+					#070b14 100%
+				);
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+
 		/* Subtle section glow (behind everything) */
 		&::after {
 			content: "";
@@ -33,6 +59,7 @@
 				transparent 55%
 			);
 			opacity: 0.12;
+			transition: opacity 0.3s ease;
 		}
 
 		.cs-container {
@@ -169,6 +196,8 @@
 				filter:
 					drop-shadow(0 28px 72px rgba(20, 35, 55, 0.20))
 					drop-shadow(0 8px 22px rgba(20, 35, 55, 0.12));
+				/* shadows differ per theme - fade with the rest of the switch */
+				transition: filter 0.3s ease;
 			}
 		}
 	}
@@ -235,18 +264,15 @@
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
 		#sbsr-1217 {
-			background:
-				radial-gradient(
-					900px 520px at 65% 20%,
-					rgba(94, 230, 255, 0.06),
-					transparent 60%
-				),
-				linear-gradient(
-					to bottom,
-					#0a0f1c 0%,
-					#0b1224 45%,
-					#070b14 100%
-				);
+			/* Pin the LIGHT base gradient here. --zan-hero-mist flips to a dark
+			   gradient in dark mode and gradients snap, so the base must stay
+			   light while the ::before overlay crossfades the dark scene in. */
+			background: linear-gradient(180deg, #F4F8FB 0%, #E0F9FF 45%, rgba(0, 0, 0, 0) 100%);
+
+			/* fade the dark backdrop in */
+			&::before {
+				opacity: 1;
+			}
 
 			/* keep hero section glow subtle */
 			&::after {
