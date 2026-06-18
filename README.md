@@ -482,6 +482,8 @@ For the full two-repo clone-and-configure workflow, see [Client Clone Playbook: 
 
 For maintaining the current live Monsoni baseline, use the [Lead System Operational Handoff](docs/lead-system-operational-handoff.md).
 
+This repo also doubles as a reusable smart-website **frontend starter**. For the full documentation system — starter overview, new-client setup runbooks, the section-editing guide, the configuration map, the frontend/backend boundary, and the pre-launch QA checklist — start at [`docs/index.md`](docs/index.md). AI coding agents should read [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md) before editing.
+
 The frontend config flow is:
 
 - `src/_data/leadSystem.js` defines the public lead system config at build time.
