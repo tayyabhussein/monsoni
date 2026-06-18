@@ -171,7 +171,14 @@ Run these checks before any client frontend goes live:
    ```
 
    Both should return nothing for a properly re-pointed client (other than, at
-   most, comments you intend to keep).
+   most, comments you intend to keep). The bundled static guard
+   `npm run check:client-misrouting` wraps these checks over the
+   production-facing lead files and exits non-zero if any Monsoni baseline value
+   (`endpoint` host, `tokenStorageKey`, or `csvFilenamePrefix`) remains. It is
+   static and local only — no network, no `.env`, no leads, no email — and is
+   manual-only (not wired into build/deploy). In the original Monsoni baseline
+   repo it fails by design; verify it there with
+   `node scripts/check-client-misrouting.mjs --allow-monsoni-baseline`.
 2. **Confirm `endpoint` points at the correct client backend** and ends in
    `/api/leads`.
 3. **Confirm the backend `BUSINESS_EMAIL`** points at the correct client/business
@@ -292,5 +299,9 @@ Sensible later upgrades once the manual flow is proven:
 - **Automated non-live integration tests** (against a test deployment, never
   production) for the API contract and auth.
 - Clearer environment templates per client.
-- A deployment checklist script that **does not touch live services** (it only
-  greps for misrouting risks like a remaining Monsoni URL).
+- ✅ **Done:** a deployment checklist script that **does not touch live
+  services** now exists — `npm run check:client-misrouting`
+  (`scripts/check-client-misrouting.mjs`). It scans the production-facing lead
+  files for misrouting risks like a remaining Monsoni URL, token key, or CSV
+  prefix, fails in strict client mode if any remain, and is manual-only. See
+  "Lead misrouting prevention" above.

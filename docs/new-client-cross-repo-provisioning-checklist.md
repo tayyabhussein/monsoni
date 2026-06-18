@@ -117,6 +117,21 @@ grep -rn "monsoni-lead-engine.onrender.com" src/
 grep -rn "monsoni" src/_data/leadSystem.js
 ```
 
+Or run the bundled static guard, which wraps these checks over the
+production-facing lead files and fails if any Monsoni baseline value remains:
+
+```bash
+npm run check:client-misrouting
+```
+
+Run it **after** setting the client `endpoint`, `tokenStorageKey`, and
+`csvFilenamePrefix` (§3). It is static and local only — no network, no `.env`,
+no leads, no email — so it flags obvious leftover Monsoni routing/config values
+but does **not** prove the backend works or replace live QA (§11). It is
+manual-only and is not wired into build/deploy. In the original Monsoni baseline
+repo it fails by design; verify it there with
+`node scripts/check-client-misrouting.mjs --allow-monsoni-baseline`.
+
 See the lead-misrouting section of
 [`full-client-smart-website-deployment.md`](full-client-smart-website-deployment.md)
 for the full prevention pass.
@@ -135,6 +150,8 @@ Detail: [`new-client-setup-runbook.md`](new-client-setup-runbook.md) (full) or
 - [ ] In [`src/_data/leadSystem.js`](../src/_data/leadSystem.js) set
       `endpoint`, `tokenStorageKey`, `csvFilenamePrefix` to the client values
       (do this **after** the backend URL is known — see §6/§9).
+- [ ] Run `npm run check:client-misrouting` and confirm it passes — no Monsoni
+      baseline `endpoint`/`tokenStorageKey`/`csvFilenamePrefix` left (see §4).
 - [ ] Confirm the contact form still posts exactly `name`, `email`, `phone`,
       `findUs`, `message` (configure, do not redesign).
 - [ ] Confirm `/internal/leads/` is still noindex/nofollow, out of nav and
@@ -300,7 +317,8 @@ Tick only when every box above is genuinely done.
 - [ ] `ADMIN_API_TOKEN` on the host only; never in the frontend repo.
 - [ ] Dashboard loads, lists, updates status, saves notes, exports CSV.
 - [ ] Live contact form confirmed end to end (authorised test lead).
-- [ ] No Monsoni values left by accident (URL, emails, token key, CSV prefix).
+- [ ] No Monsoni values left by accident (URL, emails, token key, CSV prefix) —
+      `npm run check:client-misrouting` passes.
 - [ ] No secrets committed to either repo (no real `.env`, token, or keys).
 - [ ] Handoff notes complete (§12).
 
