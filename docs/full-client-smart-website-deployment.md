@@ -148,11 +148,10 @@ confirm.
   `created_at` defaults to `now()`, and whether the column is stored quoted as
   `findUs` or folded to `findus`. `to confirm in monsoni-lead-engine` /
   the client's Supabase.
-- **`company` is a dead search term.** The dashboard's client-side search
-  references `lead.company`, but no public field collects `company` and the
-  backend's selected `leadFields` do **not** include it
-  (`monsoni-lead-engine/docs/supabase-schema-and-data-flow.md`). Harmless, but a
-  recommended cleanup (see Future improvement).
+- **`company` was a dead search term, now removed.** The dashboard's
+  client-side search no longer references `lead.company`; no public field
+  collects `company` and the backend's selected `leadFields` do **not** include
+  it (`monsoni-lead-engine/docs/supabase-schema-and-data-flow.md`).
 
 ## Lead misrouting prevention (the most serious risk)
 
@@ -295,5 +294,3 @@ Sensible later upgrades once the manual flow is proven:
 - Clearer environment templates per client.
 - A deployment checklist script that **does not touch live services** (it only
   greps for misrouting risks like a remaining Monsoni URL).
-- Remove the dead `company` search term from the dashboard (or add a `company`
-  field on both sides if it is actually wanted).

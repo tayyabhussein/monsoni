@@ -66,7 +66,6 @@ const getLeadSearchText = (lead) => [
     lead.name,
     lead.email,
     lead.phone,
-    lead.company,
     lead.message,
     lead.findUs,
     lead.admin_notes,

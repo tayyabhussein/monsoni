@@ -104,9 +104,8 @@ documentation and flags some of them as assumptions itself:
   are both `findUs` (camelCase, not `find_us`) and flags that casing as fragile;
   confirm it in the live Supabase table.
 - Whether a `company` field exists. The contract's field set does **not** include
-  `company`, yet the dashboard search still references `lead.company` and no
-  public field collects it — a harmless dead search term, recommended for cleanup
-  (not part of this docs pass).
+  `company`, no public field collects it, and the dashboard search no longer
+  references `lead.company` (the dead search term has been removed).
 - Supabase-level defaults the contract cannot prove from code: the `id` type
   (UUID vs integer), `lead_status` defaulting to `new`, and `created_at`
   defaulting to `now()`. `to confirm in monsoni-lead-engine` / the live Supabase.

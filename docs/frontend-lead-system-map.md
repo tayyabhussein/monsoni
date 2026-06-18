@@ -128,9 +128,9 @@ HTTP `401` as "Unauthorized. Check your admin token."
   `{ ok, leads }`. Field naming is slightly mixed (the form sends `findUs`; admin
   fields are snake_case `lead_status` / `admin_notes`) — confirmed from frontend
   code, but the persisted column names live in the backend/Supabase.
-- The dashboard search text includes `lead.company`, but the public form does
-  **not** collect a company field. Whether `company` exists on the backend is
-  `to confirm in monsoni-lead-engine` (see follow-up below).
+- The dashboard search text no longer references `lead.company` (a dead term,
+  now removed). The public form does **not** collect a company field and the
+  shared contract's field set has no `company`, so nothing relied on it.
 
 ## Follow-up needed in `monsoni-lead-engine`
 
@@ -139,10 +139,10 @@ most of what this section previously left open — the column names, the respons
 envelope, and the PATCH shapes all match the frontend's expectations there. What
 remains:
 
-- The `company` search term is confirmed dead: the contract's field set has no
-  `company` and no public field collects it, yet `internal-leads.js` still
-  searches `lead.company`. Harmless, but a recommended cleanup (not part of this
-  docs pass).
+- The `company` search term has been removed: the contract's field set has no
+  `company` and no public field collects it, so `internal-leads.js` no longer
+  searches `lead.company` and the `/internal/leads/` search placeholder no
+  longer lists "company".
 - A few persistence details the contract flags as assumptions rather than facts
   (the `id` type and the `lead_status` / `created_at` Supabase defaults) still
   need confirming against the client's live Supabase project.

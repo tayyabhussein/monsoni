@@ -84,9 +84,9 @@ See [`frontend-lead-system-map.md`](frontend-lead-system-map.md) and
 
 - Backend endpoint shape beyond `/api/leads` and the documented admin routes —
   `to confirm in monsoni-lead-engine`.
-- Whether `lead.company` (referenced in the dashboard search) maps to any real
-  field — the public form does not collect it. See
-  [`frontend-lead-system-map.md`](frontend-lead-system-map.md).
+- `lead.company` was a dead reference in the dashboard search (no public field
+  collects it and the shared contract has no `company`); it has now been removed.
+  See [`frontend-lead-system-map.md`](frontend-lead-system-map.md).
 
 Do not invent replacement values. Where a client value is unknown, leave the
 field empty/`null` (as `client.js` already does) rather than inventing one.
