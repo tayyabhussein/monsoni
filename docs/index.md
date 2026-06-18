@@ -67,6 +67,10 @@ The smart-website product is two repos — this `monsoni` frontend plus the
 `monsoni-lead-engine` backend — deployed as one client system. These docs are the
 crossover layer:
 
+- **[`new-client-cross-repo-provisioning-checklist.md`](new-client-cross-repo-provisioning-checklist.md)**
+  — the **operator runbook**: a single ordered, tick-box sequence for taking the
+  system from the Monsoni baseline to a live new-client site across both repos.
+  Start here for a clone; it points to the docs below for detail.
 - **[`full-client-smart-website-deployment.md`](full-client-smart-website-deployment.md)**
   — the full-system runbook: setup order, the cross-repo values that must match,
   lead-misrouting prevention, the end-to-end manual QA flow, launch checklist,
@@ -86,6 +90,7 @@ These build on the two-repo
 | Spin up a new client site (full) | [`new-client-setup-runbook.md`](new-client-setup-runbook.md) |
 | Spin up a new client site (fast) | [`new-client-in-60-minutes.md`](new-client-in-60-minutes.md) |
 | Stand up frontend **and** backend | [`client-clone-playbook.md`](client-clone-playbook.md) |
+| Work an ordered new-client provisioning runbook | [`new-client-cross-repo-provisioning-checklist.md`](new-client-cross-repo-provisioning-checklist.md) |
 | Deploy the full two-repo client system | [`full-client-smart-website-deployment.md`](full-client-smart-website-deployment.md) |
 | Match frontend/backend values before deploy | [`frontend-backend-integration-checklist.md`](frontend-backend-integration-checklist.md) |
 | Edit/replace a public section | [`section-editing-and-replacement-guide.md`](section-editing-and-replacement-guide.md) |

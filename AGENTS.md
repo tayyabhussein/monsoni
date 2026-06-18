@@ -116,6 +116,8 @@ For deploying this frontend and the backend together as one client system (setup
 order, cross-repo values that must match, lead-misrouting prevention), see
 [`docs/full-client-smart-website-deployment.md`](docs/full-client-smart-website-deployment.md)
 and [`docs/frontend-backend-integration-checklist.md`](docs/frontend-backend-integration-checklist.md).
+Start a new client clone from the ordered operator runbook
+[`docs/new-client-cross-repo-provisioning-checklist.md`](docs/new-client-cross-repo-provisioning-checklist.md).
 
 ## Documentation expectations
 

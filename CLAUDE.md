@@ -154,6 +154,9 @@ src/
   [`docs/full-client-smart-website-deployment.md`](docs/full-client-smart-website-deployment.md)
   and the quick
   [`docs/frontend-backend-integration-checklist.md`](docs/frontend-backend-integration-checklist.md).
+  Start a new client clone from the ordered operator runbook
+  [`docs/new-client-cross-repo-provisioning-checklist.md`](docs/new-client-cross-repo-provisioning-checklist.md),
+  which threads those docs into one tick-box sequence.
 
 ## Files / routes not to break
 
