@@ -56,6 +56,23 @@ external companion dependency.
   — what the frontend expects from `monsoni-lead-engine`, what is confirmable from
   this repo, and what must be checked in the backend repo later.
 
+## Full-system cross-repo docs (frontend + backend together)
+
+The smart-website product is two repos — this `monsoni` frontend plus the
+`monsoni-lead-engine` backend — deployed as one client system. These docs are the
+crossover layer:
+
+- **[`full-client-smart-website-deployment.md`](full-client-smart-website-deployment.md)**
+  — the full-system runbook: setup order, the cross-repo values that must match,
+  lead-misrouting prevention, the end-to-end manual QA flow, launch checklist,
+  failure modes, and what stays manual.
+- **[`frontend-backend-integration-checklist.md`](frontend-backend-integration-checklist.md)**
+  — the short value-matching checklist to run before every deployment, plus stop
+  conditions.
+
+These build on the two-repo
+[`client-clone-playbook.md`](client-clone-playbook.md) without repeating it.
+
 ## Quick "which file do I need?"
 
 | I want to… | Read |
@@ -64,6 +81,8 @@ external companion dependency.
 | Spin up a new client site (full) | [`new-client-setup-runbook.md`](new-client-setup-runbook.md) |
 | Spin up a new client site (fast) | [`new-client-in-60-minutes.md`](new-client-in-60-minutes.md) |
 | Stand up frontend **and** backend | [`client-clone-playbook.md`](client-clone-playbook.md) |
+| Deploy the full two-repo client system | [`full-client-smart-website-deployment.md`](full-client-smart-website-deployment.md) |
+| Match frontend/backend values before deploy | [`frontend-backend-integration-checklist.md`](frontend-backend-integration-checklist.md) |
 | Edit/replace a public section | [`section-editing-and-replacement-guide.md`](section-editing-and-replacement-guide.md) |
 | Find every value to re-brand | [`template-configuration-map.md`](template-configuration-map.md) |
 | Understand the lead system (frontend) | [`frontend-lead-system-map.md`](frontend-lead-system-map.md) |

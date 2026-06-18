@@ -140,6 +140,12 @@ src/
 - Never document or commit real secrets (`ADMIN_API_TOKEN`, Supabase keys, Resend
   keys, `.env` values). Use placeholders such as
   `ADMIN_TOKEN=<set in deployment environment>`.
+- For how this frontend and `monsoni-lead-engine` are deployed together as one
+  client system — setup order, cross-repo values that must match, and
+  lead-misrouting prevention — see
+  [`docs/full-client-smart-website-deployment.md`](docs/full-client-smart-website-deployment.md)
+  and the quick
+  [`docs/frontend-backend-integration-checklist.md`](docs/frontend-backend-integration-checklist.md).
 
 ## Files / routes not to break
 

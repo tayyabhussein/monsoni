@@ -104,6 +104,10 @@ cannot be confirmed from this repo, mark it `to confirm in monsoni-lead-engine`.
 Never write real secrets into code or docs — use placeholders like
 `ADMIN_TOKEN=<set in deployment environment>`. See
 [`docs/backend-boundary-and-api-assumptions.md`](docs/backend-boundary-and-api-assumptions.md).
+For deploying this frontend and the backend together as one client system (setup
+order, cross-repo values that must match, lead-misrouting prevention), see
+[`docs/full-client-smart-website-deployment.md`](docs/full-client-smart-website-deployment.md)
+and [`docs/frontend-backend-integration-checklist.md`](docs/frontend-backend-integration-checklist.md).
 
 ## Documentation expectations
 
