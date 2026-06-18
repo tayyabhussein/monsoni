@@ -137,6 +137,14 @@ src/
 - `monsoni-lead-engine` is external and not in this repo. Do not invent backend
   internals. If an endpoint, env var, or behaviour cannot be confirmed from this
   repo, mark it `to confirm in monsoni-lead-engine`.
+- The canonical lead API wire format is the backend contract
+  `monsoni-lead-engine/contracts/lead-api.v1.json` (readable at
+  `../monsoni-lead-engine/contracts/lead-api.v1.json` when both repos are
+  siblings). Frontend docs reference it; do **not** copy, symlink, submodule, or
+  redefine it here. Any frontend change to lead request keys, response handling,
+  admin auth, status values, or dashboard field expectations must be checked
+  against that contract; backend API changes update the contract first, then this
+  repo follows.
 - Never document or commit real secrets (`ADMIN_API_TOKEN`, Supabase keys, Resend
   keys, `.env` values). Use placeholders such as
   `ADMIN_TOKEN=<set in deployment environment>`.

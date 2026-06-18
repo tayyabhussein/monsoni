@@ -106,9 +106,13 @@ is marked `to confirm in monsoni-lead-engine`.
 
 ## Values that must match across repos
 
-This is the heart of the cross-repo contract. Frontend locations are confirmed
-from this repo; backend locations and shapes are confirmed from the
-`monsoni-lead-engine` docs where noted, otherwise marked to confirm.
+This is the heart of the cross-repo contract. The canonical wire format is the
+backend's versioned contract `monsoni-lead-engine/contracts/lead-api.v1.json`
+(sibling-checkout path `../monsoni-lead-engine/contracts/lead-api.v1.json`); the
+table below is the frontend-side matching view of it. Frontend locations are
+confirmed from this repo; backend locations and shapes are confirmed from that
+contract and the `monsoni-lead-engine` docs where noted, otherwise marked to
+confirm.
 
 | Value | Frontend location | Backend location | What must match | Risk if wrong | When to test |
 | --- | --- | --- | --- | --- | --- |
@@ -277,8 +281,11 @@ workflow. Do not automate them into either repo in a documentation pass:
 
 Sensible later upgrades once the manual flow is proven:
 
-- A **shared API contract file** referenced (or imported) by both repos, so the
-  wire format has one source of truth instead of two mirrored docs.
+- ✅ **Done:** a **shared API contract file** now exists at
+  `monsoni-lead-engine/contracts/lead-api.v1.json`, so the wire format has one
+  canonical source. These frontend docs reference it rather than redefining it.
+  A possible further step is generating both sides' checks from it instead of
+  maintaining mirrored tables by hand.
 - A **Supabase migration/schema file** committed in `monsoni-lead-engine` so the
   `leads` table is reproducible rather than hand-built per client.
 - `.claude/commands/` entries for new-client setup, to script the mechanical

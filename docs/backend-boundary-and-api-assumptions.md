@@ -5,6 +5,24 @@ expects from the backend, what can be confirmed from frontend code, and what mus
 be verified in the backend repo later. It deliberately does **not** document
 backend internals.
 
+## Canonical contract lives in the backend repo
+
+The single source of truth for the lead API wire format is a versioned contract
+file in the backend repo:
+
+- `monsoni-lead-engine/contracts/lead-api.v1.json`
+
+When both repos are checked out as siblings, you can read it locally at
+`../monsoni-lead-engine/contracts/lead-api.v1.json`.
+
+That contract owns the wire-format definition (routes, request body keys,
+response envelopes, auth scheme, field set, enums, and field limits). This
+document does **not** redefine it — it describes the contract from the
+**frontend's consumption** point of view and points back to the canonical file.
+The backend source code remains the executable implementation; the contract file
+is the shared reference both repos align to. Confirm any wire-format detail
+against `monsoni-lead-engine/contracts/lead-api.v1.json` before relying on it.
+
 ## This repo is the frontend
 
 `monsoni` is the static frontend. It holds **public** lead config and the
@@ -76,13 +94,27 @@ but is **not** called by the frontend.
 
 ## What must be checked in the backend repo later
 
-- Exact persisted field/column names and any mapping (`findUs` vs `find_us`).
-- Whether a `company` field exists (the dashboard search references `lead.company`
-  but no public field collects it). `to confirm in monsoni-lead-engine`.
-- The precise success/error response bodies for each route.
-- Validation rules and limits (the frontend `maxlength` values are guards only).
+Several of these are now described in
+`monsoni-lead-engine/contracts/lead-api.v1.json` (response bodies, the `findUs`
+casing, validation limits). The items below remain the things to verify against
+the backend source or the client's live Supabase project, since the contract is
+documentation and flags some of them as assumptions itself:
+
+- Exact persisted column names. The contract states the request key and column
+  are both `findUs` (camelCase, not `find_us`) and flags that casing as fragile;
+  confirm it in the live Supabase table.
+- Whether a `company` field exists. The contract's field set does **not** include
+  `company`, yet the dashboard search still references `lead.company` and no
+  public field collects it — a harmless dead search term, recommended for cleanup
+  (not part of this docs pass).
+- Supabase-level defaults the contract cannot prove from code: the `id` type
+  (UUID vs integer), `lead_status` defaulting to `new`, and `created_at`
+  defaulting to `now()`. `to confirm in monsoni-lead-engine` / the live Supabase.
+- Validation rules and limits (the frontend `maxlength` values are guards only;
+  the contract's `fieldLimits` are the reference).
 - CORS allow-list behaviour and any rate limiting.
-- Email flow (business + customer) and its env vars.
+- Email flow (business + customer) and its env vars, including the contract's
+  caveat that `*_sent_at` timestamps mean "attempted, not thrown".
 
 ## What must be kept in sync between repos
 
@@ -93,12 +125,18 @@ but is **not** called by the frontend.
 - Lead status vocabulary (`new`, `contacted`, `closed`).
 
 If any of these change on one side, update the other side and these docs in the
-same change.
+same change. The agreed order is: a backend API change updates
+`monsoni-lead-engine/contracts/lead-api.v1.json` first, then the backend source
+and these frontend docs/source follow it. A frontend change that touches lead
+request keys, response handling, admin auth, status values, or dashboard field
+expectations must be checked against that contract before it ships.
 
 ## Honesty note
 
 Everything above is inferred from **frontend** code (`leadSystem.js`,
 `contact.html`, `internal-leads.js`) and the existing README/handoff docs. Where
 a detail is owned by the backend and not provable here, it is marked
-`to confirm in monsoni-lead-engine`. Do not treat the inferred shapes as a
-guaranteed backend contract until verified against that repo.
+`to confirm in monsoni-lead-engine`. The authoritative wire format is the shared
+contract `monsoni-lead-engine/contracts/lead-api.v1.json`; cross-check the
+inferred shapes above against it rather than treating this frontend doc as the
+contract.

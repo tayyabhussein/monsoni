@@ -9,6 +9,11 @@ British English. Backend-only items are marked **(backend / to confirm in
 `monsoni-lead-engine`)** because they are not editable or fully provable from this
 repo. Live tests are flagged 🔴 — never run them automatically.
 
+The wire-format reference for the "shared contract checks" below is the backend's
+canonical contract `monsoni-lead-engine/contracts/lead-api.v1.json` (sibling-checkout
+path `../monsoni-lead-engine/contracts/lead-api.v1.json`). This checklist mirrors
+it for quick use; if the two ever disagree, the contract file wins.
+
 ## Frontend checks (this repo)
 
 - [ ] `src/_data/leadSystem.js` `endpoint` points at the **correct client

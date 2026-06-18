@@ -56,6 +56,11 @@ external companion dependency.
   — what the frontend expects from `monsoni-lead-engine`, what is confirmable from
   this repo, and what must be checked in the backend repo later.
 
+The canonical wire format these docs reference (and do not redefine) is the
+backend's versioned contract `monsoni-lead-engine/contracts/lead-api.v1.json`
+(readable at `../monsoni-lead-engine/contracts/lead-api.v1.json` when both repos
+are checked out as siblings).
+
 ## Full-system cross-repo docs (frontend + backend together)
 
 The smart-website product is two repos — this `monsoni` frontend plus the

@@ -6,6 +6,12 @@ fields involved, and what changes per client. For backend expectations see
 For the two-repo clone workflow see
 [`client-clone-playbook.md`](client-clone-playbook.md).
 
+The canonical wire format (routes, body keys, response envelopes, enums, field
+limits) is owned by the backend contract `monsoni-lead-engine/contracts/lead-api.v1.json`
+(readable at `../monsoni-lead-engine/contracts/lead-api.v1.json` when both repos
+are checked out as siblings). The tables below describe how this frontend
+**consumes** that contract; they do not redefine it.
+
 ## Files
 
 | Role | File |
@@ -128,10 +134,16 @@ HTTP `401` as "Unauthorized. Check your admin token."
 
 ## Follow-up needed in `monsoni-lead-engine`
 
-- Confirm the exact persisted field/column names (`findUs` vs `find_us`,
-  `lead_status`, `admin_notes`, date fields).
-- Confirm whether a `company` field exists; if not, the dashboard's `company`
-  search term is dead and could be removed (recommended follow-up, not part of
-  this docs pass).
-- Confirm the response envelope (`{ ok: true, leads: [...] }`) and the PATCH route
-  shapes match the frontend's expectations.
+The shared contract `monsoni-lead-engine/contracts/lead-api.v1.json` now answers
+most of what this section previously left open — the column names, the response
+envelope, and the PATCH shapes all match the frontend's expectations there. What
+remains:
+
+- The `company` search term is confirmed dead: the contract's field set has no
+  `company` and no public field collects it, yet `internal-leads.js` still
+  searches `lead.company`. Harmless, but a recommended cleanup (not part of this
+  docs pass).
+- A few persistence details the contract flags as assumptions rather than facts
+  (the `id` type and the `lead_status` / `created_at` Supabase defaults) still
+  need confirming against the client's live Supabase project.
+- Future wire-format changes must update that contract first, then this doc.

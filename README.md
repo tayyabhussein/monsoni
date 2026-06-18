@@ -497,7 +497,13 @@ Key config values:
 - `tokenStorageKey`: Browser `sessionStorage` key used by the internal dashboard for the admin token. The token is not hardcoded in the frontend.
 - `csvFilenamePrefix`: Prefix used for downloaded lead CSV filenames.
 
-Expected backend route contract:
+The canonical wire format is the backend's versioned contract
+`monsoni-lead-engine/contracts/lead-api.v1.json` (readable at
+`../monsoni-lead-engine/contracts/lead-api.v1.json` when both repos are checked
+out as siblings). The summary below describes how this frontend **consumes** that
+contract — it is not the source of truth for it.
+
+Expected backend route contract (frontend consumption view):
 
 - `POST /api/leads`: Public contact form submission. Expects JSON fields `name`, `email`, `phone`, `findUs`, and `message`.
 - `GET /api/leads`: Internal dashboard lead list. Requires `Authorization: Bearer <ADMIN_API_TOKEN>` and returns `{ ok: true, leads: [...] }`.

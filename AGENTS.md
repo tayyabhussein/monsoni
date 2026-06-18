@@ -104,6 +104,14 @@ cannot be confirmed from this repo, mark it `to confirm in monsoni-lead-engine`.
 Never write real secrets into code or docs — use placeholders like
 `ADMIN_TOKEN=<set in deployment environment>`. See
 [`docs/backend-boundary-and-api-assumptions.md`](docs/backend-boundary-and-api-assumptions.md).
+
+The canonical lead API wire format is the backend contract
+`monsoni-lead-engine/contracts/lead-api.v1.json` (readable at
+`../monsoni-lead-engine/contracts/lead-api.v1.json` when both repos are siblings).
+Reference it; do not copy, symlink, submodule, or redefine it in this repo. Check
+any frontend change to lead request keys, response handling, admin auth, status
+values, or dashboard field expectations against that contract.
+
 For deploying this frontend and the backend together as one client system (setup
 order, cross-repo values that must match, lead-misrouting prevention), see
 [`docs/full-client-smart-website-deployment.md`](docs/full-client-smart-website-deployment.md)
