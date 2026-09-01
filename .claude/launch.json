@@ -6,6 +6,13 @@
             "runtimeExecutable": "npm",
             "runtimeArgs": ["run", "watch:eleventy"],
             "port": 8080
+        },
+        {
+            "name": "eleventy-alt",
+            "runtimeExecutable": "npx",
+            "runtimeArgs": ["cross-env", "ELEVENTY_ENV=DEV", "eleventy", "--serve", "--port=8123"],
+            "port": 8123,
+            "autoPort": false
         }
     ]
 }

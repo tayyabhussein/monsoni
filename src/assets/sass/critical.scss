@@ -12,7 +12,8 @@
 	#sbsr-1217 {
 		position: relative;
 		padding: var(--sectionPadding);
-		padding-top: 12rem;
+		/* clears the fixed nav (~68px on mobile) without burying the hero */
+		padding-top: clamp(7rem, 18vw, 12rem);
 		overflow: hidden;
 		z-index: 1;
 
@@ -70,7 +71,7 @@
 			justify-content: center;
 			align-items: center;
 			flex-direction: column;
-			gap: clamp(3rem, 4vw, 4rem);
+			gap: clamp(2rem, 4vw, 4rem);
 
 			/* ensure content sits above section glow */
 			position: relative;
@@ -135,16 +136,21 @@
 		}
 
 		.cs-image-group {
-			width: 100%;
-			max-width: calc(550 / 16 * 1rem);
+			/* runs edge to edge - it breaks out of the 1rem section gutter so
+			   the render gets the full viewport width on a phone */
+			width: calc(100% + 2rem);
+			max-width: none;
+			margin-inline: -1rem;
 			position: relative;
 			display: block;
-			aspect-ratio: 328/358;
+			/* matches the render (1106x742). The old portrait box left ~40% of
+			   its own height empty above and below the contained image. */
+			aspect-ratio: 1106/742;
 			order: 2;
 			z-index: 1;
 
-			/* composition nudge */
-			transform: translate(clamp(0rem, 3vw, 2rem), clamp(0rem, 1vw, 1rem));
+			/* composition nudge - vertical only now the image is full-bleed */
+			transform: translateY(clamp(0rem, 1vw, 1rem));
 
 			/* UPDATED – organic haze (not a card) */
 			&::before {
@@ -223,6 +229,8 @@
 		.cs-image-group {
 			width: 43vw;
 			max-width: calc(560 / 16 * 1rem);
+			/* desktop keeps the taller box - the mobile ratio must not leak up */
+			aspect-ratio: 328/358;
 			min-height: calc(400 / 16 * 1rem);
 			height: auto;
 			margin: 0 1.5rem 0 calc(72 / 16 * 1rem);

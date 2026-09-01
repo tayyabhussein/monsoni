@@ -41,10 +41,10 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                 <picture class="cs-picture">
                     <!--Mobile Image-->
                     <source media="(max-width: 600px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 482 }) | avif %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 900 }) | avif %}"
                             type="image/avif">
                     <source media="(max-width: 600px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 482 }) | webp %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 900 }) | webp %}"
                             type="image/webp">
                     <!--Tablet Image-->
                     <source media="(max-width: 1024px)"
@@ -63,8 +63,8 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <img
                         src="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 1044 }) | webp %}"
                         alt=""
-                        width="522"
-                        height="560"
+                        width="1106"
+                        height="742"
                         loading="eager"
                         fetchpriority="high"
                         decoding="async"
