@@ -136,16 +136,14 @@
 		}
 
 		.cs-image-group {
-			/* runs edge to edge - it breaks out of the 1rem section gutter so
-			   the render gets the full viewport width on a phone */
-			width: calc(100% + 2rem);
-			max-width: none;
-			margin-inline: -1rem;
+			/* stays inside the section gutter - a full-bleed box put the city's
+			   left and right tips hard against the screen edge on a phone */
+			width: 100%;
+			max-width: calc(550 / 16 * 1rem);
 			position: relative;
 			display: block;
-			/* matches the 4:5 portrait crop served below 481px. The whole city
-			   (926/797) takes over above that, in the block further down. */
-			aspect-ratio: 638/797;
+			/* the whole city, uncropped, at every width below desktop */
+			aspect-ratio: 926/797;
 			order: 2;
 			z-index: 1;
 
@@ -205,16 +203,6 @@
 				/* shadows differ per theme - fade with the rest of the switch */
 				transition: filter 0.3s ease;
 			}
-		}
-	}
-}
-
-/* Above the phone crop - 481px. The <picture> switches to the whole city here,
-   so the box switches with it and keeps that ratio all the way up. */
-@media only screen and (min-width: 30.0625rem) {
-	#sbsr-1217 {
-		.cs-image-group {
-			aspect-ratio: 926/797;
 		}
 	}
 }

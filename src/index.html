@@ -39,16 +39,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             <div class="cs-image-group">
                 <!--Big Background Image-->
                 <picture class="cs-picture">
-                    <!--Mobile Image - 4:5 portrait crop into the city, so the render
-                        fills a phone rather than sitting in it. Served below 481px only;
-                        the mobile box in critical.scss is 638/797 to match. -->
-                    <source media="(max-width: 480px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-hero-mobile.webp' | resize({ width: 638 }) | avif %}"
-                            type="image/avif">
-                    <source media="(max-width: 480px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-hero-mobile.webp' | resize({ width: 638 }) | webp %}"
-                            type="image/webp">
-                    <!--Tablet Image - the whole city takes over at 481px, box 926/797-->
+                    <!--Phone and tablet-->
                     <source media="(max-width: 1024px)"
                             srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 800 }) | avif %}"
                             type="image/avif">
