@@ -1,6 +1,6 @@
 ---
 title: "Contact Monsoni | Start Your Project"
-description: "Discuss your website, automation, or performance goals. Share a brief overview and we will outline the next practical steps."
+description: "Discuss your website, automation, or performance goals. Share a brief overview and we’ll outline the next practical steps."
 permalink: "/contact/"
 tags: "sitemap"
 ---
@@ -97,7 +97,7 @@ tags: "sitemap"
                 <div class="border-group">
                     <!-- What happens next -->
                     <span class="cs-header">What happens next</span>
-                    <p class="cs-next-text">We read every enquiry and reply with the next practical steps. No obligation.</p>
+                    <p class="cs-next-text">We read every enquiry, review your goals, and reply with the next practical steps. No obligation.</p>
                 </div>
             </div>
 
@@ -122,7 +122,7 @@ tags: "sitemap"
             button.disabled = true;
             button.innerText = "Sending...";
 
-            // Reset state before each submit
+            // 🔄 Reset state (cleaner order)
             status.innerText = "";
             void status.offsetWidth;
             status
@@ -163,18 +163,18 @@ tags: "sitemap"
                     status
                         .classList
                         .add("success");
-                    status.innerText = "Message sent. We’ll be in touch shortly.";
+                    status.innerText = "✅ Message sent. We’ll be in touch shortly.";
 
                     form.reset();
                     document
                         .getElementById("find-265")
-                        .selectedIndex = 0; // reset dropdown
+                        .selectedIndex = 0; // ✅ reset dropdown cleanly
 
                 } else {
                     status
                         .classList
                         .add("error");
-                    status.innerText = "Something went wrong. Please try again.";
+                    status.innerText = "❌ Something went wrong. Please try again.";
                 }
 
             } catch (err) {
@@ -183,7 +183,7 @@ tags: "sitemap"
                     .add(err.message === "Lead system endpoint is not configured." ? "error" : "warning");
                 status.innerText = err.message === "Lead system endpoint is not configured."
                     ? "Lead system endpoint is not configured."
-                    : "Still connecting. Please try again in a few seconds.";
+                    : "⚠️ Server waking up, please try again in a few seconds.";
             } finally {
                 status
                     .classList
