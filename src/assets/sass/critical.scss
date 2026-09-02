@@ -196,10 +196,12 @@
 				width: 100%;
 				object-fit: contain;
 
-				/* UPDATED – slightly stronger grounding in light mode */
+				/* Two shadows: a wide soft one for depth, and a tighter contact
+				   pool under the platform so the render sits on the section
+				   rather than floating in front of it. */
 				filter:
-					drop-shadow(0 28px 72px rgba(20, 35, 55, 0.20))
-					drop-shadow(0 8px 22px rgba(20, 35, 55, 0.12));
+					drop-shadow(0 34px 64px rgba(20, 35, 55, 0.22))
+					drop-shadow(0 14px 20px rgba(20, 35, 55, 0.16));
 				/* shadows differ per theme - fade with the rest of the switch */
 				transition: filter 0.3s ease;
 			}
@@ -311,11 +313,13 @@
                 }
 			}
 
-			/* dark-mode shadow (unchanged) */
+			/* Dark mode needs a tighter, heavier contact shadow than light: it is
+			   darkening the ::before glow pool rather than a pale background, so a
+			   wide soft shadow just disappears into it. */
 			.cs-picture img {
 				filter:
-					drop-shadow(0 24px 60px rgba(0, 0, 0, 0.45))
-					drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+					drop-shadow(0 30px 56px rgba(0, 0, 0, 0.60))
+					drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));
 			}
 		}
 	}
