@@ -6,7 +6,10 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #RPsbs-313,
-    #RPsbsr-313 {
+    #RPsbs-313-2,
+    #RPsbsr-313,
+    #RPsbsr-313-2,
+    #RPsbsr-313-3 {
          background:
             radial-gradient(900px 420px at 70% 6%, rgba(94, 230, 255, 0.12), transparent 60%),
             radial-gradient(800px 380px at 25% 8%, rgba(139, 141, 255, 0.08), transparent 62%),
@@ -197,7 +200,10 @@
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
     #RPsbs-313,
-    #RPsbsr-313 {
+    #RPsbs-313-2,
+    #RPsbsr-313,
+    #RPsbsr-313-2,
+    #RPsbsr-313-3 {
         .cs-container {
             flex-flow: row;
             justify-content: space-between;
@@ -228,7 +234,10 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #RPsbs-313,
-        #RPsbsr-313 {
+        #RPsbs-313-2,
+        #RPsbsr-313,
+        #RPsbsr-313-2,
+        #RPsbsr-313-3 {
             background: var(--dark);
 
             .cs-image-group {
@@ -279,7 +288,9 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #RPsbsr-313 {
+    #RPsbsr-313,
+    #RPsbsr-313-2,
+    #RPsbsr-313-3 {
         background: linear-gradient(to bottom, #F8FCFF 0%, #EEF8FF 28%, #F4FBFF 100%);
         
         .cs-picture1 {
@@ -339,7 +350,9 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #RPsbsr-313 {
+    #RPsbsr-313,
+    #RPsbsr-313-2,
+    #RPsbsr-313-3 {
         .cs-image-group {
             /* sends it to the right in the 2nd position */
             order: 2;
@@ -350,7 +363,9 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #RPsbsr-313 {
+        #RPsbsr-313,
+        #RPsbsr-313-2,
+        #RPsbsr-313-3 {
             background: linear-gradient(to bottom, #060A12 0%, #070B14 28%, var(--dark) 100%);
 
             .cs-flex-group {
