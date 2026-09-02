@@ -40,35 +40,33 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                 <!--Big Background Image-->
                 <picture class="cs-picture">
                     <!--Mobile Image - 4:5 portrait crop into the city, so the render
-                        fills a phone instead of sitting in it. Interim: it is cut from
-                        the landscape master, so it is softer than a natively portrait
-                        render would be. The mobile box in critical.scss is 4/5 to match;
-                        481px and up goes back to the uncropped master at 1106/742. -->
+                        fills a phone rather than sitting in it. Served below 481px only;
+                        the mobile box in critical.scss is 638/797 to match. -->
                     <source media="(max-width: 480px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01-mobile.webp' | resize({ width: 750 }) | avif %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero-mobile.webp' | resize({ width: 638 }) | avif %}"
                             type="image/avif">
                     <source media="(max-width: 480px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01-mobile.webp' | resize({ width: 750 }) | webp %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero-mobile.webp' | resize({ width: 638 }) | webp %}"
                             type="image/webp">
-                    <!--Tablet Image-->
+                    <!--Tablet Image - the whole city takes over at 481px, box 926/797-->
                     <source media="(max-width: 1024px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 802 }) | avif %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 800 }) | avif %}"
                             type="image/avif">
                     <source media="(max-width: 1024px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 802 }) | webp %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 800 }) | webp %}"
                             type="image/webp">
                     <!--Desktop Image-->
                     <source media="(min-width: 1024px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 1044 }) | avif %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | avif %}"
                             type="image/avif">
                     <source media="(min-width: 1024px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 1044 }) | webp %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | webp %}"
                             type="image/webp">
                     <img
-                        src="{% getUrl '/assets/images/cyber-city-01.webp' | resize({ width: 1044 }) | webp %}"
+                        src="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | webp %}"
                         alt=""
-                        width="1106"
-                        height="742"
+                        width="926"
+                        height="797"
                         loading="eager"
                         fetchpriority="high"
                         decoding="async"

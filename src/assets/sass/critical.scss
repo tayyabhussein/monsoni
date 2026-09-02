@@ -143,9 +143,9 @@
 			margin-inline: -1rem;
 			position: relative;
 			display: block;
-			/* matches the 4:5 crop served to phones. Restored to the master's
-			   1106/742 at 481px, where the uncropped render takes over. */
-			aspect-ratio: 4/5;
+			/* matches the 4:5 portrait crop served below 481px. The whole city
+			   (926/797) takes over above that, in the block further down. */
+			aspect-ratio: 638/797;
 			order: 2;
 			z-index: 1;
 
@@ -156,14 +156,14 @@
 			&::before {
 				content: "";
 				position: absolute;
-				inset: -10%;
+				inset: -25%;
 				pointer-events: none;
 				z-index: 1;
 				background: radial-gradient(
-					55% 45% at 42% 48%,
-					rgba(255, 255, 255, 0.28),
-					rgba(255, 255, 255, 0.12) 40%,
-					transparent 72%
+					58% 52% at 50% 52%,
+					rgba(255, 255, 255, 0.26),
+					rgba(255, 255, 255, 0.10) 38%,
+					transparent 70%
 				);
 			}
 
@@ -209,12 +209,12 @@
 	}
 }
 
-/* Above the phone crop - 481px. The <picture> switches back to the uncropped
-   landscape master here, so the box has to switch back with it. */
+/* Above the phone crop - 481px. The <picture> switches to the whole city here,
+   so the box switches with it and keeps that ratio all the way up. */
 @media only screen and (min-width: 30.0625rem) {
 	#sbsr-1217 {
 		.cs-image-group {
-			aspect-ratio: 1106/742;
+			aspect-ratio: 926/797;
 		}
 	}
 }
@@ -239,9 +239,7 @@
 		.cs-image-group {
 			width: 43vw;
 			max-width: calc(560 / 16 * 1rem);
-			/* desktop keeps the taller box - the mobile ratio must not leak up */
-			aspect-ratio: 328/358;
-			min-height: calc(400 / 16 * 1rem);
+			/* ratio comes from the 481px block - the render matches its box now */
 			height: auto;
 			margin: 0 1.5rem 0 calc(72 / 16 * 1rem);
 
@@ -249,10 +247,8 @@
 			transform: translate(clamp(0rem, 2vw, 1.25rem), clamp(0rem, 0.75vw, 0.75rem));
 		}
 
-		.cs-picture {
-			width: 123%;
-			height: 95%;
-		}
+		/* the 123%/95% overscale is gone - it existed to force a landscape
+		   render into a portrait box, and the box now matches the image */
 
 		.cs-button-group {
 			flex-direction: row;
@@ -310,12 +306,15 @@
 
 				}
 
+                /* the render is dark-bodied, so in dark mode it needs something to
+                   sit against - a soft cool-white pool, wide enough that the falloff
+                   never reads as a disc behind the city */
                 &::before {
                     background: radial-gradient(
-                    55% 45% at 64% 50%,   /* ← was 58% */
-                    rgba(120, 180, 255, 0.10),
-                    rgba(120, 180, 255, 0.04) 42%,
-                    transparent 72%
+                        58% 52% at 50% 52%,
+                        rgba(226, 242, 255, 0.20),
+                        rgba(226, 242, 255, 0.08) 38%,
+                        transparent 70%
                     );
                 }
 			}
