@@ -132,7 +132,7 @@
     }
 }
 
-/* ✅ Mobile fix ONLY (restores the old “3 columns on phone” look) */
+/* Phones keep the three-column grid */
 @media only screen and (max-width: 600px) {
     #gallery {
         .cs-image-group {

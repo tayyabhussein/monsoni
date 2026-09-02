@@ -10,8 +10,7 @@ tags: "sitemap"
 {% block head %}
 
     {# Above-the-fold/LCP: website1, website2, website3 (all 3). They are transparent, so we must keep them as PNG. #}
-    {# IMPORTANT: if your source files are actually .webp but contain transparency, DO NOT output AVIF/WEBP variants for these.
-       Serve PNG outputs from those sources. That’s what the | png filter does below. #}
+    {# These sources carry transparency, so they are served as PNG via the | png filter rather than AVIF/WEBP. #}
 
     <link rel="preload" as="image"
         href="{% getUrl "/assets/images/website1.webp" | resize({ width: 1044 }) | png %}"
