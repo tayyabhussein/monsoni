@@ -39,15 +39,16 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             <div class="cs-image-group">
                 <!--Big Background Image-->
                 <picture class="cs-picture">
-                    <!--Mobile Image - tightly cropped variant. The master render
-                        carries ~11% of its own empty margin, which on a phone is
-                        dead space the city cannot afford. Same 1.49 ratio, so the
-                        box below needs no separate aspect-ratio. -->
-                    <source media="(max-width: 600px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01-mobile.webp' | resize({ width: 900 }) | avif %}"
+                    <!--Mobile Image - 4:5 portrait crop into the city, so the render
+                        fills a phone instead of sitting in it. Interim: it is cut from
+                        the landscape master, so it is softer than a natively portrait
+                        render would be. The mobile box in critical.scss is 4/5 to match;
+                        481px and up goes back to the uncropped master at 1106/742. -->
+                    <source media="(max-width: 480px)"
+                            srcset="{% getUrl '/assets/images/cyber-city-01-mobile.webp' | resize({ width: 750 }) | avif %}"
                             type="image/avif">
-                    <source media="(max-width: 600px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-01-mobile.webp' | resize({ width: 900 }) | webp %}"
+                    <source media="(max-width: 480px)"
+                            srcset="{% getUrl '/assets/images/cyber-city-01-mobile.webp' | resize({ width: 750 }) | webp %}"
                             type="image/webp">
                     <!--Tablet Image-->
                     <source media="(max-width: 1024px)"

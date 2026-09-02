@@ -143,9 +143,9 @@
 			margin-inline: -1rem;
 			position: relative;
 			display: block;
-			/* matches the render (1106x742). The old portrait box left ~40% of
-			   its own height empty above and below the contained image. */
-			aspect-ratio: 1106/742;
+			/* matches the 4:5 crop served to phones. Restored to the master's
+			   1106/742 at 481px, where the uncropped render takes over. */
+			aspect-ratio: 4/5;
 			order: 2;
 			z-index: 1;
 
@@ -205,6 +205,16 @@
 				/* shadows differ per theme - fade with the rest of the switch */
 				transition: filter 0.3s ease;
 			}
+		}
+	}
+}
+
+/* Above the phone crop - 481px. The <picture> switches back to the uncropped
+   landscape master here, so the box has to switch back with it. */
+@media only screen and (min-width: 30.0625rem) {
+	#sbsr-1217 {
+		.cs-image-group {
+			aspect-ratio: 1106/742;
 		}
 	}
 }
