@@ -239,7 +239,11 @@
 		.cs-image-group {
 			width: 43vw;
 			max-width: calc(560 / 16 * 1rem);
-			/* ratio comes from the 481px block - the render matches its box now */
+			/* The box stays at the original 328/358 on desktop purely to hold the
+			   section's vertical rhythm - .cs-content is centred against it, so a
+			   shorter box pulls the copy up. The render keeps its own 926/797 and
+			   sits centred inside; the extra height is empty, not letterboxed. */
+			aspect-ratio: 328/358;
 			height: auto;
 			margin: 0 1.5rem 0 calc(72 / 16 * 1rem);
 
