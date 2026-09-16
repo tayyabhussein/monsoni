@@ -47,7 +47,12 @@ tags: "sitemap"
                     </p>
                 </div>
 
-                <form id="cs-form-265" name="Contact Form" method="post">
+                <form id="cs-form-265" name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p hidden>
+                        <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                    </p>
+
                     <label>
                         Name
                         <input required type="text" id="name-265" name="name" placeholder="Your name" maxlength="120">
@@ -105,12 +110,10 @@ tags: "sitemap"
     </section>
 
     <script>
-        window.LEAD_SYSTEM_CONFIG = {{ leadSystem.publicConfigJson | safe }};
-
+        // Netlify Forms: posts to "/" so the visitor stays on the page. Without JS,
+        // the form still submits natively and Netlify shows its own success page.
         const form = document.getElementById("cs-form-265");
         const status = document.getElementById("form-status");
-        const leadSystemConfig = window.LEAD_SYSTEM_CONFIG || {};
-        const leadApiEndpoint = leadSystemConfig.endpoint;
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -122,68 +125,36 @@ tags: "sitemap"
             button.disabled = true;
             button.innerText = "Sending...";
 
-            // 🔄 Reset state (cleaner order)
             status.innerText = "";
             void status.offsetWidth;
             status
                 .classList
-                .remove("show", "success", "error", "warning");
-
-            const formData = new FormData(form);
-
-            const data = {
-                name: formData.get("name")?.trim(),
-                phone: formData.get("phone"),
-                email: formData.get("email")?.trim(),
-                message: formData.get("message")?.trim(),
-                findUs: formData.get("find-us")
-            };
+                .remove("show", "success", "error");
 
             try {
-                if (!leadApiEndpoint) {
-                    throw new Error("Lead system endpoint is not configured.");
-                }
-
-                const res = await fetch(leadApiEndpoint, {
+                const res = await fetch("/", {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/x-www-form-urlencoded"
                     },
-                    body: JSON.stringify(data)
+                    body: new URLSearchParams(new FormData(form)).toString()
                 });
 
-                let result;
-                try {
-                    result = await res.json();
-                } catch  {
-                    throw new Error("Invalid response from server");
+                if (!res.ok) {
+                    throw new Error(`Form submission failed: ${res.status}`);
                 }
 
-                if (res.ok && result.ok) {
-                    status
-                        .classList
-                        .add("success");
-                    status.innerText = "✅ Message sent. We’ll be in touch shortly.";
-
-                    form.reset();
-                    document
-                        .getElementById("find-265")
-                        .selectedIndex = 0; // ✅ reset dropdown cleanly
-
-                } else {
-                    status
-                        .classList
-                        .add("error");
-                    status.innerText = "❌ Something went wrong. Please try again.";
-                }
-
-            } catch (err) {
                 status
                     .classList
-                    .add(err.message === "Lead system endpoint is not configured." ? "error" : "warning");
-                status.innerText = err.message === "Lead system endpoint is not configured."
-                    ? "Lead system endpoint is not configured."
-                    : "⚠️ Server waking up, please try again in a few seconds.";
+                    .add("success");
+                status.innerText = "Thanks, we’ve got your message. We’ll reply by email.";
+
+                form.reset();
+            } catch {
+                status
+                    .classList
+                    .add("error");
+                status.innerText = "Your message didn’t send. Check your connection and try again.";
             } finally {
                 status
                     .classList
