@@ -53,8 +53,9 @@ The contact form at `/contact/` is handled by [Netlify Forms](https://docs.netli
 
 1. In the Netlify site, go to **Forms** and enable form detection.
 2. Redeploy, so Netlify can find the form in the built HTML.
-3. Under **Forms → Form notifications**, add an email notification for the `contact` form.
-4. Send a test enquiry on the live site and check it appears under **Forms → contact**.
+3. Send a test enquiry on the live site and check it appears under **Forms → contact**.
+
+Email notifications need a paid Netlify plan, so check **Forms → contact** for new enquiries.
 
 On `localhost` the dev server accepts the POST, so the success message appears even though nothing is stored. Test real submissions on a deploy preview or the live site.
 

@@ -71,7 +71,8 @@ plus checking the affected pages in the browser.
   `form-name` input whose value matches the form's `name` (`contact`).
 - The inline script posts the form URL-encoded to `/` and shows the result in
   `#form-status`. Fields and copy can change; keep that mechanism.
-- Submissions and notification emails are configured in the Netlify dashboard.
+- Submissions are viewed in the Netlify dashboard under Forms → contact. Email
+  notifications need a paid Netlify plan and are not set up.
   Never add API keys, tokens, or `.env` values to this repo.
 
 ## Files / routes not to break
