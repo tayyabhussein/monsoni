@@ -992,26 +992,32 @@
                     drop-shadow(0 5px 10px rgba(20, 35, 55, 0.14));
             }
 
-            /* Ground shadow. The render's silhouette tapers to a point rather
-               than sitting flat, so it is a floating island with nothing to
-               make contact with. A soft cast shadow on an implied floor makes
-               the float read as deliberate instead of unanchored. */
-            &::after {
+            /* Ambient bloom behind the render. The spire is ~470px tall against
+               ~149px wide, so a ground ellipse sized to its width read as a small
+               disc under a large object. This sits behind it instead and carries
+               the crystal's own light out into the section, which is what conveys
+               its scale. Sized from the render's height, not its width. */
+            &::before {
                 content: "";
                 position: absolute;
                 z-index: -1;
                 left: 50%;
-                /* sits ~22px clear of the render's tip: tight to the base it
-                   read as part of the object rather than a floor under it */
-                bottom: calc(-25.6 / 16 * 1rem);
-                width: calc(84 / 16 * 1rem);
-                height: calc(14.4 / 16 * 1rem);
-                transform: translateX(-50%);
+                /* sits low, so the mass gathers behind and below the spire
+                   rather than ringing it evenly */
+                top: 58%;
+                width: calc(190 / 16 * 1rem);
+                height: calc(235 / 16 * 1rem);
+                transform: translate(-50%, -50%);
+                /* Light mode takes a shadow, not a glow: the section is already
+                   a pale cyan, so a cyan bloom has nothing to register against.
+                   Large and very low alpha reads as depth; the earlier 0.7 alpha
+                   at 70px blur read as a smudge. */
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(20, 35, 55, 0.20) 0%,
-                    rgba(20, 35, 55, 0.09) 45%,
-                    rgba(20, 35, 55, 0) 72%
+                    rgba(20, 35, 55, 0.13) 0%,
+                    rgba(20, 35, 55, 0.07) 40%,
+                    rgba(20, 35, 55, 0.02) 62%,
+                    rgba(20, 35, 55, 0) 76%
                 );
                 pointer-events: none;
             }
@@ -1139,10 +1145,9 @@
             /* the render overflows its 86px box here and renders ~149px wide,
                and its base sits 12px below the box, so the ellipse scales and
                drops with it */
-            &::after {
-                width: calc(144 / 16 * 1rem);
-                height: calc(24.8 / 16 * 1rem);
-                bottom: calc(-63.2 / 16 * 1rem);
+            &::before {
+                width: calc(330 / 16 * 1rem);
+                height: calc(405 / 16 * 1rem);
             }
         }
 
@@ -1198,12 +1203,15 @@
                     drop-shadow(0 4px 9px rgba(0, 0, 0, 0.45));
             }
 
-            .cs-image::after {
+            /* the bloom carries further on the dark backdrop, where a shadow
+               would have been invisible anyway */
+            .cs-image::before {
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(0, 0, 0, 0.55) 0%,
-                    rgba(0, 0, 0, 0.26) 45%,
-                    rgba(0, 0, 0, 0) 72%
+                    rgba(94, 230, 255, 0.22) 0%,
+                    rgba(123, 125, 255, 0.13) 38%,
+                    rgba(139, 141, 255, 0.05) 58%,
+                    rgba(139, 141, 255, 0) 74%
                 );
             }
 
