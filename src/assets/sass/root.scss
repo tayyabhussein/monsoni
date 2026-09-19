@@ -54,7 +54,7 @@
 		--fs-base: clamp(1.25rem, 1.206rem + 0.1878vw, 1.375rem);       /* 20 - 22px  body copy */
 		--fs-sm: clamp(1.125rem, 1.103rem + 0.0939vw, 1.1875rem);       /* 18 - 19px  card body, buttons, form fields */
 		--fs-xs: clamp(1rem, 0.989rem + 0.0469vw, 1.0313rem);           /* 16 - 16.5px  meta: dates, roles, breadcrumbs, footer */
-		--fs-topper: clamp(0.9375rem, 0.9155rem + 0.0939vw, 1rem);      /* 15 - 16px  uppercase eyebrow */
+		--fs-topper: clamp(0.8125rem, 0.7465rem + 0.2817vw, 1rem);      /* 13 - 16px  uppercase eyebrow */
 
 		/* Legacy aliases - existing sections reference these names */
 		--topperFontSize: var(--fs-topper);
@@ -674,10 +674,10 @@
 		}
 
 		.cs-logo {
-			/* 132px - 152px wide. The nav row is 44px inside its padding and
-			   the wordmark is 4.65:1, so this tops out ~33px tall and still
-			   clears the theme and menu buttons on a 320px screen. */
-			width: clamp(8.25rem, 38vw, 9.5rem);
+			/* 100px - 120px wide, roughly 30% of the header on any phone.
+			   38vw read as 38% of the screen at every size, which was too
+			   dominant next to the theme and menu buttons. */
+			width: clamp(6.25rem, 30vw, 7.5rem);
 			height: 100%;
 			margin: 0 auto 0 0;
 			/* prevents padding and border from affecting height and width */

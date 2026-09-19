@@ -1127,13 +1127,13 @@
             }
 
             &:nth-of-type(3) {
-                /* 90px - 1280px */
-                left: calc(clamp(5.625rem, 8vw, 8rem) * -1);
+                /* The outward stagger has to stay inside the margin the
+                   centred row leaves, which is only ~76px at 1024px. */
+                left: calc(clamp(2.5rem, 5.5vw, 8rem) * -1);
             }
 
             &:nth-of-type(4) {
-                /* 90px - 1280px */
-                right: calc(clamp(5.625rem, 8vw, 8rem) * -1);
+                right: calc(clamp(2.5rem, 5.5vw, 8rem) * -1);
             }
         }
     }
