@@ -975,6 +975,9 @@
             height: auto;
             display: block;
             position: relative;
+            /* stacking context, so the ground shadow below sits behind the
+               render without escaping behind the section background */
+            z-index: 0;
 
             img {
                 width: 100%;
@@ -987,6 +990,30 @@
                 filter:
                     drop-shadow(0 14px 28px rgba(20, 35, 55, 0.20))
                     drop-shadow(0 5px 10px rgba(20, 35, 55, 0.14));
+            }
+
+            /* Ground shadow. The render's silhouette tapers to a point rather
+               than sitting flat, so it is a floating island with nothing to
+               make contact with. A soft cast shadow on an implied floor makes
+               the float read as deliberate instead of unanchored. */
+            &::after {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                left: 50%;
+                /* sits ~22px clear of the render's tip: tight to the base it
+                   read as part of the object rather than a floor under it */
+                bottom: calc(-25.6 / 16 * 1rem);
+                width: calc(84 / 16 * 1rem);
+                height: calc(14.4 / 16 * 1rem);
+                transform: translateX(-50%);
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(20, 35, 55, 0.20) 0%,
+                    rgba(20, 35, 55, 0.09) 45%,
+                    rgba(20, 35, 55, 0) 72%
+                );
+                pointer-events: none;
             }
         }
 
@@ -1108,6 +1135,15 @@
                 width: auto;
                 height: auto;
             }
+
+            /* the render overflows its 86px box here and renders ~149px wide,
+               and its base sits 12px below the box, so the ellipse scales and
+               drops with it */
+            &::after {
+                width: calc(144 / 16 * 1rem);
+                height: calc(24.8 / 16 * 1rem);
+                bottom: calc(-63.2 / 16 * 1rem);
+            }
         }
 
         .cs-card-group {
@@ -1160,6 +1196,15 @@
                 filter:
                     drop-shadow(0 12px 24px rgba(0, 0, 0, 0.50))
                     drop-shadow(0 4px 9px rgba(0, 0, 0, 0.45));
+            }
+
+            .cs-image::after {
+                background: radial-gradient(
+                    ellipse at center,
+                    rgba(0, 0, 0, 0.55) 0%,
+                    rgba(0, 0, 0, 0.26) 45%,
+                    rgba(0, 0, 0, 0) 72%
+                );
             }
 
             .cs-picture {
