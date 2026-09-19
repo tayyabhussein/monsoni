@@ -1005,8 +1005,8 @@
                 /* sits low, so the mass gathers behind and below the spire
                    rather than ringing it evenly */
                 top: 58%;
-                width: calc(190 / 16 * 1rem);
-                height: calc(235 / 16 * 1rem);
+                width: calc(248 / 16 * 1rem);
+                height: calc(305 / 16 * 1rem);
                 transform: translate(-50%, -50%);
                 /* Light mode takes a shadow, not a glow: the section is already
                    a pale cyan, so a cyan bloom has nothing to register against.
@@ -1014,9 +1014,9 @@
                    at 70px blur read as a smudge. */
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(20, 35, 55, 0.13) 0%,
-                    rgba(20, 35, 55, 0.07) 40%,
-                    rgba(20, 35, 55, 0.02) 62%,
+                    rgba(20, 35, 55, 0.19) 0%,
+                    rgba(20, 35, 55, 0.10) 40%,
+                    rgba(20, 35, 55, 0.03) 62%,
                     rgba(20, 35, 55, 0) 76%
                 );
                 pointer-events: none;
@@ -1146,8 +1146,8 @@
                and its base sits 12px below the box, so the ellipse scales and
                drops with it */
             &::before {
-                width: calc(330 / 16 * 1rem);
-                height: calc(405 / 16 * 1rem);
+                width: calc(430 / 16 * 1rem);
+                height: calc(525 / 16 * 1rem);
             }
         }
 
@@ -1208,9 +1208,9 @@
             .cs-image::before {
                 background: radial-gradient(
                     ellipse at center,
-                    rgba(94, 230, 255, 0.22) 0%,
-                    rgba(123, 125, 255, 0.13) 38%,
-                    rgba(139, 141, 255, 0.05) 58%,
+                    rgba(94, 230, 255, 0.30) 0%,
+                    rgba(123, 125, 255, 0.18) 38%,
+                    rgba(139, 141, 255, 0.07) 58%,
                     rgba(139, 141, 255, 0) 74%
                 );
             }
