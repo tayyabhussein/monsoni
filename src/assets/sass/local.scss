@@ -1277,18 +1277,18 @@
         }
 
         .cs-name {
-            /* 20px - 25px */
             font-size: var(--fs-lg);
             line-height: 1.2em;
             font-weight: 700;
             text-align: inherit;
-            margin: 0 0 calc(8 / 16 * 1rem) 0;
+            /* the name grew to 24-28px with the type scale; 8px left it
+               sitting on top of its description */
+            margin: 0 0 calc(12 / 16 * 1rem) 0;
             color: var(--headerColor);
             display: block;
         }
 
         .cs-desc {
-            /* 16px - 20px */
             font-size: var(--bodyFontSize);
             line-height: 1.5em;
             font-weight: 400;

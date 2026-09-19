@@ -43,6 +43,15 @@
             align-items: flex-start;
         }
 
+        .cs-text {
+            margin-bottom: calc(16 / 16 * 1rem);
+
+            &:last-of-type {
+                /* .cs-content already carries the 32px down to the form */
+                margin-bottom: 0;
+            }
+        }
+
         #cs-form-265 {
             label {
                 font-size: var(--fs-sm);
