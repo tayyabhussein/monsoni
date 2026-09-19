@@ -77,8 +77,11 @@
         }
 
         .cs-title {
-            /* 16px - 24px */
-            margin: 0 0 clamp(1rem, 1.96vw, 1.5rem) 0;
+            /* 20px - 24px. This section sits deliberately tighter than the
+               32px other section titles use, but 1.96vw never cleared its
+               1rem floor on a phone, so mobile was pinned at 16px and never
+               reached the intended range. */
+            margin: 0 0 clamp(1.25rem, 1.0714rem + 0.8929vw, 1.5rem) 0;
         }
 
         .cs-text {
