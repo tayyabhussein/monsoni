@@ -975,51 +975,19 @@
             height: auto;
             display: block;
             position: relative;
-            /* stacking context, so the ground shadow below sits behind the
-               render without escaping behind the section background */
-            z-index: 0;
 
             img {
                 width: 100%;
                 height: auto;
-                /* Two layers, as the hero render uses: a wide ambient shadow for
-                   depth and a tighter one nearer the base. The blur is kept
-                   proportionate to the render, which is only ~86px wide on a
-                   phone - the previous 70px blur at 0.7 alpha spread wider than
-                   the object itself and read as a haze rather than a shadow. */
+                /* drop-shadow is generated from the image's alpha channel, so it
+                   takes the spire's own silhouette. A radial gradient behind the
+                   render could only ever be a blob; this reads as the structure
+                   itself casting. The zero-offset layer is the emanation, the
+                   two offset layers give it weight and direction. */
                 filter:
-                    drop-shadow(0 14px 28px rgba(20, 35, 55, 0.20))
-                    drop-shadow(0 5px 10px rgba(20, 35, 55, 0.14));
-            }
-
-            /* Ambient bloom behind the render. The spire is ~470px tall against
-               ~149px wide, so a ground ellipse sized to its width read as a small
-               disc under a large object. This sits behind it instead and carries
-               the crystal's own light out into the section, which is what conveys
-               its scale. Sized from the render's height, not its width. */
-            &::before {
-                content: "";
-                position: absolute;
-                z-index: -1;
-                left: 50%;
-                /* sits low, so the mass gathers behind and below the spire
-                   rather than ringing it evenly */
-                top: 58%;
-                width: calc(248 / 16 * 1rem);
-                height: calc(305 / 16 * 1rem);
-                transform: translate(-50%, -50%);
-                /* Light mode takes a shadow, not a glow: the section is already
-                   a pale cyan, so a cyan bloom has nothing to register against.
-                   Large and very low alpha reads as depth; the earlier 0.7 alpha
-                   at 70px blur read as a smudge. */
-                background: radial-gradient(
-                    ellipse at center,
-                    rgba(20, 35, 55, 0.19) 0%,
-                    rgba(20, 35, 55, 0.10) 40%,
-                    rgba(20, 35, 55, 0.03) 62%,
-                    rgba(20, 35, 55, 0) 76%
-                );
-                pointer-events: none;
+                    drop-shadow(0 0 34px rgba(20, 35, 55, 0.30))
+                    drop-shadow(0 18px 30px rgba(20, 35, 55, 0.26))
+                    drop-shadow(0 5px 10px rgba(20, 35, 55, 0.16));
             }
         }
 
@@ -1142,12 +1110,13 @@
                 height: auto;
             }
 
-            /* the render overflows its 86px box here and renders ~149px wide,
-               and its base sits 12px below the box, so the ellipse scales and
-               drops with it */
-            &::before {
-                width: calc(430 / 16 * 1rem);
-                height: calc(525 / 16 * 1rem);
+            /* the render is ~149px wide here against ~86px on a phone, so the
+               emanation scales with it */
+            img {
+                filter:
+                    drop-shadow(0 0 54px rgba(20, 35, 55, 0.30))
+                    drop-shadow(0 26px 44px rgba(20, 35, 55, 0.26))
+                    drop-shadow(0 8px 16px rgba(20, 35, 55, 0.16));
             }
         }
 
@@ -1197,22 +1166,14 @@
                 color: var(--primary);
             }
 
+            /* Dark mode emanates the crystal's own colour off its silhouette
+               rather than ringing it with a halo: tight enough to hug the form,
+               with black underneath for weight. */
             .cs-image img {
                 filter:
-                    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.50))
-                    drop-shadow(0 4px 9px rgba(0, 0, 0, 0.45));
-            }
-
-            /* the bloom carries further on the dark backdrop, where a shadow
-               would have been invisible anyway */
-            .cs-image::before {
-                background: radial-gradient(
-                    ellipse at center,
-                    rgba(94, 230, 255, 0.30) 0%,
-                    rgba(123, 125, 255, 0.18) 38%,
-                    rgba(139, 141, 255, 0.07) 58%,
-                    rgba(139, 141, 255, 0) 74%
-                );
+                    drop-shadow(0 0 22px rgba(94, 230, 255, 0.30))
+                    drop-shadow(0 0 44px rgba(123, 125, 255, 0.16))
+                    drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
             }
 
             .cs-picture {
