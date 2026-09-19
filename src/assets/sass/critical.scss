@@ -223,6 +223,11 @@
 
 		.cs-content {
 			width: 47%;
+			/* The 542px cap from the mobile block left "Websites that work" with
+			   1px of room at 64px, so the two-line break was luck rather than
+			   design. The flex row has ~117px spare next to the render, so the
+			   column takes some of it and the break holds with real slack. */
+			max-width: calc(620 / 16 * 1rem);
 			align-self: center;
 		}
 

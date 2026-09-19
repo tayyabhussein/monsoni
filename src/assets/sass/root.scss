@@ -46,8 +46,8 @@
 		   need their own one-off font sizes. Sections reference these
 		   tokens; they should not invent new values. */
 
-		--fs-3xl: clamp(2.625rem, 2.0528rem + 2.4413vw, 4.25rem);       /* 42 - 68px  page titles (h1) */
-		--fs-2xl: clamp(2.125rem, 1.7289rem + 1.6901vw, 3.25rem);       /* 34 - 52px  section titles (h2) */
+		--fs-3xl: clamp(2.625rem, 2.1409rem + 2.0657vw, 4rem);          /* 42 - 64px  page titles (h1) */
+		--fs-2xl: clamp(2.125rem, 1.7729rem + 1.5023vw, 3.125rem);      /* 34 - 50px  section titles (h2) */
 		--fs-xl: clamp(1.6875rem, 1.5775rem + 0.4695vw, 2rem);          /* 27 - 32px  step numbers, large accents */
 		--fs-lg: clamp(1.5rem, 1.412rem + 0.3756vw, 1.75rem);           /* 24 - 28px  card and sub headings (h3) */
 		--fs-md: clamp(1.375rem, 1.309rem + 0.2817vw, 1.5625rem);       /* 22 - 25px  pull quotes, lead copy */
