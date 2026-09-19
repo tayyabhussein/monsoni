@@ -117,7 +117,7 @@
 		}
 
         .cs-h3 {
-            font-size: calc(20 / 16 * 1rem);
+            font-size: var(--fs-lg);
             font-weight: 900;
             text-align: center;
             line-height: 1.2em;
@@ -128,7 +128,7 @@
         }
 
         .cs-item-text {
-            font-size: calc(16 / 16 * 1rem);
+            font-size: var(--fs-sm);
             text-align: center;
             line-height: 1.5em;
             margin: 0;
@@ -306,7 +306,7 @@
 
         .cs-quote-text {
             /* 14px - 16px */
-            font-size: clamp(0.875rem, 1.5vw, 1rem);
+            font-size: var(--fs-md);
             line-height: 1.5em;
             margin: 0 0 calc(16 / 16 * 1rem);
             color: #767676;
@@ -314,7 +314,7 @@
         }
 
         .cs-name {
-            font-size: calc(16 / 16 * 1rem);
+            font-size: var(--fs-sm);
             line-height: 1.2em;
             text-transform: uppercase;
             font-weight: bold;
@@ -324,7 +324,7 @@
         }
 
         .cs-job {
-            font-size: calc(14 / 16 * 1rem);
+            font-size: var(--fs-xs);
             line-height: 1.5em;
             color: #767676;
             display: block;
@@ -567,14 +567,14 @@
         }
 
         .cs-flex-p {
-            font-size: calc(23.2 / 16 * 1rem);
+            font-size: var(--fs-md);
             line-height: 1.5em;
             margin: 0 0 1rem;
             color: #353535;
         }
 
         .cs-name {
-            font-size: 1rem;
+            font-size: var(--fs-sm);
             font-weight: bold;
             line-height: 1.2em;
             text-transform: uppercase;
@@ -584,7 +584,7 @@
         }
 
         .cs-job {
-            font-size: calc(14.1 / 16 * 1rem);
+            font-size: var(--fs-xs);
             line-height: 1.5em;
             color: #353535;
             display: block;
@@ -771,7 +771,7 @@
 
         .cs-number {
             /* 16px - 20px */
-            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-size: var(--fs-xl);
             font-weight: 700;
             /* 15px - 24px */
             margin-right: clamp(0.9375rem, 3vw, 1.5rem);
@@ -792,7 +792,7 @@
 
         .cs-item-text {
             /* 14px - 16px */
-            font-size: clamp(0.875rem, 1.6vw, 1.1rem);
+            font-size: var(--fs-sm);
             line-height: 1.5em;
             margin: 0;
             max-width: calc(300 / 16 * 1rem);

@@ -40,11 +40,26 @@
 		--accent: #141D2E;
 		--accent-glow: #1B1F44;
 
-		/* 13px - 16px */
-		--topperFontSize: clamp(0.8125rem, 1.6vw, 1rem);
-		/* 31px - 49px */
-		--headerFontSize: clamp(1.9375rem, 3.9vw, 3.0625rem);
-		--bodyFontSize: calc(20 / 16 * 1rem);
+		/* ── Type scale ──────────────────────────────────────────────────
+		   One fluid scale for the whole site. Every size interpolates
+		   between a 375px phone and a 1440px desktop, so sections never
+		   need their own one-off font sizes. Sections reference these
+		   tokens; they should not invent new values. */
+
+		--fs-3xl: clamp(2.625rem, 2.0528rem + 2.4413vw, 4.25rem);       /* 42 - 68px  page titles (h1) */
+		--fs-2xl: clamp(2.125rem, 1.7289rem + 1.6901vw, 3.25rem);       /* 34 - 52px  section titles (h2) */
+		--fs-xl: clamp(1.6875rem, 1.5775rem + 0.4695vw, 2rem);          /* 27 - 32px  step numbers, large accents */
+		--fs-lg: clamp(1.5rem, 1.412rem + 0.3756vw, 1.75rem);           /* 24 - 28px  card and sub headings (h3) */
+		--fs-md: clamp(1.375rem, 1.309rem + 0.2817vw, 1.5625rem);       /* 22 - 25px  pull quotes, lead copy */
+		--fs-base: clamp(1.25rem, 1.206rem + 0.1878vw, 1.375rem);       /* 20 - 22px  body copy */
+		--fs-sm: clamp(1.125rem, 1.103rem + 0.0939vw, 1.1875rem);       /* 18 - 19px  card body, buttons, form fields */
+		--fs-xs: clamp(1rem, 0.989rem + 0.0469vw, 1.0313rem);           /* 16 - 16.5px  meta: dates, roles, breadcrumbs, footer */
+		--fs-topper: clamp(0.9375rem, 0.9155rem + 0.0939vw, 1rem);      /* 15 - 16px  uppercase eyebrow */
+
+		/* Legacy aliases - existing sections reference these names */
+		--topperFontSize: var(--fs-topper);
+		--headerFontSize: var(--fs-2xl);
+		--bodyFontSize: var(--fs-base);
 		/* 60px - 100px top and bottom */
 		--sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
 
@@ -219,7 +234,7 @@
 		width: auto;
 		padding: calc(16 / 16 * 1rem) calc(32 / 16 * 1rem);
 		text-decoration: none;
-		font-size: calc(18 / 16 * 1rem);
+		font-size: var(--fs-sm);
 		line-height: calc(16 / 16 * 1em);
 		font-weight: 500;
 		border-radius: 100vw;
@@ -268,7 +283,7 @@
 		width: auto;
 		padding: calc(16 / 16 * 1rem) calc(32 / 16 * 1rem);
 		text-decoration: none;
-		font-size: calc(18 / 16 * 1rem);
+		font-size: var(--fs-sm);
 		line-height: calc(16 / 16 * 1em);
 		font-weight: 500;
 		border-radius: 100vw;
@@ -418,7 +433,15 @@
 	}
 
 	p,
-	li,
+	li {
+		font-size: var(--fs-base);
+		line-height: 1.5em;
+	}
+
+	/* Standalone anchors keep a fixed 16px box. Do not turn this into
+	   `inherit`: #gallery sizes its tiles in em off the <a> that wraps each
+	   <picture>, so the anchor has to reset the em chain. Links that sit
+	   inside running text inherit instead - see the nested rule below. */
 	a {
 		font-size: calc(16 / 16 * 1rem);
 		line-height: 1.5em;
@@ -429,6 +452,8 @@
 		color: var(--bodyTextColor);
 
 		a {
+			/* inline links match the copy they sit in, rather than dropping to 16px */
+			font-size: inherit;
 			/* darker cyan than --primary so inline links stay readable on light surfaces */
 			color: #0F7E9E;
 			text-decoration-color: rgba(15, 126, 158, 0.45);
@@ -816,8 +841,8 @@
 		}
 
 		.cs-li-link {
-			/* 16px - 24px */
-			font-size: clamp(1rem, 2.5vw, 1.5rem);
+			/* 21px - 24px */
+			font-size: clamp(1.3125rem, 1.2016rem + 0.4735vw, 1.5rem);
 			line-height: 1.2em;
 			text-decoration: none;
 			margin: 0;
@@ -986,8 +1011,8 @@
 
 		.cs-li-link {
 			&.cs-drop-link {
-				/* 14px - 16px */
-				font-size: clamp(0.875rem, 2vw, 1.25rem);
+				/* 18px - 20px */
+				font-size: clamp(1.125rem, 1.0809rem + 0.1878vw, 1.25rem);
 				color: var(--headerColor);
 			}
 		}
@@ -1067,7 +1092,7 @@
 		}
 
 		.cs-drop-li {
-			font-size: calc(16 / 16 * 1rem);
+			font-size: var(--fs-xs);
 			text-decoration: none;
 			list-style: none;
 			width: 100%;
@@ -1121,7 +1146,7 @@
 
 		.cs-li-link {
 			&.cs-drop-link {
-				font-size: calc(16 / 16 * 1rem);
+				font-size: var(--fs-xs);
 				line-height: 1.5em;
 				text-decoration: none;
 				white-space: nowrap;
@@ -1268,7 +1293,7 @@
 
 		.cs-li-link {
 			/* 14px - 16px */
-			font-size: clamp(0.875rem, 1vw, 1rem);
+			font-size: var(--fs-xs);
 			line-height: 1.5em;
 			text-decoration: none;
 			margin: 0;
@@ -1377,8 +1402,7 @@
 		}
 
 		.cs-int-title {
-			/* 39px - 49px */
-			font-size: clamp(2.4375rem, 4.5vw, 3.825rem);
+			font-size: var(--fs-3xl);
 			font-weight: 900;
 			line-height: 1.2em;
 			text-align: center;
@@ -1395,8 +1419,7 @@
 		}
 
 		.cs-link {
-			/* 14px - 16px */
-			font-size: clamp(0.875rem, 1.5vw, 1.05rem);
+			font-size: var(--fs-xs);
 			line-height: 1.2em;
 			text-decoration: none;
 			color: rgba(27, 42, 58, 0.82);
@@ -1621,7 +1644,7 @@
     #footer {
         /* 32px - 64px top now the newsletter spacer section is gone */
         padding: clamp(2rem, 6vw, 4rem) 0 calc(20 / 16 * 1rem);
-        font-size: 0.9375rem; // 15px base
+        font-size: var(--fs-xs);
 
 		a,
         li {
@@ -1635,7 +1658,7 @@
             text-align: center;
 
             p {
-                font-size: var(--bodyFontSize); // explicitly excluded
+                font-size: var(--fs-base);
             }
         }
 
@@ -1697,7 +1720,7 @@
             .footer-title {
                 position: relative;
                 margin-bottom: calc(37 / 16 * 1rem);
-                font-size: calc(18 / 16 * 1rem); // excluded from base by design
+                font-size: var(--fs-sm);
                 line-height: calc(21 / 18 * 1em);
                 font-weight: bold;
                 color: var(--headerColor);
@@ -1836,8 +1859,6 @@
 /* Small Desktop */
 @media only screen and (min-width: 64em) {
     #footer {
-        font-size: 0.9375rem; // lock 15px on desktop too
-
         .container {
             display: flex;
             flex-direction: row;

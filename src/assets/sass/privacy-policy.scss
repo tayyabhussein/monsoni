@@ -28,14 +28,15 @@
             margin-bottom: calc(12 / 16 * 1rem);
         }
 
-        .cs-updated {
-            font-size: calc(14 / 16 * 1rem);
+        /* two classes: must out-rank the .cs-text body size on the same element */
+        .cs-text.cs-updated {
+            font-size: var(--fs-xs);
             opacity: 0.7;
             margin-bottom: calc(32 / 16 * 1rem);
         }
 
         .cs-heading {
-            font-size: calc(20 / 16 * 1rem);
+            font-size: var(--fs-xl);
             line-height: 1.3em;
             font-weight: 600;
             margin: calc(40 / 16 * 1rem) 0 calc(12 / 16 * 1rem);
@@ -43,7 +44,7 @@
         }
 
         .cs-subheading {
-            font-size: calc(16 / 16 * 1rem);
+            font-size: var(--fs-lg);
             line-height: 1.4em;
             font-weight: 600;
             margin: calc(16 / 16 * 1rem) 0 calc(10 / 16 * 1rem);
@@ -51,7 +52,7 @@
         }
 
         .cs-text {
-            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-size: var(--fs-base);
             line-height: 1.6em;
             margin: 0 0 calc(20 / 16 * 1rem) 0;
             color: var(--bodyTextColor);
@@ -75,7 +76,7 @@
             gap: calc(12 / 16 * 1rem);
 
             li {
-                font-size: clamp(1rem, 2vw, 1.25rem);
+                font-size: var(--fs-base);
                 line-height: 1.6em;
                 color: var(--bodyTextColor);
                 list-style: disc;
@@ -83,7 +84,6 @@
                 a {
                     color: var(--primary);
                     text-decoration: none;
-                    font-size: var(--bodyFontSize);
         
                     &:hover {
                         text-decoration: underline;

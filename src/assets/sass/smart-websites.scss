@@ -141,7 +141,7 @@
     
         .cs-button {
             /* 16px - 20px */
-            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-size: var(--fs-sm);
             line-height: 1.2em;
             text-align: left;
             font-weight: bold;
@@ -212,7 +212,7 @@
         }
 
         .cs-item-p {
-            font-size: calc(17 / 16 * 1rem);
+            font-size: var(--fs-sm);
             line-height: 1.5em;
             width: 100%;
             max-width: none;
@@ -414,7 +414,7 @@
 
         .cs-quote-text {
             /* 14px - 16px */
-            font-size: clamp(0.875rem, 1.5vw, 1rem);
+            font-size: var(--fs-md);
             line-height: 1.5em;
             margin: 0 0 calc(16 / 16 * 1rem);
             color: #767676;
@@ -422,7 +422,7 @@
         }
 
         .cs-name {
-            font-size: calc(16 / 16 * 1rem);
+            font-size: var(--fs-sm);
             line-height: 1.2em;
             text-transform: uppercase;
             font-weight: bold;
@@ -432,7 +432,7 @@
         }
 
         .cs-job {
-            font-size: calc(14 / 16 * 1rem);
+            font-size: var(--fs-xs);
             line-height: 1.5em;
             color: #767676;
             display: block;
@@ -674,14 +674,14 @@
         }
 
         .cs-flex-p {
-            font-size: calc(23.2 / 16 * 1rem);
+            font-size: var(--fs-md);
             line-height: 1.5em;
             margin: 0 0 1rem;
             color: #353535;
         }
 
         .cs-name {
-            font-size: 1rem;
+            font-size: var(--fs-sm);
             font-weight: bold;
             line-height: 1.2em;
             text-transform: uppercase;
@@ -691,7 +691,7 @@
         }
 
         .cs-job {
-            font-size: calc(14.1 / 16 * 1rem);
+            font-size: var(--fs-xs);
             line-height: 1.5em;
             color: #353535;
             display: block;

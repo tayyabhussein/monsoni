@@ -95,7 +95,7 @@
 		}
 
 		.cs-title {
-			font-size: clamp(2.375rem, 1.8052rem + 2.32vw, 4rem);
+			font-size: var(--fs-3xl);
 		}
 
 		.cs-text {
@@ -114,7 +114,7 @@
 		}
 
 		.cs-button-solid {
-			font-size: calc(18 / 16 * 1rem);
+			font-size: var(--fs-sm);
 			line-height: clamp(2.875rem, 5.5vw, 3.5rem);
 			text-decoration: none;
 			font-weight: 500;
