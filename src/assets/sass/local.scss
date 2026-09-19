@@ -979,7 +979,14 @@
             img {
                 width: 100%;
                 height: auto;
-                filter: drop-shadow(0 26px 70px rgba(20, 35, 55, 0.7));
+                /* Two layers, as the hero render uses: a wide ambient shadow for
+                   depth and a tighter one nearer the base. The blur is kept
+                   proportionate to the render, which is only ~86px wide on a
+                   phone - the previous 70px blur at 0.7 alpha spread wider than
+                   the object itself and read as a haze rather than a shadow. */
+                filter:
+                    drop-shadow(0 14px 28px rgba(20, 35, 55, 0.20))
+                    drop-shadow(0 5px 10px rgba(20, 35, 55, 0.14));
             }
         }
 
@@ -1150,7 +1157,9 @@
             }
 
             .cs-image img {
-                filter: drop-shadow(0 28px 80px rgba(0, 0, 0, 0.55));
+                filter:
+                    drop-shadow(0 12px 24px rgba(0, 0, 0, 0.50))
+                    drop-shadow(0 4px 9px rgba(0, 0, 0, 0.45));
             }
 
             .cs-picture {
