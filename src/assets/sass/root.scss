@@ -674,8 +674,10 @@
 		}
 
 		.cs-logo {
-			width: 29%;
-			max-width: calc(104.4 / 16 * 1rem);
+			/* 132px - 152px wide. The nav row is 44px inside its padding and
+			   the wordmark is 4.65:1, so this tops out ~33px tall and still
+			   clears the theme and menu buttons on a 320px screen. */
+			width: clamp(8.25rem, 38vw, 9.5rem);
 			height: 100%;
 			margin: 0 auto 0 0;
 			/* prevents padding and border from affecting height and width */
