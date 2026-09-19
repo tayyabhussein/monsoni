@@ -263,7 +263,7 @@
         .cs-quote {
             margin: 0 0 calc(32 / 16 * 1rem) 0;
             /* 16px - 32px */
-            padding: clamp(1rem, 3vw, 2rem);
+            padding: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);
             background-color: #f7f7f7;
             border-radius: calc(16 / 16 * 1rem);
             position: relative;
@@ -591,7 +591,7 @@
 
     /* Quote card (THIS is the big fix) */
     .cs-flex-group {
-      padding: clamp(1rem, 3vw, 2rem);
+      padding: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);
       border-radius: 1rem;
       position: relative;
       overflow: hidden;
@@ -796,7 +796,7 @@
 
         .cs-number {
             display: block;
-            margin: 0 0 calc(12 / 16 * 1rem) 0;
+            margin: 0 0 calc(16 / 16 * 1rem) 0;
             font-size: var(--fs-xl);
             font-weight: 700;
             color: var(--primary);
@@ -1034,7 +1034,7 @@
             font-size: var(--fs-lg);
             line-height: 1.2em;
             margin: 0;
-            margin-bottom: calc(8 / 16 * 1rem);
+            margin-bottom: calc(12 / 16 * 1rem);
             color: var(--headerColor);
             text-align: inherit;
         }
