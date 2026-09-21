@@ -17,6 +17,10 @@
 		overflow: hidden;
 		z-index: 1;
 
+		/* pyrefly colours, deeper in light mode so they read on the mist */
+		--pyrefly-a: rgba(123, 125, 255, 0.85);
+		--pyrefly-b: rgba(15, 126, 158, 0.75);
+
 		/* Light mode hero mist */
 		background: var(--zan-hero-mist);
 
@@ -206,6 +210,30 @@
 				transition: filter 0.3s ease;
 			}
 		}
+
+		/* Pyreflies - hidden unless motion is allowed (see the float block) */
+		.mon-pyreflies {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			z-index: 4;
+			display: none;
+
+			span {
+				position: absolute;
+				width: 5px;
+				height: 5px;
+				border-radius: 50%;
+				background: var(--pyrefly-a);
+				box-shadow: 0 0 8px 2px var(--pyrefly-a);
+				opacity: 0;
+
+				&:nth-child(even) {
+					background: var(--pyrefly-b);
+					box-shadow: 0 0 8px 2px var(--pyrefly-b);
+				}
+			}
+		}
 	}
 }
 
@@ -255,20 +283,92 @@
 	}
 }
 
-/* Gentle hero drift - skipped entirely for reduced-motion users */
+/* Floating city - skipped entirely for reduced-motion users.
+   The picture bobs and sways on unrelated periods so the motion never
+   visibly loops, and the haze beneath breathes in step with the bob
+   (dimmer as the city rises). Pyreflies drift up off the skyline on their
+   own staggered clocks.
+   Bob and sway use the separate translate/rotate properties so both run
+   on .mon-picture: animating the img itself, which carries the
+   drop-shadow filter, left it unpainted in mobile Chromium. */
 @media (prefers-reduced-motion: no-preference) {
 	#hero {
 		.mon-picture {
-			animation: hero-drift 14s ease-in-out infinite alternate;
+			transform-origin: 50% 60%;
+			animation:
+				hero-bob 7s ease-in-out infinite alternate,
+				hero-sway 11s ease-in-out infinite alternate;
+		}
+
+		.mon-image-group::before {
+			animation: hero-haze 7s ease-in-out infinite alternate;
+		}
+
+		.mon-pyreflies {
+			display: block;
+
+			span {
+				animation: hero-pyrefly var(--dur) ease-in-out var(--delay) infinite;
+
+				/* spawn points sit over the rooftops; negative delays mean the
+				   motes are already mid-flight on first paint */
+				&:nth-child(1) { left: 24%; top: 42%; --dur: 9s;   --delay: -1s; --rise: -5.5rem; --sway: 0.5rem; }
+				&:nth-child(2) { left: 47%; top: 26%; --dur: 11s;  --delay: -6s; --rise: -6.5rem; --sway: -0.4rem; }
+				&:nth-child(3) { left: 68%; top: 38%; --dur: 10s;  --delay: -3s; --rise: -5rem; --sway: -0.6rem; }
+				&:nth-child(4) { left: 36%; top: 55%; --dur: 12s;  --delay: -8s; --rise: -7rem; --sway: 0.3rem; width: 4px; height: 4px; }
+				&:nth-child(5) { left: 80%; top: 50%; --dur: 9.5s; --delay: -5s; --rise: -4.5rem; --sway: 0.4rem; width: 3px; height: 3px; }
+				&:nth-child(6) { left: 56%; top: 48%; --dur: 13s;  --delay: -10s; --rise: -6rem; --sway: 0.6rem; width: 4px; height: 4px; }
+				&:nth-child(7) { left: 14%; top: 58%; --dur: 10.5s; --delay: -2s; --rise: -4rem; --sway: -0.3rem; width: 3px; height: 3px; }
+			}
 		}
 	}
 
-	@keyframes hero-drift {
+	@keyframes hero-bob {
 		from {
-			transform: translateY(0);
+			translate: 0 0;
 		}
 		to {
-			transform: translateY(calc(-12 / 16 * 1rem));
+			translate: 0 calc(-14 / 16 * 1rem);
+		}
+	}
+
+	@keyframes hero-sway {
+		from {
+			rotate: -0.35deg;
+		}
+		to {
+			rotate: 0.35deg;
+		}
+	}
+
+	@keyframes hero-haze {
+		from {
+			opacity: 1;
+			transform: scale(1);
+		}
+		to {
+			opacity: 0.7;
+			transform: scale(1.04);
+		}
+	}
+
+	@keyframes hero-pyrefly {
+		0% {
+			opacity: 0;
+			transform: translate3d(0, 0, 0) scale(0.6);
+		}
+		20% {
+			opacity: 0.9;
+		}
+		50% {
+			transform: translate3d(var(--sway), calc(var(--rise) * 0.5), 0) scale(1);
+		}
+		75% {
+			opacity: 0.6;
+		}
+		100% {
+			opacity: 0;
+			transform: translate3d(calc(var(--sway) * -0.5), var(--rise), 0) scale(0.4);
 		}
 	}
 }
@@ -277,6 +377,10 @@
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
 		#hero {
+			/* pyreflies glow brighter against the night scene */
+			--pyrefly-a: rgba(185, 168, 255, 0.9);
+			--pyrefly-b: rgba(94, 230, 255, 0.9);
+
 			/* Pin the LIGHT base gradient here. --zan-hero-mist flips to a dark
 			   gradient in dark mode and gradients snap, so the base must stay
 			   light while the ::before overlay crossfades the dark scene in. */
