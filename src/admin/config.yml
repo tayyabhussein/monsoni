@@ -6,7 +6,7 @@ backend:
 local_backend: true
 
 # change url to a link to the image you want to use, no file paths, must be a URL
-logo_url: https://codestitch.app/frontend/images/logo.png
+logo_url: https://monsoni.net/assets/images/logo-black.png
 
 # Image folders
 media_folder: "src/assets/images/blog"

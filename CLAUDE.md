@@ -28,7 +28,8 @@ plus checking the affected pages in the browser.
   `src/config/processors/sass.js`. **Never edit `public/` by hand.**
 - JS in `src/assets/js/` is bundled by esbuild via `src/config/processors/javascript.js`.
 - Images go through `@codestitchofficial/eleventy-plugin-sharp-images` (`{% getUrl %}`).
-- Section markup started from CodeStitch, but sections can be custom HTML/SCSS.
+- Class and ID names use the `mon-` prefix (e.g. `.mon-container`, `.mon-title`,
+  `#mon-navigation`). New sections and components follow the same prefix.
 
 ## Guardrails — public site
 
@@ -44,8 +45,10 @@ plus checking the affected pages in the browser.
 
 ## Section-editing rules
 
-- One section = one top-level `id` (e.g. `#sbsr-1217`, `#cta-697`) with one
-  matching parent selector block in SCSS.
+- One section = one top-level `id` (e.g. `#hero`, `#cta`) with one
+  matching parent selector block in SCSS. IDs are descriptive, with no
+  catalogue numbers. The shared image/text layout is `#split` /
+  `#split-reverse`, with `-2`, `-3` suffixes for repeats on the same page.
 - **Mobile-first:** base styles in `@media (min-width: 0…)`, larger breakpoints
   layered on top, grouped under that section.
 - Avoid deep nesting and repeated long selector prefixes.

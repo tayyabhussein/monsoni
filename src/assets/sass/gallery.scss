@@ -17,13 +17,13 @@
         overflow: hidden;
         background-color: #f7f7f7;
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             max-width: calc(1322 / 16 * 1em);
             margin: auto;
         }
 
-        .cs-content {
+        .mon-content {
             text-align: center;
             width: 100%;
             display: flex;
@@ -31,12 +31,12 @@
             align-items: center;
         }
 
-        .cs-text {
+        .mon-text {
             margin-bottom: 2rem;
         }
 
         /* Desktop / larger screens can keep your original “3 columns of stacked tiles” */
-        .cs-image-group {
+        .mon-image-group {
             font-size: min(1.1vw, 1em);
             width: 100%;
             max-width: calc(1322 / 16 * 1em);
@@ -48,7 +48,7 @@
             gap: calc(30 / 16 * 1em);
         }
 
-        .cs-row {
+        .mon-row {
             display: flex;
             flex-direction: column;
             justify-content: flex-start;
@@ -56,7 +56,7 @@
             gap: calc(30 / 16 * 1em);
         }
 
-        .cs-picture {
+        .mon-picture {
             display: block;
             position: relative;
 
@@ -79,52 +79,52 @@
         }
 
         /* Your original fixed tile sizes (used for desktop) */
-        .cs-row-1 {
-            .cs-picture1 {
+        .mon-row-1 {
+            .mon-picture1 {
                 width: calc(420 / 16 * 1em);
                 height: calc(567 / 16 * 1em);
             }
 
-            .cs-picture2 {
+            .mon-picture2 {
                 width: calc(420 / 16 * 1em);
                 height: calc(629 / 16 * 1em);
             }
 
-            .cs-picture3 {
+            .mon-picture3 {
                 width: calc(420 / 16 * 1em);
                 height: calc(512 / 16 * 1em);
             }
         }
 
-        .cs-row-2 {
-            .cs-picture1 {
+        .mon-row-2 {
+            .mon-picture1 {
                 width: calc(420 / 16 * 1em);
                 height: calc(492 / 16 * 1em);
             }
 
-            .cs-picture2 {
+            .mon-picture2 {
                 width: calc(420 / 16 * 1em);
                 height: calc(517 / 16 * 1em);
             }
 
-            .cs-picture3 {
+            .mon-picture3 {
                 width: calc(420 / 16 * 1em);
                 height: calc(629 / 16 * 1em);
             }
         }
 
-        .cs-row-3 {
-            .cs-picture1 {
+        .mon-row-3 {
+            .mon-picture1 {
                 width: calc(420 / 16 * 1em);
                 height: calc(625 / 16 * 1em);
             }
 
-            .cs-picture2 {
+            .mon-picture2 {
                 width: calc(420 / 16 * 1em);
                 height: calc(452 / 16 * 1em);
             }
 
-            .cs-picture3 {
+            .mon-picture3 {
                 width: calc(420 / 16 * 1em);
                 height: calc(629 / 16 * 1em);
             }
@@ -135,7 +135,7 @@
 /* Phones keep the three-column grid */
 @media only screen and (max-width: 600px) {
     #gallery {
-        .cs-image-group {
+        .mon-image-group {
             /* switch to a tight 3-col grid like your “good” screenshot */
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -144,12 +144,12 @@
         }
 
         /* flatten the 3 “row” wrappers so pictures flow into the grid */
-        .cs-row {
+        .mon-row {
             display: contents;
         }
 
         /* make every tile responsive */
-        .cs-picture {
+        .mon-picture {
             width: 100% !important;
             height: auto !important;
             border-radius: calc(16 / 16 * 1rem);
@@ -157,26 +157,26 @@
         }
 
         /* keep the exact proportions of your original sizes */
-        .cs-row-1 {
-            .cs-picture1 { aspect-ratio: 420 / 567; }
-            .cs-picture2 { aspect-ratio: 420 / 629; }
-            .cs-picture3 { aspect-ratio: 420 / 512; }
+        .mon-row-1 {
+            .mon-picture1 { aspect-ratio: 420 / 567; }
+            .mon-picture2 { aspect-ratio: 420 / 629; }
+            .mon-picture3 { aspect-ratio: 420 / 512; }
         }
 
-        .cs-row-2 {
-            .cs-picture1 { aspect-ratio: 420 / 492; }
-            .cs-picture2 { aspect-ratio: 420 / 517; }
-            .cs-picture3 { aspect-ratio: 420 / 629; }
+        .mon-row-2 {
+            .mon-picture1 { aspect-ratio: 420 / 492; }
+            .mon-picture2 { aspect-ratio: 420 / 517; }
+            .mon-picture3 { aspect-ratio: 420 / 629; }
         }
 
-        .cs-row-3 {
-            .cs-picture1 { aspect-ratio: 420 / 625; }
-            .cs-picture2 { aspect-ratio: 420 / 452; }
-            .cs-picture3 { aspect-ratio: 420 / 629; }
+        .mon-row-3 {
+            .mon-picture1 { aspect-ratio: 420 / 625; }
+            .mon-picture2 { aspect-ratio: 420 / 452; }
+            .mon-picture3 { aspect-ratio: 420 / 629; }
         }
 
         /* on mobile we want “normal” rounding (not em-based) */
-        .cs-picture img {
+        .mon-picture img {
             border-radius: inherit;
         }
     }

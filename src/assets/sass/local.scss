@@ -11,13 +11,13 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #steps-1171 {
+    #how-it-works {
         padding: var(--sectionPadding);
         overflow: hidden;
         position: relative;
         z-index: 1;
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             /* changes to 1280px at desktop */
             max-width: calc(704 / 16 * 1rem);
@@ -29,7 +29,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             /* set text align to left if content needs to be left aligned */
             text-align: center;
             width: 100%;
@@ -39,7 +39,7 @@
             align-items: center;
         }
 
-        .cs-text {
+        .mon-text {
             font-size: var(--bodyFontSize);
             line-height: 1.5em;
             text-align: inherit;
@@ -48,7 +48,7 @@
             margin: 0;
         }
 
-        .cs-card-group {
+        .mon-card-group {
             width: 100%;
             margin: 0;
             padding: 0;
@@ -57,7 +57,7 @@
             gap: calc(20 / 16 * 1rem);
         }
 
-        .cs-item {
+        .mon-item {
             text-align: center;
             list-style: none;
             display: flex;
@@ -101,7 +101,7 @@
             }
         }
 
-        .cs-picture {
+        .mon-picture {
             margin-bottom: calc(24 / 16 * 1rem);
             width: calc(88 / 16 * 1rem);
             height: calc(88 / 16 * 1rem);
@@ -119,20 +119,20 @@
             */
         }
 
-        .cs-icon {
+        .mon-icon {
             width: calc(40 / 16 * 1rem);
             height: auto;
             display: block;
         }
 
-        .cs-h3 {
+        .mon-h3 {
             font-size: var(--fs-lg);
             line-height: 1.2em;
             text-align: inherit;
             margin: 0 0 calc(12 / 16 * 1rem) 0;
         }
 
-        .cs-item-p {
+        .mon-item-p {
             font-size: var(--fs-sm);
             line-height: 1.5em;
             text-align: inherit;
@@ -148,8 +148,8 @@
 
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-    #steps-1171 {
-        .cs-item {
+    #how-it-works {
+        .mon-item {
             grid-column: span 6;
 
             &:nth-of-type(2) {
@@ -177,12 +177,12 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #steps-1171 {
-        .cs-container {
+    #how-it-works {
+        .mon-container {
             max-width: calc(1280 / 16 * 1rem);
         }
 
-        .cs-item {
+        .mon-item {
             grid-column: span 3;
 
             &:nth-of-type(2) {
@@ -209,10 +209,10 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #steps-1171 {
+        #how-it-works {
             background: var(--dark);
 
-            .cs-item {
+            .mon-item {
                 &:after {
                     background-image: url("/assets/svgs/curved-arrow-white.svg");
                 }
@@ -227,11 +227,11 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #RPsbs-313,
-    #RPsbsr-313 {
+    #split,
+    #split-reverse {
         padding: var(--sectionPadding);
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             max-width: calc(1280 / 16 * 1rem);
             margin: auto;
@@ -242,7 +242,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             /* set text align to left if content needs to be left aligned */
             text-align: left;
             width: 100%;
@@ -253,14 +253,14 @@
             align-items: flex-start;
         }
 
-        .cs-text {
+        .mon-text {
             margin-bottom: calc(16 / 16 * 1rem);
             &:last-of-type {
                 margin-bottom: calc(32 / 16 * 1rem);
             }
         }
 
-        .cs-quote {
+        .mon-quote {
             margin: 0 0 calc(32 / 16 * 1rem) 0;
             /* 16px - 32px */
             padding: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);
@@ -269,7 +269,7 @@
             position: relative;
         }
 
-        .cs-quote-text {
+        .mon-quote-text {
             /* 14px - 16px */
             font-size: var(--fs-md);
             line-height: 1.5em;
@@ -278,7 +278,7 @@
             display: block;
         }
 
-        .cs-name {
+        .mon-name {
             font-size: var(--fs-sm);
             line-height: 1.2em;
             text-transform: uppercase;
@@ -288,14 +288,14 @@
             display: block;
         }
 
-        .cs-job {
+        .mon-job {
             font-size: var(--fs-xs);
             line-height: 1.5em;
             color: #767676;
             display: block;
         }
 
-        .cs-quote-icon {
+        .mon-quote-icon {
             /* 60px - 136px */
             width: clamp(3.75rem, 10vw, 8.5rem);
             height: auto;
@@ -306,7 +306,7 @@
             opacity: 0.9;
         }
 
-        .cs-image-group {
+        .mon-image-group {
             /* scaling the font size with the view width */
             font-size: min(2.8vw, 0.7em);
             /* using ems so we can use font size to scale the whole section */
@@ -315,7 +315,7 @@
             position: relative;
         }
 
-        .cs-picture {
+        .mon-picture {
             border-radius: 1.75rem;
             overflow: hidden;
             display: block;
@@ -356,7 +356,7 @@
         }
 
 
-        .cs-picture1 {
+        .mon-picture1 {
             width: calc(522 / 16 * 1em);
             height: calc(581 / 16 * 1em);
             left: 0;
@@ -364,7 +364,7 @@
             
         }
 
-        .cs-picture2 {
+        .mon-picture2 {
             width: calc(414 / 16 * 1em);
             height: calc(400 / 16 * 1em);
             background-color: #fff;
@@ -375,7 +375,7 @@
             bottom: 0;
         }
 
-        .cs-card-group {
+        .mon-card-group {
             width: 100%;
             max-width: 39.375rem;
             margin: 0;
@@ -386,7 +386,7 @@
             gap: 1.5rem;
         }
 
-        .cs-li {
+        .mon-li {
             list-style: none;
             margin: 0;
             padding: 0;
@@ -396,7 +396,7 @@
             gap: clamp(1rem, 2.5vw, 1.25rem);
         }
 
-        .cs-li-picture {
+        .mon-li-picture {
             width: 5rem;
             height: 5rem;
             margin: 0;
@@ -418,13 +418,13 @@
             -webkit-backface-visibility: hidden;            
         }
 
-        .cs-li-icon {
+        .mon-li-icon {
             width: 3rem;
             height: auto;
             display: block;
         }
 
-        .cs-h3 {
+        .mon-h3 {
             font-size: var(--fs-lg);
             line-height: 1.2em;
             font-weight: 700;
@@ -433,7 +433,7 @@
             color: var(--headerColor);
         }
 
-        .cs-li-text {
+        .mon-li-text {
             font-size: var(--fs-sm);
             line-height: 1.5em;
             text-align: left;
@@ -441,7 +441,7 @@
             color: var(--bodyTextColor);
         }
 
-        .cs-button-solid {
+        .mon-button-solid {
             margin-top: 2rem;
         }
     }
@@ -449,24 +449,24 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #RPsbs-313,
-    #RPsbsr-313 {
-        .cs-container {
+    #split,
+    #split-reverse {
+        .mon-container {
             flex-flow: row;
             justify-content: space-between;
             gap: calc(52 / 16 * 1rem);
         }
 
-        .cs-image-group {
+        .mon-image-group {
             font-size: min(1.2vw, 1em);
             flex: none;
         }
 
-        .cs-content {
+        .mon-content {
             margin: 0;
         }
 
-        .cs-picture {
+        .mon-picture {
             margin: none;
             position: absolute;
 
@@ -480,11 +480,11 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #RPsbs-313,
-        #RPsbsr-313 {
+        #split,
+        #split-reverse {
             background: var(--dark);
 
-            .cs-picture {
+            .mon-picture {
                 background: #0C1322;
                 border: 1px solid rgba(94, 230, 255, 0.18);
                 box-shadow:
@@ -510,42 +510,42 @@
             }
 
 
-            .cs-image-group {
+            .mon-image-group {
                 &:before,
                 &:after {
                     background: var(--accent);
                 }
             }
 
-            .cs-picture2 {
+            .mon-picture2 {
                 background-color: var(--dark);
                 /* 6px - 12px */
                 border: clamp(0.375em, 1.5vw, 0.75em) solid var(--dark);
             }
 
-            .cs-topper {
+            .mon-topper {
                 color: var(--primary);
             }
 
-            .cs-title,
-            .cs-text,
-            .cs-h3,
-            .cs-quote-text,
-            .cs-li-text,
-            .cs-name {
+            .mon-title,
+            .mon-text,
+            .mon-h3,
+            .mon-quote-text,
+            .mon-li-text,
+            .mon-name {
                 color: var(--bodyTextColorWhite);
             }
 
-            .cs-quote {
+            .mon-quote {
                 background-color: var(--accent);
             }
 
-            .cs-job {
+            .mon-job {
                 color: var(--bodyTextColorWhite);
                 opacity: 0.8;
             }
 
-            .cs-quote-icon {
+            .mon-quote-icon {
                 opacity: 0.2;
             }
         }
@@ -558,7 +558,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-  #RPsbsr-313 {
+  #split-reverse {
     position: relative;
     overflow: hidden;
     padding: var(--sectionPadding);
@@ -574,23 +574,23 @@
       pointer-events: none;
     }
     
-    .cs-container {
+    .mon-container {
       position: relative;
       z-index: 1;
     }
 
-    .cs-picture1 {
+    .mon-picture1 {
       left: auto;
       right: 0;
     }
 
-    .cs-picture2 {
+    .mon-picture2 {
       right: auto;
       left: 0;
     }
 
     /* Quote card (THIS is the big fix) */
-    .cs-flex-group {
+    .mon-flex-group {
       padding: clamp(1.5rem, 1.3239rem + 0.7512vw, 2rem);
       border-radius: 1rem;
       position: relative;
@@ -612,7 +612,7 @@
       }
     }
 
-    .cs-flex-p {
+    .mon-flex-p {
       font-size: var(--fs-md);
       line-height: 1.5em;
       margin: 0 0 1rem;
@@ -620,7 +620,7 @@
       z-index: 1;
     }
 
-    .cs-name {
+    .mon-name {
       font-size: var(--fs-sm);
       font-weight: bold;
       line-height: 1.2em;
@@ -631,7 +631,7 @@
       z-index: 1;
     }
 
-    .cs-job {
+    .mon-job {
       font-size: var(--fs-xs);
       line-height: 1.5em;
       color: var(--text-muted); 
@@ -644,8 +644,8 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #RPsbsr-313 {
-        .cs-image-group {
+    #split-reverse {
+        .mon-image-group {
             /* sends it to the right in the 2nd position */
             order: 2;
         }
@@ -655,18 +655,18 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
   body.dark-mode {
-    #RPsbsr-313 {
+    #split-reverse {
      
         /* Soft Zanarkand atmosphere */
         &::before {
             background: none;
         }
         
-       .cs-flex-p {
+       .mon-flex-p {
             color: #fff; 
         }
 
-      .cs-flex-group {
+      .mon-flex-group {
         box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
 
         &::before {
@@ -688,7 +688,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #services-1267 {
+    #ai-tools {
         padding: var(--sectionPadding);
         overflow: hidden;
         position: relative;
@@ -707,7 +707,7 @@
             pointer-events: none;
         }
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             /* changes to 1280px at tablet */
             max-width: calc(550 / 16 * 1rem);
@@ -719,7 +719,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             width: 100%;
             max-width: calc(522 / 16 * 1rem);
             margin: 0 auto;
@@ -731,7 +731,7 @@
             text-align: left;
         }
 
-        .cs-card-group {
+        .mon-card-group {
             margin: 0 auto;
             padding: 0;
             display: grid;
@@ -740,7 +740,7 @@
             gap: clamp(1rem, 2.75vw, 1.25rem);
         }
 
-        .cs-item {
+        .mon-item {
             border-radius: calc(16 / 16 * 1rem);
             margin-left: 0;
             width: 100%;
@@ -764,7 +764,7 @@
             }
         }
 
-        .cs-h3 {
+        .mon-h3 {
             font-size: var(--fs-lg);
             line-height: 1.2em;
             margin: 0 0 calc(20 / 16 * 1rem) 0;
@@ -774,7 +774,7 @@
             gap: calc(16 / 16 * 1rem);
         }
 
-        .cs-picture {
+        .mon-picture {
             width: calc(36 / 16 * 1rem);
             height: calc(36 / 16 * 1rem);
             border-radius: 50%;
@@ -789,12 +789,12 @@
 			);
         }
 
-        .cs-icon {
+        .mon-icon {
             height: calc(12 / 16 * 1rem);
             width: auto;
         }
 
-        .cs-number {
+        .mon-number {
             display: block;
             margin: 0 0 calc(16 / 16 * 1rem) 0;
             font-size: var(--fs-xl);
@@ -802,14 +802,14 @@
             color: var(--primary);
         }
 
-        .cs-item-text {
+        .mon-item-text {
             margin: 0;
             font-size: var(--fs-sm);
             line-height: 1.5em;
             color: var(--bodyTextColor);
         }
 
-        .cs-background {
+        .mon-background {
             z-index: -1;
             position: absolute;
             bottom: 0;
@@ -827,7 +827,7 @@
             }
         }
 
-         .cs-text {
+         .mon-text {
             margin-bottom: calc(16 / 16 * 1rem);
             &:last-of-type {
                 margin-bottom: calc(32 / 16 * 1rem);
@@ -838,16 +838,16 @@
 
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-    #services-1267 {
-        .cs-container {
+    #ai-tools {
+        .mon-container {
             max-width: calc(1280 / 16 * 1rem);
         }
 
-        .cs-item {
+        .mon-item {
             grid-column: span 6;
         }
 
-        .cs-background {
+        .mon-background {
             height: 45%;
         }
     }
@@ -855,20 +855,20 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #services-1267 {
-        .cs-container {
+    #ai-tools {
+        .mon-container {
             flex-direction: row;
             justify-content: space-between;
             align-items: center;
             gap: calc(40 / 16 * 1rem);
         }
-        .cs-content {
+        .mon-content {
             width: 42%;
             margin: 0;
             max-width: calc(522 / 16 * 1rem);
         }
 
-        .cs-wrapper {
+        .mon-wrapper {
             width: 52%;
             max-width: calc(630 / 16 * 1rem);
             /* sends it to the left */
@@ -876,11 +876,11 @@
             position: relative;
         }
 
-        .cs-item {
+        .mon-item {
             grid-column: span 6;
         }
 
-        .cs-background {
+        .mon-background {
             height: 150%;
             width: 115%;
             top: 50%;
@@ -893,21 +893,21 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #services-1267 {
+        #ai-tools {
 
             /* Soft Zanarkand atmosphere */
             &::before {
                 background: none;
             }
 
-            .cs-title,
-            .cs-text,
-            .cs-h3,
-            .cs-item-text {
+            .mon-title,
+            .mon-text,
+            .mon-h3,
+            .mon-item-text {
                 color: var(--bodyTextColorWhite);
             }
 
-            .cs-item {
+            .mon-item {
                 background-color: var(--medium);
                 border: 1px solid rgba(94, 230, 255, 0.14);
                 box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
@@ -923,7 +923,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #services-1191 {
+    #automation {
         background: linear-gradient(
             180deg,
             var(--bg-main) 0%,
@@ -934,7 +934,7 @@
         /* prevents padding from affecting height and  */
         box-sizing: border-box;
 
-        .cs-container {
+        .mon-container {
             /* changes to 1440px at desktop */
             max-width: calc(940 / 16 * 1rem);
             width: 100%;
@@ -946,7 +946,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -956,11 +956,11 @@
             text-align: center;
         }
 
-        .cs-title {
+        .mon-title {
             max-width: 20ch;
         }
 
-        .cs-wrapper {
+        .mon-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -969,7 +969,7 @@
             position: relative;
         }
 
-        .cs-image {
+        .mon-image {
             width: 100%;
             max-width: calc(86.4 / 16 * 1rem);
             height: auto;
@@ -991,7 +991,7 @@
             }
         }
 
-        .cs-card-group {
+        .mon-card-group {
             width: 100%;
             margin: 0;
             padding: 0;
@@ -1000,7 +1000,7 @@
             row-gap: calc(16 / 16 * 1rem);
         }
 
-        .cs-item {
+        .mon-item {
             text-align: center;
             list-style: none;
             max-width: calc(368 / 16 * 1rem);
@@ -1013,7 +1013,7 @@
             gap: calc(20 / 16 * 1rem);
         }
 
-        .cs-picture {
+        .mon-picture {
             width: calc(80 / 16 * 1rem);
             height: calc(80 / 16 * 1rem);
             box-sizing: border-box;
@@ -1032,13 +1032,13 @@
             -webkit-backface-visibility: hidden;
         }
 
-        .cs-icon {
+        .mon-icon {
             width: calc(30 / 16 * 1rem);
             height: auto;
             display: block;
         }
 
-        .cs-h3 {
+        .mon-h3 {
             font-size: var(--fs-lg);
             line-height: 1.2em;
             margin: 0;
@@ -1047,7 +1047,7 @@
             text-align: inherit;
         }
 
-        .cs-item-text {
+        .mon-item-text {
             /* 14px - 16px */
             font-size: var(--fs-sm);
             line-height: 1.5em;
@@ -1060,8 +1060,8 @@
 
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-    #services-1191 {
-        .cs-card-group {
+    #automation {
+        .mon-card-group {
             display: flex;
             flex-direction: row;
             justify-content: space-between;
@@ -1069,14 +1069,14 @@
             flex-wrap: wrap;
         }
 
-        .cs-item {
+        .mon-item {
             text-align: left;
             margin: 0;
             width: 32%;
             align-items: flex-start;
         }
 
-        .cs-image {
+        .mon-image {
             max-height: calc(450 / 16 * 1rem);
 
             img {
@@ -1091,11 +1091,11 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #services-1191 {
-        .cs-container {
+    #automation {
+        .mon-container {
             max-width: calc(1440 / 16 * 1rem);
         }
-        .cs-image {
+        .mon-image {
             width: 30vw;
             display: flex;
             justify-content: center;
@@ -1120,7 +1120,7 @@
             }
         }
 
-        .cs-card-group {
+        .mon-card-group {
             align-items: flex-start;
             justify-content: center;
             /* 180px - 356px */
@@ -1129,7 +1129,7 @@
             row-gap: clamp(2.5rem, 8vw, 5.5rem);
         }
 
-        .cs-item {
+        .mon-item {
             width: 32vw;
             max-width: calc(422 / 16 * 1rem);
             flex-direction: row;
@@ -1137,7 +1137,7 @@
 
             &:nth-of-type(odd) {
                 text-align: right;
-                .cs-picture {
+                .mon-picture {
                     /* sends it to the right in the 2nd position */
                     order: 2;
                 }
@@ -1159,31 +1159,31 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #services-1191 {
+        #automation {
             background: var(--dark);
 
-            .cs-topper {
+            .mon-topper {
                 color: var(--primary);
             }
 
             /* Dark mode emanates the crystal's own colour off its silhouette
                rather than ringing it with a halo: tight enough to hug the form,
                with black underneath for weight. */
-            .cs-image img {
+            .mon-image img {
                 filter:
                     drop-shadow(0 0 22px rgba(94, 230, 255, 0.30))
                     drop-shadow(0 0 44px rgba(123, 125, 255, 0.16))
                     drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
             }
 
-            .cs-picture {
+            .mon-picture {
                 background-color: var(--medium);
             }
 
-            .cs-title,
-            .cs-text,
-            .cs-h3,
-            .cs-item-text {
+            .mon-title,
+            .mon-text,
+            .mon-h3,
+            .mon-item-text {
                 color: var(--bodyTextColorWhite);
             }
         }
@@ -1196,7 +1196,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #meet-team-547 {
+    #portfolio {
         padding: var(--sectionPadding);
 
         background:
@@ -1204,7 +1204,7 @@
             radial-gradient(900px 520px at 82% 18%, rgba(139, 141, 255, 0.10), transparent 64%),
             linear-gradient(180deg, #F6FBFF 0%, #ECF7FF 45%, #F4F8FB 100%);
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             /* changes to 1280px at desktop */
             max-width: calc(496 / 16 * 1rem);
@@ -1216,7 +1216,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             /* set text aling to left if content needs to be left aligned */
             text-align: center;
             width: 100%;
@@ -1226,7 +1226,7 @@
             align-items: center;
         }
 
-        .cs-card-group {
+        .mon-card-group {
             width: 100%;
             margin: 0;
             padding: 0;
@@ -1237,7 +1237,7 @@
             gap: clamp(1rem, 7.9vw, 3.5rem);
         }
 
-        .cs-item {
+        .mon-item {
             /* changed to left at desktop */
             text-align: center;
             list-style: none;
@@ -1248,7 +1248,7 @@
 
             &:hover {
                 
-                .cs-picture {
+                .mon-picture {
                     img {
                         transform: scale(1.1);
                     }
@@ -1258,7 +1258,7 @@
 
         
 
-        .cs-picture {
+        .mon-picture {
             width: 100%;
             height: auto;
             /* height divided by width, changed at desktop */
@@ -1281,7 +1281,7 @@
             }
         }
 
-        .cs-flex-group {
+        .mon-flex-group {
             width: 100%;
             /* 40px - 48px top and bottom */
             /* 28px - 48px top and bottom */
@@ -1299,7 +1299,7 @@
             margin-top: 2rem;
         }
 
-        .cs-name {
+        .mon-name {
             font-size: var(--fs-lg);
             line-height: 1.2em;
             font-weight: 700;
@@ -1311,7 +1311,7 @@
             display: block;
         }
 
-        .cs-desc {
+        .mon-desc {
             font-size: var(--bodyFontSize);
             line-height: 1.5em;
             font-weight: 400;
@@ -1321,7 +1321,7 @@
             display: block;
         }
 
-        .cs-link {
+        .mon-link {
             text-decoration: none;
         }
     }
@@ -1329,26 +1329,26 @@
 
 /* Small Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #meet-team-547 {
-        .cs-container {
+    #portfolio {
+        .mon-container {
             max-width: calc(1280 / 16 * 1rem);
         }
 
-        .cs-card-group {
+        .mon-card-group {
             flex-direction: row;
             align-items: stretch;
         }
 
-        .cs-picture {
+        .mon-picture {
             /* width divided by height */
             aspect-ratio: 1.9162162162;
         }
 
-        .cs-flex-group {
+        .mon-flex-group {
             align-items: flex-start;
         }
 
-        .cs-desc {
+        .mon-desc {
             text-align: left;
         }
     }
@@ -1357,16 +1357,16 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-    #meet-team-547 {
+    #portfolio {
             background: var(--dark);
 
-            .cs-name,
-            .cs-desc {
+            .mon-name,
+            .mon-desc {
                 color: var(--bodyTextColorWhite);
             }
         
 
-        .cs-flex-group {
+        .mon-flex-group {
             background: rgba(12, 19, 34, 0.58);
             border: 1px solid rgba(94, 230, 255, 0.12);
             box-shadow:
@@ -1383,7 +1383,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #reviews-67 {
+    #reviews {
         padding: var(--sectionPadding);
 
         background:
@@ -1391,7 +1391,7 @@
             radial-gradient(900px 520px at 84% 18%, rgba(139, 141, 255, 0.10), transparent 64%),
             linear-gradient(180deg, #F6FBFF 0%, #ECF7FF 45%, #F4F8FB 100%);
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             max-width: calc(1280 / 16 * 1rem);
             margin: auto;
@@ -1402,7 +1402,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             /* set text align to left if content needs to be left aligned */
             text-align: center;
             width: 100%;
@@ -1412,7 +1412,7 @@
             align-items: center;
         }
 
-        .cs-card-group {
+        .mon-card-group {
             padding: 0;
             margin: 0;
             display: flex;
@@ -1421,12 +1421,12 @@
             row-gap: calc(64 / 16 * 1rem);
         }
 
-        .cs-item {
+        .mon-item {
             text-align: left;
             list-style: none;
             width: 100%;
             max-width: calc(630 / 16 * 1rem);
-            /* pushes up the same amount the cs-item-img overlaps the card */
+            /* pushes up the same amount the mon-item-img overlaps the card */
             margin: calc(40 / 16 * 1rem) 0 0 0;
             /* Padding L & R - 16px - 32px */
             padding: calc(60 / 16 * 1rem) clamp(1rem, 3.2vw, 2rem) 0;
@@ -1467,7 +1467,7 @@
             }
         }
 
-        .cs-item-img {
+        .mon-item-img {
             width: calc(80 / 16 * 1rem);
             height: calc(80 / 16 * 1rem);
             position: absolute;
@@ -1478,7 +1478,7 @@
             z-index: 2;
         }
 
-        .cs-item-text {
+        .mon-item-text {
             font-size: var(--fs-sm);
             line-height: 1.5em;
             margin: 0 0 calc(20 / 16 * 1rem);
@@ -1488,7 +1488,7 @@
             border-bottom: 1px solid rgba(27, 42, 58, 0.12);
         }
 
-        .cs-info {
+        .mon-info {
             width: 100%;
             /* margin-top auto pushes up against the rest of the card, that way when one card has more text than the other, the reviewer info is always pushed to the bottom and lined up with the rest of them.  This ensures better responsiveness for changing content */
             margin: auto 0 0 0;
@@ -1497,12 +1497,12 @@
             justify-content: space-between;   
         }
 
-        .cs-flex-group {
+        .mon-flex-group {
             width: 100%;
             margin: 0;
         }
 
-        .cs-name {
+        .mon-name {
             font-size: var(--fs-sm);
             line-height: 1.2em;
             font-weight: 700;
@@ -1512,7 +1512,7 @@
             color: var(--headerColor);
         }
 
-        .cs-desc {
+        .mon-desc {
             font-size: var(--fs-xs);
             line-height: 1.4em;
             font-weight: 400;
@@ -1520,7 +1520,7 @@
             display: block;
         }
 
-        .cs-item-stars {
+        .mon-item-stars {
             width: calc(96 / 16 * 1rem);
             height: calc(16 / 16 * 1rem);
         }
@@ -1529,8 +1529,8 @@
 
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
-    #reviews-67 {
-        .cs-card-group {
+    #reviews {
+        .mon-card-group {
             flex-direction: row;
             justify-content: space-between;
         }
@@ -1540,17 +1540,17 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #reviews-67 {
+        #reviews {
             background: var(--dark);
 
-            .cs-title,
-            .cs-text,
-            .cs-item-text,
-            .cs-name {
+            .mon-title,
+            .mon-text,
+            .mon-item-text,
+            .mon-name {
                 color: var(--bodyTextColorWhite);
             }
 
-            .cs-item {
+            .mon-item {
                 background: rgba(12, 19, 34, 0.58);
                 border: 1px solid rgba(94, 230, 255, 0.12);
                 box-shadow:
@@ -1562,16 +1562,16 @@
                 }
             }
 
-            .cs-item-img {
+            .mon-item-img {
                 border-color: rgba(12, 19, 34, 0.90);
                 box-shadow: 0 14px 30px rgba(0, 0, 0, 0.60);
             }
 
-            .cs-item-text {
+            .mon-item-text {
                 border-bottom: 1px solid rgba(94, 230, 255, 0.12);
             }
 
-            .cs-desc {
+            .mon-desc {
                 color: var(--primary);
             }
         }

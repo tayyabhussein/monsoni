@@ -16,12 +16,12 @@ tags: "sitemap"
     <!--                   Banner                     -->
     <!-- ============================================ -->
 
-    <div id="banner-310">
-        <div class="cs-container">
-            <h1 class="cs-int-title">Insights.</h1>
-            <div class="cs-breadcrumbs">
-                <a href="/" class="cs-link">Home</a>
-                <a href="/blog/" class="cs-link cs-active">Insights</a>
+    <div id="banner">
+        <div class="mon-container">
+            <h1 class="mon-int-title">Insights.</h1>
+            <div class="mon-breadcrumbs">
+                <a href="/" class="mon-link">Home</a>
+                <a href="/blog/" class="mon-link mon-active">Insights</a>
             </div>
         </div>
     </div>
@@ -33,14 +33,14 @@ tags: "sitemap"
     <!-- ============================================ -->
 
     <div id="blog-listing">        
-        <div class="cs-container">
-            <h2 class="cs-title">Practical notes on smart websites and automation.</h2>
+        <div class="mon-container">
+            <h2 class="mon-title">Practical notes on smart websites and automation.</h2>
             {% if not collections.post or collections.post.length == 0 %}
-                <p class="cs-text">We’re writing our first insights now: practical, plain-English notes on web foundations, automation, performance, and local visibility. In the meantime, <a href="/contact/">get in touch</a> if there’s a topic you’d like us to cover.</p>
+                <p class="mon-text">We’re writing our first insights now: practical, plain-English notes on web foundations, automation, performance, and local visibility. In the meantime, <a href="/contact/">get in touch</a> if there’s a topic you’d like us to cover.</p>
             {% else %}
                 {%- for post in collections.post | reverse -%}
-                    <article class="cs-article">
-                        <picture class="cs-article-image">
+                    <article class="mon-article">
+                        <picture class="mon-article-image">
                             <!--Mobile Image-->
                             <source media="(max-width: 600px)" srcset="{% getUrl post.data.image | resize({ width: 576, height: 400 }) | avif %}" type="image/avif">
                             <source media="(max-width: 600px)" srcset="{% getUrl post.data.image | resize({ width: 576, height: 400 }) | webp %}" type="image/webp">
@@ -55,22 +55,22 @@ tags: "sitemap"
                             <source media="(min-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 1648, height: 800 }) | jpeg %}" type="image/jpeg">
                             <img src="{% getUrl post.data.image | resize({ width: 1648, height: 800 }) | jpeg %}" alt="{{ post.data.alt }}" width="824" height="400" decoding="async">
                         </picture>
-                        <div class="cs-article-group">
-                            <div class="cs-author-group">
-                                <picture class="cs-author-img">
+                        <div class="mon-article-group">
+                            <div class="mon-author-group">
+                                <picture class="mon-author-img">
                                     <img src="/assets/svgs/profile.svg" alt="Profile icon" width="32" height="32" decoding="async" loading="lazy" aria-hidden="true"/>
                                 </picture>
-                                <span class="cs-author-name">{{ post.data.author }}</span>
-                                <span aria-hidden="true" class="cs-dot"></span>
-                                <span class="cs-date">{{ post.date | postDate }}</span>
+                                <span class="mon-author-name">{{ post.data.author }}</span>
+                                <span aria-hidden="true" class="mon-dot"></span>
+                                <span class="mon-date">{{ post.date | postDate }}</span>
                             </div>
-                            <h2 class="cs-article-title">
+                            <h2 class="mon-article-title">
                                 {{ post.data.title }}
                             </h2>
-                            <p class="cs-article-desc">
+                            <p class="mon-article-desc">
                                 {{ post.data.description }}
                             </p>
-                            <a href="{{ post.url }}" class="cs-button-solid">Read More</a>
+                            <a href="{{ post.url }}" class="mon-button-solid">Read More</a>
                         </div>
                     </article>
                 {%- endfor -%}

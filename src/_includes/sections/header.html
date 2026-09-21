@@ -2,10 +2,10 @@
 <!--                 Navigation                   -->
 <!-- ============================================ -->
 
-<header id="cs-navigation">
-    <div class="cs-container">
+<header id="mon-navigation">
+    <div class="mon-container">
         <!--Nav Logo-->
-        <a href="/" class="cs-logo" aria-label="Monsoni Home page">
+        <a href="/" class="mon-logo" aria-label="Monsoni Home page">
             {# Logo is above-the-fold on all pages and is transparent -> keep PNG. #}
             {# Ensure it is prioritised without breaking anything: eager + high. #}
             <img
@@ -20,80 +20,80 @@
         </a>
 
         <!--Navigation List-->
-        <nav class="cs-nav" aria-label="main navigation">
+        <nav class="mon-nav" aria-label="main navigation">
             <!--Mobile Nav Toggle-->
-            <button class="cs-toggle" id="cs-toggle" aria-expanded="false" aria-controls="cs-ul-wrapper" aria-label="mobile menu toggle" aria-haspopup="menu">
-                <span class="cs-box" aria-hidden="true">
-                    <span class="cs-line cs-line1" aria-hidden="true"></span>
-                    <span class="cs-line cs-line2" aria-hidden="true"></span>
-                    <span class="cs-line cs-line3" aria-hidden="true"></span>
+            <button class="mon-toggle" id="mon-toggle" aria-expanded="false" aria-controls="mon-ul-wrapper" aria-label="mobile menu toggle" aria-haspopup="menu">
+                <span class="mon-box" aria-hidden="true">
+                    <span class="mon-line mon-line1" aria-hidden="true"></span>
+                    <span class="mon-line mon-line2" aria-hidden="true"></span>
+                    <span class="mon-line mon-line3" aria-hidden="true"></span>
                 </span>
             </button>
 
-            <!-- We need a wrapper div so we can set a fixed height on the cs-ul in case the nav list gets too long from too many dropdowns being opened and needs to have an overflow scroll. This wrapper acts as the background so it can go the full height of the screen and not cut off any overflowing nav items while the cs-ul stops short of the bottom of the screen, which keeps all nav items in view no matter how many there are-->
-            <div class="cs-ul-wrapper" id="cs-ul-wrapper" inert>
-                <ul id="cs-expanded" class="cs-ul">
-                    <li class="cs-li">
-                        <a href="/" class="cs-li-link {% if page.url == "/" %} cs-active {% endif %}" {% if page.url == "/" %} aria-current="page" {% endif %}>
+            <!-- We need a wrapper div so we can set a fixed height on the mon-ul in case the nav list gets too long from too many dropdowns being opened and needs to have an overflow scroll. This wrapper acts as the background so it can go the full height of the screen and not cut off any overflowing nav items while the mon-ul stops short of the bottom of the screen, which keeps all nav items in view no matter how many there are-->
+            <div class="mon-ul-wrapper" id="mon-ul-wrapper" inert>
+                <ul id="mon-expanded" class="mon-ul">
+                    <li class="mon-li">
+                        <a href="/" class="mon-li-link {% if page.url == "/" %} mon-active {% endif %}" {% if page.url == "/" %} aria-current="page" {% endif %}>
                             Home
                         </a>
                     </li>
 
                     <!-- Note: When copying this dropdown, update the id attribute with an appropriate name (e.g., "services-dropdown-toggle", "products-dropdown-toggle") and ensure the aria-labelledby attribute on the ul matches the button's id -->
-                    <!--Copy and paste this cs-dropdown list item and replace any .cs-li with this cs-dropdown group to make a new dropdown and it will work-->
-                    <li class="cs-li cs-dropdown">
-                        <button class="cs-li-link cs-dropdown-toggle {% if page.url == "/smart-websites/" or page.url == "/automation-systems/" or page.url == "/performance-optimisation/" or page.url == "/local-search/" %} cs-active {% endif %}" aria-haspopup="menu" aria-expanded="false" id="services-dropdown-toggle">
+                    <!--Copy and paste this mon-dropdown list item and replace any .mon-li with this mon-dropdown group to make a new dropdown and it will work-->
+                    <li class="mon-li mon-dropdown">
+                        <button class="mon-li-link mon-dropdown-toggle {% if page.url == "/smart-websites/" or page.url == "/automation-systems/" or page.url == "/performance-optimisation/" or page.url == "/local-search/" %} mon-active {% endif %}" aria-haspopup="menu" aria-expanded="false" id="services-dropdown-toggle">
                             Services
-                            <img class="cs-drop-icon" src="/assets/svgs/dropdown.svg" alt="Dropdown arrow" width="15" height="15" loading="lazy" decoding="async">
+                            <img class="mon-drop-icon" src="/assets/svgs/dropdown.svg" alt="Dropdown arrow" width="15" height="15" loading="lazy" decoding="async">
                         </button>
-                        <ul class="cs-drop-ul" aria-labelledby="services-dropdown-toggle">
-                            <li class="cs-drop-li">
-                                <a href="/smart-websites/" class="cs-li-link cs-drop-link">Smart Websites</a>
+                        <ul class="mon-drop-ul" aria-labelledby="services-dropdown-toggle">
+                            <li class="mon-drop-li">
+                                <a href="/smart-websites/" class="mon-li-link mon-drop-link">Smart Websites</a>
                             </li>
-                            <li class="cs-drop-li">
-                                <a href="/automation-systems/" class="cs-li-link cs-drop-link">Automation Systems</a>
+                            <li class="mon-drop-li">
+                                <a href="/automation-systems/" class="mon-li-link mon-drop-link">Automation Systems</a>
                             </li>
-                            <li class="cs-drop-li">
-                                <a href="/performance-optimisation/" class="cs-li-link cs-drop-link">Performance Optimisation</a>
+                            <li class="mon-drop-li">
+                                <a href="/performance-optimisation/" class="mon-li-link mon-drop-link">Performance Optimisation</a>
                             </li>
-                            <li class="cs-drop-li">
-                                <a href="/local-search/" class="cs-li-link cs-drop-link">Local Search & Reviews</a>
+                            <li class="mon-drop-li">
+                                <a href="/local-search/" class="mon-li-link mon-drop-link">Local Search & Reviews</a>
                             </li>
                         </ul>
                     </li>
 
                     {# Insights hidden until real posts replace the placeholder content - re-enable alongside the footer link #}
-                    {# <li class="cs-li">
-                        <a href="/blog/" class="cs-li-link {% if page.url == "/blog/" %} cs-active {% endif %}" {% if page.url == "/blog/" %} aria-current="page" {% endif %}>
+                    {# <li class="mon-li">
+                        <a href="/blog/" class="mon-li-link {% if page.url == "/blog/" %} mon-active {% endif %}" {% if page.url == "/blog/" %} aria-current="page" {% endif %}>
                             Insights
                         </a>
                     </li> #}
 
                     <!-- Note: When copying this dropdown, update the id attribute with an appropriate name (e.g., "services-dropdown-toggle", "products-dropdown-toggle") and ensure the aria-labelledby attribute on the ul matches the button's id -->
-                    <!--Copy and paste this cs-dropdown list item and replace any .cs-li with this cs-dropdown group to make a new dropdown and it will work-->
-                    <li class="cs-li cs-dropdown">
-                        <button class="cs-li-link cs-dropdown-toggle {% if page.url == "/websites/" or page.url == "/gallery/" %} cs-active {% endif %}" aria-haspopup="menu" aria-expanded="false" id="projects-dropdown-toggle">
+                    <!--Copy and paste this mon-dropdown list item and replace any .mon-li with this mon-dropdown group to make a new dropdown and it will work-->
+                    <li class="mon-li mon-dropdown">
+                        <button class="mon-li-link mon-dropdown-toggle {% if page.url == "/websites/" or page.url == "/gallery/" %} mon-active {% endif %}" aria-haspopup="menu" aria-expanded="false" id="projects-dropdown-toggle">
                             Portfolio
-                            <img class="cs-drop-icon" src="/assets/svgs/dropdown.svg" alt="Dropdown arrow" width="15" height="15" loading="lazy" decoding="async">
+                            <img class="mon-drop-icon" src="/assets/svgs/dropdown.svg" alt="Dropdown arrow" width="15" height="15" loading="lazy" decoding="async">
                         </button>
-                        <ul class="cs-drop-ul" aria-labelledby="projects-dropdown-toggle">
-                            <li class="cs-drop-li">
-                                <a href="/websites/" class="cs-li-link cs-drop-link">Websites</a>
+                        <ul class="mon-drop-ul" aria-labelledby="projects-dropdown-toggle">
+                            <li class="mon-drop-li">
+                                <a href="/websites/" class="mon-li-link mon-drop-link">Websites</a>
                             </li>
-                            <li class="cs-drop-li">
-                                <a href="/gallery/" class="cs-li-link cs-drop-link">Gallery</a>
+                            <li class="mon-drop-li">
+                                <a href="/gallery/" class="mon-li-link mon-drop-link">Gallery</a>
                             </li>
                         </ul>
                     </li>
 
-                    <li class="cs-li">
-                        <a href="/about/" class="cs-li-link {% if page.url == "/about/" %} cs-active {% endif %}" {% if page.url == "/about/" %} aria-current="page" {% endif %}>
+                    <li class="mon-li">
+                        <a href="/about/" class="mon-li-link {% if page.url == "/about/" %} mon-active {% endif %}" {% if page.url == "/about/" %} aria-current="page" {% endif %}>
                             About
                         </a>
                     </li>
 
-                    <li class="cs-li cs-hide-on-desktop">
-                        <a href="/contact/" class="cs-li-link {% if page.url == "/contact/" %} cs-active {% endif %}" {% if page.url == "/contact/" %} aria-current="page" {% endif %}>
+                    <li class="mon-li mon-hide-on-desktop">
+                        <a href="/contact/" class="mon-li-link {% if page.url == "/contact/" %} mon-active {% endif %}" {% if page.url == "/contact/" %} aria-current="page" {% endif %}>
                             Contact
                         </a>
                     </li>
@@ -101,12 +101,12 @@
             </div>
         </nav>
 
-        <a href="/contact/" class="cs-button-solid cs-nav-button">Contact</a>
+        <a href="/contact/" class="mon-button-solid mon-nav-button">Contact</a>
 
         <!--Dark Mode toggle, uncomment button code if you want to enable a dark mode toggle-->
         <button id="dark-mode-toggle" aria-label="dark mode toggle" aria-pressed="false">
-            <img class="cs-moon" aria-hidden="true" src="/assets/svgs/moon.svg" loading="lazy" decoding="async" alt="icon" width="15" height="15">
-            <img class="cs-sun" aria-hidden="true" src="/assets/svgs/sun.svg" loading="lazy" decoding="async" alt="icon" width="15" height="15">
+            <img class="mon-moon" aria-hidden="true" src="/assets/svgs/moon.svg" loading="lazy" decoding="async" alt="icon" width="15" height="15">
+            <img class="mon-sun" aria-hidden="true" src="/assets/svgs/sun.svg" loading="lazy" decoding="async" alt="icon" width="15" height="15">
         </button>
     </div>
 </header>

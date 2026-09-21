@@ -6,18 +6,18 @@
 		},
 		SELECTORS: {
 			body: "body",
-			navigation: "#cs-navigation",
-			hamburger: "#cs-navigation .cs-toggle",
-			menuWrapper: "#cs-ul-wrapper",
-			dropdownToggle: ".cs-dropdown-toggle",
-			dropdown: ".cs-dropdown",
-			dropdownMenu: ".cs-drop-ul",
-			navButton: ".cs-nav-button",
+			navigation: "#mon-navigation",
+			hamburger: "#mon-navigation .mon-toggle",
+			menuWrapper: "#mon-ul-wrapper",
+			dropdownToggle: ".mon-dropdown-toggle",
+			dropdown: ".mon-dropdown",
+			dropdownMenu: ".mon-drop-ul",
+			navButton: ".mon-nav-button",
 			darkModeToggle: "#dark-mode-toggle",
 		},
 		CLASSES: {
-			active: "cs-active",
-			menuOpen: "cs-open",
+			active: "mon-active",
+			menuOpen: "mon-open",
 		},
 	};
 

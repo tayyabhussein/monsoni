@@ -1,6 +1,6 @@
 # Monsoni
 
-The website for [monsoni.net](https://monsoni.net). Built with [Eleventy](https://www.11ty.dev) (Nunjucks templates) and SASS, deployed on Netlify. Originally based on the [CodeStitch Intermediate Website Kit](https://github.com/CodeStitchOfficial/Intermediate-Website-Kit-SASS).
+The website for [monsoni.net](https://monsoni.net). Built with [Eleventy](https://www.11ty.dev) (Nunjucks templates) and SASS, deployed on Netlify.
 
 ## Commands
 

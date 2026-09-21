@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// CODESTITCH GLOBAL STYLES
+// MONSONI GLOBAL STYLES
 // Core stylesheet containing CSS variables, dark mode styles, base element
 // styling, typography rules, utility classes, component styles, navigation,
 // footer, and other repeated section styles for the entire site
@@ -9,9 +9,9 @@
 <---        Core Styles         -->
 <--- -------------------------- -*/
 
-/* CodeStitch Core Styles + Reset */
+/* Monsoni Core Styles + Reset */
 @media only screen and (min-width: 0px) {
-	/* All elements in the library derive their variables and base styles from this central sheet, simplifying site-wide edits. For instance, if you want to modify how your h2's appear across the site, you just update it once in the global styles, and the changes apply everywhere. */
+	/* All elements derive their variables and base styles from this central sheet, simplifying site-wide edits. For instance, if you want to modify how your h2's appear across the site, you just update it once in the global styles, and the changes apply everywhere. */
 	:root {
 		--primary: #3EDCFF;
 		--primary-hover: #26C6E6;
@@ -128,15 +128,15 @@
 	main section,
 	main div[id],
 	#footer,
-	#cs-navigation,
+	#mon-navigation,
 	h1, h2, h3, h4, h5, h6,
 	p, li, span, a, label,
 	input, select, textarea,
-	.cs-item,
-	.cs-item-text,
-	.cs-flex-group,
-	.cs-picture,
-	.cs-li-picture {
+	.mon-item,
+	.mon-item-text,
+	.mon-flex-group,
+	.mon-picture,
+	.mon-li-picture {
 		transition:
 			background-color 0.3s ease,
 			color 0.3s ease,
@@ -145,7 +145,7 @@
 	}
 
 	/* Logos swap white/black via filter in dark mode - fade that too */
-	#cs-navigation .cs-logo img,
+	#mon-navigation .mon-logo img,
 	#footer .logo img {
 		transition: filter 0.3s ease;
 	}
@@ -154,7 +154,7 @@
 		font-family: inherit;
 	}
 
-	.cs-topper {
+	.mon-topper {
 		font-size: var(--topperFontSize);
 		line-height: 1.2em;
 		text-transform: uppercase;
@@ -166,7 +166,7 @@
 		display: block;
 	}
 
-	.cs-title {
+	.mon-title {
 		font-size: var(--headerFontSize);
 		font-weight: 500;
 		line-height: 1.2em;
@@ -177,7 +177,7 @@
 		position: relative;
 	}
 
-	.cs-text {
+	.mon-text {
 		font-size: var(--bodyFontSize);
 		line-height: 1.5em;
 		text-align: inherit;
@@ -211,8 +211,8 @@
 		border-radius: 0.25rem;
 	}
 
-	.cs-button-solid:focus-visible,
-	.cs-button-outline:focus-visible {
+	.mon-button-solid:focus-visible,
+	.mon-button-outline:focus-visible {
 		outline-offset: 4px;
 		border-radius: 100vw;
 	}
@@ -226,7 +226,7 @@
 		opacity: 0;
 	}
 
-	.cs-button-solid {
+	.mon-button-solid {
 		z-index: 1;
 		position: relative;
 		display: inline-block;
@@ -275,7 +275,7 @@
 		}
 	}
 
-	.cs-button-outline {
+	.mon-button-outline {
 		z-index: 1;
 		position: relative;
 		display: inline-block;
@@ -329,7 +329,7 @@
 
 	/* Dark Mode Styles for Buttons */
 	body.dark-mode {
-		.cs-button-outline {
+		.mon-button-outline {
 			border-color: var(--primary);
 			color: var(--bodyTextColorWhite);
 
@@ -358,35 +358,35 @@
 
 
 	// Utilities - small classes useful in various common situations
-	.cs-color {
+	.mon-color {
 		color: var(--primary);
 	}
 
-	.cs-bold {
+	.mon-bold {
 		font-weight: 500;
 	}
 
-	.cs-hide-on-mobile {
+	.mon-hide-on-mobile {
 		display: none !important;
 	}
 
-	.cs-dark,
+	.mon-dark,
 	.dark {
 		display: none !important;
 	}
 
 	body.dark-mode {
-		.cs-light,
+		.mon-light,
 		.light {
 			display: none !important;
 		}
 
-		.cs-dark,
+		.mon-dark,
 		.dark {
 			display: block !important;
 		}
 
-		.cs-button-outline {
+		.mon-button-outline {
 			border-color: var(--bodyTextColorWhite);
 			color: var(--bodyTextColorWhite);
 		}
@@ -410,11 +410,11 @@
 
 /* Desktop Utilities */
 @media only screen and (min-width: 64rem) {
-	.cs-hide-on-mobile {
+	.mon-hide-on-mobile {
 		display: block !important;
 	}
 
-	.cs-hide-on-desktop {
+	.mon-hide-on-desktop {
 		display: none !important;
 	}
 }
@@ -537,12 +537,12 @@
 @media only screen and (min-width: 0px) {
 	body.dark-mode {
 		#dark-mode-toggle {
-			.cs-sun {
+			.mon-sun {
 				opacity: 1;
 				transform: translate(-50%, -50%);
 			}
 
-			.cs-moon {
+			.mon-moon {
 				opacity: 0;
 				transform: translate(-50%, -150%);
 				fill: #fff;
@@ -575,7 +575,7 @@
 			pointer-events: none;
 		}
 
-		.cs-moon {
+		.mon-moon {
 			z-index: 2;
 			// Transition properties
 			transition: transform 0.3s, opacity 0.3s;
@@ -583,7 +583,7 @@
 			// fill: yellow; --> uncomment to change the color of the moon if needed
 		}
 
-		.cs-sun {
+		.mon-sun {
 			opacity: 0;
 			z-index: 1;
 			// Transition property
@@ -615,12 +615,12 @@
 /* Mobile - 1023.5px */
 @media only screen and (max-width: 1023.5px) {
 	body {
-		&.cs-open {
+		&.mon-open {
 			overflow: hidden;
 		}
 	}
 
-	#cs-navigation {
+	#mon-navigation {
 		width: 100%;
 		/* prevents padding and border from affecting height and width */
 		box-sizing: border-box;
@@ -648,32 +648,32 @@
 			backdrop-filter: blur(10px);
 		}
 
-		&.cs-active {
+		&.mon-active {
 			&:before {
 				width: 100%;
 				opacity: 1;
 			}
 
-			.cs-ul-wrapper {
+			.mon-ul-wrapper {
 				opacity: 1;
 				transform: scaleX(1);
 				transition-delay: 0.2s;
 			}
 
-			.cs-li {
+			.mon-li {
 				opacity: 1;
 				transform: translateX(0);
 			}
 		}
 
-		.cs-container {
+		.mon-container {
 			width: 100%;
 			display: flex;
 			justify-content: flex-end;
 			align-items: center;
 		}
 
-		.cs-logo {
+		.mon-logo {
 			/* 100px - 120px wide, roughly 30% of the header on any phone.
 			   38vw read as 38% of the screen at every size, which was too
 			   dominant next to the theme and menu buttons. */
@@ -698,7 +698,7 @@
 			}
 		}
 
-		.cs-toggle {
+		.mon-toggle {
 			/* 44px - 48px */
 			width: clamp(2.75rem, 6vw, 3rem);
 			height: clamp(2.75rem, 6vw, 3rem);
@@ -711,25 +711,25 @@
 			align-items: center;
 		}
 
-		.cs-active {
-			.cs-line1 {
+		.mon-active {
+			.mon-line1 {
 				top: 50%;
 				transform: translate(-50%, -50%) rotate(225deg);
 			}
 
-			.cs-line2 {
+			.mon-line2 {
 				top: 50%;
 				transform: translate(-50%, -50%) translateY(0) rotate(-225deg);
 				transform-origin: center;
 			}
 
-			.cs-line3 {
+			.mon-line3 {
 				opacity: 0;
 				bottom: 100%;
 			}
 		}
 
-		.cs-box {
+		.mon-box {
 			/* 24px - 28px */
 			width: clamp(1.5rem, 2vw, 1.75rem);
 			/* 14px - 16px */
@@ -737,7 +737,7 @@
 			position: relative;
 		}
 
-		.cs-line {
+		.mon-line {
 			width: 100%;
 			height: 2px;
 			background-color: var(--headerColor);
@@ -747,7 +747,7 @@
 			transform: translateX(-50%);
 		}
 
-		.cs-line1 {
+		.mon-line1 {
 			top: 0;
 			transition: transform 0.5s, top 0.3s, left 0.3s;
 			animation-duration: 0.7s;
@@ -757,7 +757,7 @@
 			transform-origin: center;
 		}
 
-		.cs-line2 {
+		.mon-line2 {
 			top: 50%;
 			transform: translateX(-50%) translateY(-50%);
 			transition: top 0.3s, left 0.3s, transform 0.5s;
@@ -767,12 +767,12 @@
 			animation-fill-mode: forwards;
 		}
 
-		.cs-line3 {
+		.mon-line3 {
 			bottom: 0;
 			transition: bottom 0.3s, opacity 0.3s;
 		}
 
-		.cs-ul-wrapper {
+		.mon-ul-wrapper {
 			height: 100vh;
 			background: var(--zan-hero-mist);
 			box-shadow: inset rgba(0, 0, 0, 0.2) 0px 8px 24px;
@@ -788,7 +788,7 @@
 			transform-origin: top right;
 		}
 
-		.cs-ul {
+		.mon-ul {
 			width: auto;
 			min-width: 40%;
 			height: 65vh;
@@ -803,7 +803,7 @@
 			overflow: scroll;
 		}
 
-		.cs-li {
+		.mon-li {
 			text-align: right;
 			list-style: none;
 			width: 100%;
@@ -842,7 +842,7 @@
 			}
 		}
 
-		.cs-li-link {
+		.mon-li-link {
 			/* 21px - 24px */
 			font-size: clamp(1.3125rem, 1.2016rem + 0.4735vw, 1.5rem);
 			line-height: 1.2em;
@@ -867,14 +867,14 @@
 				left: 0;
 			}
 
-			&.cs-active {
+			&.mon-active {
 				&:before {
 					display: block;
 				}
 			}
 		}
 
-		.cs-button-solid {
+		.mon-button-solid {
 			display: none;
 		}
 	}
@@ -883,23 +883,23 @@
 /* Dark Mode */
 @media only screen and (max-width: 1023.5px) {
 	body.dark-mode {
-		#cs-navigation {
+		#mon-navigation {
 			background-color: var(--dark);
 
-			.cs-logo {
+			.mon-logo {
 				/* makes it white */
 				filter: grayscale(1) brightness(1000%);
 			}
 
-			.cs-logo img {
+			.mon-logo img {
       			filter: brightness(0) invert(1);
     		}
 
-			.cs-line {
+			.mon-line {
 				background-color: var(--bodyTextColorWhite);
 			}
 
-			.cs-li-link {
+			.mon-li-link {
 				color: var(--bodyTextColorWhite);
 			}
 		}
@@ -912,12 +912,12 @@
 
 /* Mobile - 1023.5px */
 @media only screen and (max-width: 1023.5px) {
-	#cs-navigation {
-		.cs-dropdown {
+	#mon-navigation {
+		.mon-dropdown {
 			color: var(--bodyTextColorWhite);
 			position: relative;
 
-			.cs-dropdown-toggle {
+			.mon-dropdown-toggle {
 				/* Reset default button styles */
 				background: none;
 				border: none;
@@ -930,8 +930,8 @@
 				appearance: none;
 			}
 
-			&.cs-active {
-				.cs-drop-ul {
+			&.mon-active {
+				.mon-drop-ul {
 					height: auto;
 					margin: calc(12 / 16 * 1rem) 0 0 0;
 					padding: calc(24 / 16 * 1rem);
@@ -940,18 +940,18 @@
 					transform: scale(1);
 				}
 
-				.cs-drop-link {
+				.mon-drop-link {
 					opacity: 1;
 				}
 			}
 
-			.cs-li-link {
+			.mon-li-link {
 				position: relative;
 				transition: opacity 0.3s;
 			}
 		}
 
-		.cs-drop-icon {
+		.mon-drop-icon {
 			width: calc(15 / 16 * 1rem);
 			height: auto;
 			position: absolute;
@@ -961,7 +961,7 @@
 			opacity: 0.6;
 		}
 
-		.cs-drop-ul {
+		.mon-drop-ul {
 			width: 100%;
 			height: 0;
 			margin: 0;
@@ -1006,13 +1006,13 @@
 			}
 		}
 
-		.cs-drop-li {
+		.mon-drop-li {
 			text-align: inherit;
 			list-style: none;
 		}
 
-		.cs-li-link {
-			&.cs-drop-link {
+		.mon-li-link {
+			&.mon-drop-link {
 				/* 18px - 20px */
 				font-size: clamp(1.125rem, 1.0809rem + 0.1878vw, 1.25rem);
 				color: var(--headerColor);
@@ -1023,14 +1023,14 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 1024px) {
-	#cs-navigation {
+	#mon-navigation {
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
 		
-		.cs-dropdown {
+		.mon-dropdown {
 			position: relative;
 
-			.cs-dropdown-toggle {
+			.mon-dropdown-toggle {
 				/* Reset default button styles */
 				background: none;
 				border: none;
@@ -1044,30 +1044,30 @@
 			}
 
 			&:hover,
-			&.cs-active {
+			&.mon-active {
 				cursor: pointer;
 
-				.cs-drop-ul {
+				.mon-drop-ul {
 					opacity: 1;
 					visibility: visible;
 					transform: scaleY(1);
 				}
 
-				.cs-drop-li {
+				.mon-drop-li {
 					opacity: 1;
 					transform: translateY(0);
 				}
 			}
 		}
 
-		.cs-drop-icon {
+		.mon-drop-icon {
 			width: calc(15 / 16 * 1rem);
 			height: auto;
 			display: inline-block;
 			opacity: 0.6;
 		}
 
-		.cs-drop-ul {
+		.mon-drop-ul {
 			min-width: calc(200 / 16 * 1rem);
 			margin: 0;
 			padding: 0;
@@ -1093,7 +1093,7 @@
 			transform-origin: top;
 		}
 
-		.cs-drop-li {
+		.mon-drop-li {
 			font-size: var(--fs-xs);
 			text-decoration: none;
 			list-style: none;
@@ -1146,8 +1146,8 @@
 			}
 		}
 
-		.cs-li-link {
-			&.cs-drop-link {
+		.mon-li-link {
+			&.mon-drop-link {
 				font-size: var(--fs-xs);
 				line-height: 1.5em;
 				text-decoration: none;
@@ -1196,8 +1196,8 @@
 /* Dark Mode */
 @media only screen and (min-width: 0px) {
 	body.dark-mode {
-		#cs-navigation {
-			.cs-drop-ul {
+		#mon-navigation {
+			.mon-drop-ul {
 				background: rgba(12, 19, 34, 0.78);
 				border: 1px solid rgba(94, 230, 255, 0.18);
 				box-shadow:
@@ -1205,8 +1205,8 @@
 					inset 0 1px 0 rgba(94, 230, 255, 0.10);
 			}
 
-			.cs-li-link {
-				&.cs-drop-link {
+			.mon-li-link {
+				&.mon-drop-link {
 					color: var(--bodyTextColorWhite);
 
 					&::after {
@@ -1219,7 +1219,7 @@
 				}
 			}
 
-			.cs-drop-icon {
+			.mon-drop-icon {
 				filter: grayscale(1) brightness(1000%);
 			}
 		}
@@ -1232,7 +1232,7 @@
 
 /* Small Desktop - 1024px */
 @media only screen and (min-width: 1024px) {
-	#cs-navigation {
+	#mon-navigation {
 		width: 100%;
 		/* prevents padding and border from affecting height and width */
 		box-sizing: border-box;
@@ -1241,7 +1241,7 @@
 		position: fixed;
 		z-index: 10000;
 
-		.cs-container {
+		.mon-container {
 			width: 100%;
 			max-width: calc(1280 / 16 * 1rem);
 			margin: auto;
@@ -1251,11 +1251,11 @@
 			gap: calc(24 / 16 * 1rem);
 		}
 
-		.cs-toggle {
+		.mon-toggle {
 			display: none;
 		}
 
-		.cs-logo {
+		.mon-logo {
 			width: 10.2%;
 			max-width: calc(350 / 16 * 1rem);
 			height: calc(65 / 16 * 1rem);
@@ -1275,7 +1275,7 @@
 			}
 		}
 
-		.cs-ul {
+		.mon-ul {
 			width: 100%;
 			margin: 0;
 			padding: 0;
@@ -1286,14 +1286,14 @@
 			gap: clamp(1.25rem, 2.6vw, 2.25rem);
 		}
 
-		.cs-li {
+		.mon-li {
 			list-style: none;
 			padding: calc(32 / 16 * 1rem) 0;
 			/* prevent flexbox from squishing it */
 			flex: none;
 		}
 
-		.cs-li-link {
+		.mon-li-link {
 			/* 14px - 16px */
 			font-size: var(--fs-xs);
 			line-height: 1.5em;
@@ -1309,7 +1309,7 @@
 				}
 			}
 
-			&.cs-active {
+			&.mon-active {
 				&:before {
 					width: 100%;
 				}
@@ -1335,23 +1335,23 @@
 /* Dark Mode */
 @media only screen and (min-width: 1024px) {
 	body.dark-mode {
-		#cs-navigation {
+		#mon-navigation {
 			background-color: var(--dark);
 
-			.cs-logo {
+			.mon-logo {
 				/* makes it turn white */
 				filter: grayscale(1) brightness(1000%);
 			}
 
-			.cs-logo img {
+			.mon-logo img {
       			filter: brightness(0) invert(1);
     		}
 
-			.cs-li-link {
+			.mon-li-link {
 				color: var(--bodyTextColorWhite);
 			}
 
-			.cs-li-link {
+			.mon-li-link {
 				&:before {
 					background-color: var(--primary);
 				}
@@ -1366,7 +1366,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0px) {
-	#banner-310 {
+	#banner {
 		/* Zanarkand Light: mist + cyan/violet glow */
 		background:
 			radial-gradient(
@@ -1393,7 +1393,7 @@
 		position: relative;
 		z-index: 1;
 
-		.cs-container {
+		.mon-container {
 			width: 100%;
 			max-width: calc(1280 / 16 * 1rem);
 			margin: auto;
@@ -1403,7 +1403,7 @@
 			flex-direction: column;
 		}
 
-		.cs-int-title {
+		.mon-int-title {
 			font-size: var(--fs-3xl);
 			font-weight: 900;
 			line-height: 1.2em;
@@ -1414,13 +1414,13 @@
 			position: relative;
 		}
 
-		.cs-breadcrumbs {
+		.mon-breadcrumbs {
 			display: flex;
 			justify-content: center;
 			align-items: center;
 		}
 
-		.cs-link {
+		.mon-link {
 			font-size: var(--fs-xs);
 			line-height: 1.2em;
 			text-decoration: none;
@@ -1451,12 +1451,12 @@
 				filter: saturate(0);
 			}
 
-			&.cs-active {
+			&.mon-active {
 				font-weight: bold;
 			}
 		}
 
-		.cs-background {
+		.mon-background {
 			width: 100%;
 			height: 100%;
 			position: absolute;
@@ -1494,7 +1494,7 @@
 /* Dark Mode */
 @media only screen and (min-width: 0px) {
 	body.dark-mode {
-		#banner-310 {
+		#banner {
 			/* Zanarkand Dark: ink + aurora glow */
 			background:
 				
@@ -1505,14 +1505,14 @@
 					#060A12 100%
 				);
 
-			.cs-int-title {
+			.mon-int-title {
 				color: var(--bodyTextColorWhite);
 			}
 
-			.cs-link {
+			.mon-link {
 				color: rgba(255, 255, 255, 0.82);
 
-				&.cs-active {
+				&.mon-active {
 					color: rgba(94, 230, 255, 0.95);
 				}
 
@@ -1532,7 +1532,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #cta-697 {
+    #cta {
         width: calc(100% - 2rem);
         max-width: calc(1280 / 16 * 1rem);
         margin: clamp(3.75rem, 7.82vw, 6.25rem) auto;
@@ -1555,7 +1555,7 @@
             radial-gradient(700px 380px at 88% 30%, rgba(139, 141, 255, 0.12), transparent 65%),
             linear-gradient(180deg, #F6FBFF 0%, #ECF7FF 50%, #F4F8FB 100%);
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             margin: auto;
             display: flex;
@@ -1565,7 +1565,7 @@
             gap: clamp(2rem, 5vw, 3rem);
         }
 
-        .cs-content {
+        .mon-content {
             text-align: center;
             width: 100%;
             display: flex;
@@ -1573,16 +1573,16 @@
             align-items: center;
         }
 
-        .cs-title {
+        .mon-title {
             color: var(--headerColor);
             margin-bottom: 1.25rem;
         }
 
-        .cs-text {
+        .mon-text {
             max-width: calc(630 / 16 * 1rem);
         }
 
-        .cs-button-group {
+        .mon-button-group {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -1593,24 +1593,24 @@
 
 /* Small Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #cta-697 {
-        .cs-container {
+    #cta {
+        .mon-container {
             flex-direction: row;
             justify-content: space-between;
             gap: clamp(2rem, 4vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             text-align: left;
             align-items: flex-start;
             max-width: calc(700 / 16 * 1rem);
         }
 
-        .cs-title {
+        .mon-title {
             margin-bottom: 1.75rem;
         }
 
-        .cs-button-group {
+        .mon-button-group {
             align-items: flex-end;
             flex: none;
         }
@@ -1620,7 +1620,7 @@
 /*dark mode*/
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
-		#cta-697 {
+		#cta {
 			background:
                 radial-gradient(800px 420px at 14% 0%, rgba(94, 230, 255, 0.12), transparent 62%),
                 radial-gradient(700px 380px at 88% 28%, rgba(139, 141, 255, 0.10), transparent 66%),
@@ -1630,7 +1630,7 @@
                 0 22px 70px rgba(0, 0, 0, 0.45),
                 inset 0 1px 0 rgba(94, 230, 255, 0.10);
 
-			.cs-title {
+			.mon-title {
 				color: var(--bodyTextColorWhite);
 			}
 		}
@@ -1715,7 +1715,7 @@
                 }
             }
 
-			a.cs-social-link {
+			a.mon-social-link {
         		transition: background-color 0.3s ease;
     		}
 
@@ -1757,7 +1757,7 @@
         }
 
         /* Social Icons */
-        .cs-social {
+        .mon-social {
             margin: 0;
             padding: 0;
             display: flex;
@@ -1766,12 +1766,12 @@
             gap: calc(8 / 16 * 1rem);
         }
 
-        .cs-social-li {
+        .mon-social-li {
             list-style: none;
             margin: 0;
         }
 
-        .cs-social-link {
+        .mon-social-link {
             width: calc(35.2 / 16 * 1rem);
             height: calc(35.2 / 16 * 1rem);
             background-color: var(--border-border-10, var(--primary));
@@ -1786,13 +1786,13 @@
             }
         }
 
-        .cs-social-icon {
+        .mon-social-icon {
             width: calc(15.2 / 16 * 1rem);
             height: auto;
             display: block;
         }
 
-        .cs-bottom {
+        .mon-bottom {
             width: 96%;
     		max-width: calc(1320 / 16 * 1rem);
     		margin: clamp(3.75rem, 7vw, 5rem) auto 0;
@@ -1805,19 +1805,19 @@
             justify-content: center;
         }
 
-        .cs-credit,
-        .cs-credit-link,
-        .cs-bottom-link {
+        .mon-credit,
+        .mon-credit-link,
+        .mon-bottom-link {
             line-height: 1.5em;
             text-decoration: none;
             color: var(--bodyTextColor);
         }
 
-        .cs-credit {
+        .mon-credit {
             width: 100%;
         }
 
-        .cs-credit-link {
+        .mon-credit-link {
             display: inline-block;
 
             &:hover {
@@ -1825,11 +1825,11 @@
             }
         }
 
-        .cs-bottom-links {
+        .mon-bottom-links {
             display: flex;
         }
 
-        .cs-bottom-link {
+        .mon-bottom-link {
             display: flex;
             align-items: center;
 
@@ -1849,8 +1849,8 @@
 
 		/* CHANGED: exclude social links so they keep bg transition */
 		.lists a,
-		.cs-bottom-link,
-		.cs-credit-link {
+		.mon-bottom-link,
+		.mon-credit-link {
 			transition: color 0.3s ease;
 		}
 
@@ -1936,16 +1936,16 @@
             }
         }
 
-        .cs-bottom {
+        .mon-bottom {
             justify-content: space-between;
             flex-wrap: nowrap;
         }
 
-        .cs-credit {
+        .mon-credit {
             text-align: left;
         }
 
-        .cs-bottom-links {
+        .mon-bottom-links {
             justify-content: flex-end;
             width: 100%;
         }
@@ -1965,18 +1965,18 @@
 				filter: brightness(0) invert(1);
 			}
 
-			.cs-bottom {
+			.mon-bottom {
 				border-top: 1px solid rgba(var(--primary-rgb), 0.25);
 			}
 
 			.left-section p,
 			.lists li,
-			.cs-credit {
+			.mon-credit {
 				color: var(--bodyTextColorWhite);
 			}
 
-			.cs-credit-link,
-			.cs-bottom-link {
+			.mon-credit-link,
+			.mon-bottom-link {
 				color: var(--bodyTextColorWhite);
 
 				&:hover {
@@ -1997,7 +1997,7 @@
 			}
 
             /* Social Icons - Dark Mode */
-            .cs-social-link {
+            .mon-social-link {
 				transition: background-color 0.3s ease; /* ADDED */
 
                 &:hover {

@@ -11,7 +11,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-    #cs-contact-265 {
+    #contact {
         background: linear-gradient(
             to bottom,
             #F8FCFF 0%,
@@ -20,7 +20,7 @@
         );
         padding: var(--sectionPadding);
 
-        .cs-container {
+        .mon-container {
             width: 100%;
             /* changes to 1280px at tablet */
             max-width: calc(550 / 16 * 1rem);
@@ -32,7 +32,7 @@
             gap: clamp(3rem, 6vw, 4rem);
         }
 
-        .cs-content {
+        .mon-content {
             /* set text align to left if content needs to be left aligned */
             text-align: left;
             width: 100%;
@@ -43,16 +43,16 @@
             align-items: flex-start;
         }
 
-        .cs-text {
+        .mon-text {
             margin-bottom: calc(16 / 16 * 1rem);
 
             &:last-of-type {
-                /* .cs-content already carries the 32px down to the form */
+                /* .mon-content already carries the 32px down to the form */
                 margin-bottom: 0;
             }
         }
 
-        #cs-form-265 {
+        #contact-form {
             label {
                 font-size: var(--fs-sm);
                 line-height: 1.5em;
@@ -66,7 +66,7 @@
                 flex-direction: column;
             }
 
-            .cs-label-message {
+            .mon-label-message {
                 /* 32px - 48px */
                 margin-bottom: clamp(2rem, 6.3vw, 3rem);
             }
@@ -98,12 +98,12 @@
                 min-height: calc(120 / 16 * 1rem);
             }
 
-            .cs-button-solid {
+            .mon-button-solid {
                 width: 100%;
             }
         }
 
-        .cs-submit {
+        .mon-submit {
             width: 100%;
             border: none;
             &:hover {
@@ -111,7 +111,7 @@
             }
         }
 
-        .cs-right-section {
+        .mon-right-section {
             width: 100%;
             min-height: calc(208 / 16 * 1rem);
             /* 24px - 40px top & bottom */
@@ -129,7 +129,7 @@
             position: relative;
         }
 
-        .cs-header {
+        .mon-header {
             /* 16px - 20px */
             font-size: var(--fs-base);
             line-height: 1.2em;
@@ -139,7 +139,7 @@
             display: block;
         }
 
-        .cs-link {
+        .mon-link {
             /* 16px - 20px */
             font-size: var(--fs-base);
             line-height: 1.2em;
@@ -170,12 +170,12 @@
             }
         }
 
-        .cs-block {
+        .mon-block {
             /* sends second address line to the bottom on its own line */
             display: block;
         }
 
-        .cs-next-text {
+        .mon-next-text {
             font-size: var(--fs-sm);
             line-height: 1.5em;
             margin: 0;
@@ -183,7 +183,7 @@
             color: var(--bodyTextColor);
         }
 
-        .cs-bg-picture {
+        .mon-bg-picture {
             width: 100%;
             height: 100%;
             display: block;
@@ -223,7 +223,7 @@
             border-left: 0.25rem solid var(--primary);
         }
 
-        .cs-social {
+        .mon-social {
             width: 100%;
             margin: 0;
             padding: 0;
@@ -233,13 +233,13 @@
             gap: 1.5rem;
         }
 
-        .cs-li {
+        .mon-li {
             list-style: none;
             margin: 0;
             padding: 0;
         }
 
-        .cs-social-link {
+        .mon-social-link {
             display: flex;
             justify-content: center;
             align-items: center;
@@ -281,7 +281,7 @@
         }
 
         /* Make ANY icon source (gold/black/whatever) render as Zanarkand cyan */
-        .cs-icon {
+        .mon-icon {
             width: auto;
             height: calc(15 / 16 * 1rem);
             display: block;
@@ -334,12 +334,12 @@
 
 /* Tablet - 700px */
 @media only screen and (min-width: 43.75rem) {
-    #cs-contact-265 {
-        .cs-container {
+    #contact {
+        .mon-container {
             max-width: calc(1280 / 16 * 1rem);
         }
 
-        #cs-form-265 {
+        #contact-form {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -349,7 +349,7 @@
                 width: 48%;
             }
 
-            .cs-label-message {
+            .mon-label-message {
                 width: 100%;
             }
         }
@@ -358,25 +358,25 @@
 
 /* Small Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-    #cs-contact-265 {
-        .cs-container {
+    #contact {
+        .mon-container {
             flex-direction: row;
             justify-content: space-between;
             align-items: flex-start;
             gap: calc(80 / 16 * 1rem);
         }
 
-        .cs-left-section {
+        .mon-left-section {
             max-width: calc(630 / 16 * 1rem);
         }
 
-        #cs-form-265 {
+        #contact-form {
             label {
                 width: 100%;
             }
         }
 
-        .cs-right-section {
+        .mon-right-section {
             /* changes to 578px at 1300px wide */
             min-height: calc(416 / 16 * 1rem);
             width: 40vw;
@@ -385,13 +385,13 @@
             flex: none;
 
             &:hover {
-                .cs-bg-picture {
+                .mon-bg-picture {
                     transform: scale(1.1);
                 }
             }
         }
 
-        .cs-block {
+        .mon-block {
             /* goes back to inline so it stays "in line" with the rest of the text */
             display: inline-block;
         }
@@ -400,15 +400,15 @@
 
 /* Large Desktop - 1300px */
 @media only screen and (min-width: 81.25rem) {
-    #cs-contact-265 {
-        #cs-form-265 {
+    #contact {
+        #contact-form {
             column-gap: calc(0 / 16 * 1rem);
             label {
                 width: 48%;
                 max-width: calc(305 / 16 * 1rem);
             }
 
-            .cs-label-message {
+            .mon-label-message {
                 max-width: 100%;
             }
         }
@@ -420,18 +420,18 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
-        #cs-contact-265 {
+        #contact {
             background: linear-gradient(to bottom, #060A12 0%, #070B14 28%, var(--dark) 100%);
 
-            .cs-text,
-            .cs-title,
-            .cs-header,
-            .cs-link,
-            .cs-next-text {
+            .mon-text,
+            .mon-title,
+            .mon-header,
+            .mon-link,
+            .mon-next-text {
                 color: var(--bodyTextColorWhite);
             }
 
-            #cs-form-265 {
+            #contact-form {
                 label,
                 input,
                 textarea {
@@ -445,7 +445,7 @@
                 }
             }
 
-            .cs-bg-picture {
+            .mon-bg-picture {
                 background-color: #000;
 
                 img {
@@ -454,7 +454,7 @@
                 }
             }
 
-            .cs-social-link {
+            .mon-social-link {
             border-color: rgba(94, 230, 255, 0.30);
             box-shadow:
                 inset 0 1px 0 rgba(255, 255, 255, 0.10),
@@ -468,7 +468,7 @@
             }
         }
 
-        .cs-icon {
+        .mon-icon {
             /* keep the same Zanarkand tint, just a touch brighter on dark bg */
             filter: brightness(0) saturate(100%) invert(79%) sepia(23%) saturate(1779%) hue-rotate(154deg) brightness(112%) contrast(102%);
             opacity: 1;

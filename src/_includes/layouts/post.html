@@ -13,12 +13,12 @@
     <!--                   Banner                     -->
     <!-- ============================================ -->
 
-    <div id="banner-310">
-        <div class="cs-container">
-            <span class="cs-int-title">Insights</span>
-            <div class="cs-breadcrumbs">
-                <a href="/" class="cs-link">Home</a>
-                <a href="/blog/" class="cs-link cs-active">Insights</a>
+    <div id="banner">
+        <div class="mon-container">
+            <span class="mon-int-title">Insights</span>
+            <div class="mon-breadcrumbs">
+                <a href="/" class="mon-link">Home</a>
+                <a href="/blog/" class="mon-link mon-active">Insights</a>
             </div>
         </div>
        
@@ -29,9 +29,9 @@
     <!-- ============================================ -->
 
     <div id="single-article">
-        <div class="cs-container">
-            <article class="cs-article-post">
-                <picture class="cs-article-image">
+        <div class="mon-container">
+            <article class="mon-article-post">
+                <picture class="mon-article-image">
                     <!--Mobile Image-->
                     <source media="(max-width: 600px)" srcset="{% getUrl image | resize({ width: 576, height: 400 }) | avif %}" type="image/avif">
                     <source media="(max-width: 600px)" srcset="{% getUrl image | resize({ width: 576, height: 400 }) | webp %}" type="image/webp">
@@ -46,18 +46,18 @@
                     <source media="(min-width: 1024px)" srcset="{% getUrl image | resize({ width: 1600, height: 800 }) | jpeg %}" type="image/jpeg">
                     <img src="{% getUrl image | resize({ width: 1600, height: 800 }) | jpeg %}" alt="{{ alt }}" width="800" height="400" loading="lazy" decoding="async" aria-hidden="true">
                 </picture>
-                <div class="cs-article-group">
-                    <h1 class="cs-article-title">{{ title }}</h1>
-                    <div class="cs-author-group">
-                        <picture class="cs-author-img">
+                <div class="mon-article-group">
+                    <h1 class="mon-article-title">{{ title }}</h1>
+                    <div class="mon-author-group">
+                        <picture class="mon-author-img">
                             <img src="/assets/svgs/profile.svg" alt="Profile icon" width="32" height="32" decoding="async" loading="lazy" aria-hidden="true"/>
                         </picture>
-                        <span class="cs-author-name">{{ author }}</span>
-                        <span aria-hidden="true" class="cs-dot"></span>
-                        <span class="cs-date">{{ date | postDate }}</span>
+                        <span class="mon-author-name">{{ author }}</span>
+                        <span aria-hidden="true" class="mon-dot"></span>
+                        <span class="mon-date">{{ date | postDate }}</span>
                     </div>
                 </div>
-                <section class="cs-article-content">
+                <section class="mon-article-content">
                     {{ content | safe }}
                 </section>
             </article>

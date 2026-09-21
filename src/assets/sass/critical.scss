@@ -9,7 +9,7 @@
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
-	#sbsr-1217 {
+	#hero {
 		position: relative;
 		padding: var(--sectionPadding);
 		/* clears the fixed nav (~68px on mobile) without burying the hero */
@@ -63,7 +63,7 @@
 			transition: opacity 0.3s ease;
 		}
 
-		.cs-container {
+		.mon-container {
 			width: 100%;
 			max-width: calc(550 / 16 * 1rem);
 			margin: auto;
@@ -78,7 +78,7 @@
 			z-index: 2;
 		}
 
-		.cs-content {
+		.mon-content {
 			text-align: left;
 			width: 100%;
 			max-width: calc(542 / 16 * 1rem);
@@ -87,18 +87,18 @@
 			align-items: flex-start;
 		}
 
-		.cs-topper {
+		.mon-topper {
 			/* darker cyan than --primary so it stays readable on the light mist */
 			color: #0F7E9E;
 			letter-spacing: 0.14em;
 			margin-bottom: calc(12 / 16 * 1rem);
 		}
 
-		.cs-title {
+		.mon-title {
 			font-size: var(--fs-3xl);
 		}
 
-		.cs-text {
+		.mon-text {
 			margin-bottom: calc(16 / 16 * 1rem);
 
 			&:last-of-type {
@@ -106,14 +106,14 @@
 			}
 		}
 
-		.cs-button-group {
+		.mon-button-group {
 			display: flex;
 			flex-direction: column;
 			gap: clamp(1rem, 2.3vw, 1.25rem);
 			align-items: flex-start;
 		}
 
-		.cs-button-solid {
+		.mon-button-solid {
 			font-size: var(--fs-sm);
 			line-height: clamp(2.875rem, 5.5vw, 3.5rem);
 			text-decoration: none;
@@ -135,7 +135,7 @@
 			}
 		}
 
-		.cs-image-group {
+		.mon-image-group {
 			/* stays inside the section gutter - a full-bleed box put the city's
 			   left and right tips hard against the screen edge on a phone */
 			width: 100%;
@@ -179,7 +179,7 @@
 			}
 		}
 
-		.cs-picture {
+		.mon-picture {
 			width: 100%;
 			height: 100%;
 			position: absolute;
@@ -211,17 +211,17 @@
 
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
-	#sbsr-1217 {
+	#hero {
 		padding: var(--sectionPadding);
 
-		.cs-container {
+		.mon-container {
 			max-width: calc(1280 / 16 * 1rem);
 			flex-direction: row;
 			justify-content: space-between;
 			align-items: stretch;
 		}
 
-		.cs-content {
+		.mon-content {
 			width: 47%;
 			/* The 542px cap from the mobile block left "Websites that work" with
 			   1px of room at 64px, so the two-line break was luck rather than
@@ -231,11 +231,11 @@
 			align-self: center;
 		}
 
-		.cs-image-group {
+		.mon-image-group {
 			width: 43vw;
 			max-width: calc(560 / 16 * 1rem);
 			/* The box stays at the original 328/358 on desktop purely to hold the
-			   section's vertical rhythm - .cs-content is centred against it, so a
+			   section's vertical rhythm - .mon-content is centred against it, so a
 			   shorter box pulls the copy up. The render keeps its own 926/797 and
 			   sits centred inside; the extra height is empty, not letterboxed. */
 			aspect-ratio: 328/358;
@@ -249,7 +249,7 @@
 		/* the 123%/95% overscale is gone - it existed to force a landscape
 		   render into a portrait box, and the box now matches the image */
 
-		.cs-button-group {
+		.mon-button-group {
 			flex-direction: row;
 		}
 	}
@@ -257,8 +257,8 @@
 
 /* Gentle hero drift - skipped entirely for reduced-motion users */
 @media (prefers-reduced-motion: no-preference) {
-	#sbsr-1217 {
-		.cs-picture {
+	#hero {
+		.mon-picture {
 			animation: hero-drift 14s ease-in-out infinite alternate;
 		}
 	}
@@ -276,7 +276,7 @@
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
 	body.dark-mode {
-		#sbsr-1217 {
+		#hero {
 			/* Pin the LIGHT base gradient here. --zan-hero-mist flips to a dark
 			   gradient in dark mode and gradients snap, so the base must stay
 			   light while the ::before overlay crossfades the dark scene in. */
@@ -292,12 +292,12 @@
 				opacity: 0.10;
 			}
 
-			.cs-topper {
+			.mon-topper {
 				color: var(--primary);
 			}
 
 			/* keep wash overlay even subtler in dark mode */
-			.cs-image-group {
+			.mon-image-group {
 				&::after {
 					opacity: 0.10;
                     background:
@@ -321,7 +321,7 @@
 			/* Dark mode needs a tighter, heavier contact shadow than light: it is
 			   darkening the ::before glow pool rather than a pale background, so a
 			   wide soft shadow just disappears into it. */
-			.cs-picture img {
+			.mon-picture img {
 				filter:
 					drop-shadow(0 30px 56px rgba(0, 0, 0, 0.60))
 					drop-shadow(0 12px 18px rgba(0, 0, 0, 0.55));

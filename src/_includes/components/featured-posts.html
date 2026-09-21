@@ -4,16 +4,16 @@
 
 <div id="blog-sidebar">
     <!--Featured-->
-    <div class="cs-featured-group">
-        <span class="cs-sidebar-header">Featured Posts</span>
+    <div class="mon-featured-group">
+        <span class="mon-sidebar-header">Featured Posts</span>
         {%- for post in collections.featured | reverse -%}
-            <a class="cs-sidebar-link" href="{{ post.url }}">
-                <picture class="cs-sidebar-img">
+            <a class="mon-sidebar-link" href="{{ post.url }}">
+                <picture class="mon-sidebar-img">
                     <img src="{% getUrl post.data.image | resize({ width: 120, height: 120 }) | jpeg %}" alt="{{ post.data.alt }}" width="60" height="60" loading="lazy" decoding="async">
                 </picture>
-                <div class="cs-content-group">
-                    <h3 class="cs-sidebar-title">{{ post.data.title }}</h3>
-                    <span class="cs-sidebar-date">{{ post.date | postDate }}</span>
+                <div class="mon-content-group">
+                    <h3 class="mon-sidebar-title">{{ post.data.title }}</h3>
+                    <span class="mon-sidebar-date">{{ post.date | postDate }}</span>
                 </div>
             </a>
         {%- endfor -%}

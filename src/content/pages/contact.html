@@ -22,12 +22,12 @@ tags: "sitemap"
     <!--                   Banner                     -->
     <!-- ============================================ -->
 
-    <div id="banner-310">
-        <div class="cs-container">
-            <h1 class="cs-int-title">Contact Us.</h1>
-            <div class="cs-breadcrumbs">
-                <a href="/" class="cs-link">Home</a>
-                <a href="/contact/" class="cs-link cs-active">Contact</a>
+    <div id="banner">
+        <div class="mon-container">
+            <h1 class="mon-int-title">Contact Us.</h1>
+            <div class="mon-breadcrumbs">
+                <a href="/" class="mon-link">Home</a>
+                <a href="/contact/" class="mon-link mon-active">Contact</a>
             </div>
         </div>
     </div>
@@ -36,20 +36,20 @@ tags: "sitemap"
     <!--                Contact Form                  -->
     <!-- ============================================ -->
 
-    <section id="cs-contact-265">
-        <div class="cs-container">
-            <div class="cs-left-section">
-                <div class="cs-content">
-                    <h2 class="cs-title">Get in Touch.</h2>
-                    <p class="cs-text">
+    <section id="contact">
+        <div class="mon-container">
+            <div class="mon-left-section">
+                <div class="mon-content">
+                    <h2 class="mon-title">Get in Touch.</h2>
+                    <p class="mon-text">
                         Planning a new website or reviewing your current setup? Start here.
                     </p>
-                    <p class="cs-text">
+                    <p class="mon-text">
                         Share a brief overview below. We’ll review it and outline the next steps.
                     </p>
                 </div>
 
-                <form id="cs-form-265" name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
+                <form id="contact-form" name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
                     <input type="hidden" name="form-name" value="contact">
                     <p hidden>
                         <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -57,22 +57,22 @@ tags: "sitemap"
 
                     <label>
                         Name
-                        <input required type="text" id="name-265" name="name" placeholder="Your name" maxlength="120">
+                        <input required type="text" id="contact-name" name="name" placeholder="Your name" maxlength="120">
                     </label>
 
                     <label>
                         Email
-                        <input required type="email" id="email-265" name="email" placeholder="Your email address" maxlength="254">
+                        <input required type="email" id="contact-email" name="email" placeholder="Your email address" maxlength="254">
                     </label>
 
                     <label>
                         Phone
-                        <input type="tel" id="phone-265" name="phone" placeholder="Optional" maxlength="40">
+                        <input type="tel" id="contact-phone" name="phone" placeholder="Optional" maxlength="40">
                     </label>
 
                     <label>
                         How did you find us
-                        <select required id="find-265" name="find-us">
+                        <select required id="contact-find" name="find-us">
                             <option value="" disabled selected>Select one</option>
                             <option value="Google">Google</option>
                             <option value="Referral">Referral</option>
@@ -82,29 +82,29 @@ tags: "sitemap"
                         </select>
                     </label>
 
-                    <label class="cs-label-message">
+                    <label class="mon-label-message">
                         Message
-                        <textarea required name="message" id="message-265"
+                        <textarea required name="message" id="contact-message"
                             placeholder="Briefly describe what you’re working on, what’s not working, or what you’re trying to improve."
                             maxlength="5000"></textarea>
                     </label>
 
-                    <button class="cs-button-solid cs-submit" type="submit">Submit</button>
+                    <button class="mon-button-solid mon-submit" type="submit">Submit</button>
                     <p id="form-status"></p>
                 </form>
             </div>
 
-            <div class="cs-right-section">
+            <div class="mon-right-section">
                 <div class="border-group">
                     <!-- What to include -->
-                    <span class="cs-header">What to include</span>
-                    <p class="cs-next-text">A few lines about your business, what you need, and any timelines you’re working to.</p>
+                    <span class="mon-header">What to include</span>
+                    <p class="mon-next-text">A few lines about your business, what you need, and any timelines you’re working to.</p>
                 </div>
 
                 <div class="border-group">
                     <!-- What happens next -->
-                    <span class="cs-header">What happens next</span>
-                    <p class="cs-next-text">We read every enquiry, review your goals, and reply with the next practical steps.</p>
+                    <span class="mon-header">What happens next</span>
+                    <p class="mon-next-text">We read every enquiry, review your goals, and reply with the next practical steps.</p>
                 </div>
             </div>
 
@@ -114,13 +114,13 @@ tags: "sitemap"
     <script>
         // Netlify Forms: posts to "/" so the visitor stays on the page. Without JS,
         // the form still submits natively and Netlify shows its own success page.
-        const form = document.getElementById("cs-form-265");
+        const form = document.getElementById("contact-form");
         const status = document.getElementById("form-status");
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
 
-            const button = form.querySelector(".cs-submit");
+            const button = form.querySelector(".mon-submit");
             if (button.disabled) 
                 return;
             
