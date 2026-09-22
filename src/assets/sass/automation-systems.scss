@@ -375,12 +375,12 @@
                 z-index: -1;
                 right: 6px;
                 bottom: 2px;
-                width: 46%;
-                height: min(10%, 3.75rem);
-                transform: rotate(3.5deg) skewX(10deg);
+                width: 56%;
+                height: min(12%, 4.5rem);
+                transform: rotate(4.5deg) skewX(12deg);
                 transform-origin: 100% 100%;
                 border-radius: 0 0 30% 0;
-                box-shadow: 6px 10px 10px rgba(27, 42, 58, 0.34);
+                box-shadow: 8px 13px 12px rgba(27, 42, 58, 0.42);
                 pointer-events: none;
             }
 
@@ -503,7 +503,7 @@
                 0 12px 20px -8px rgba(40, 44, 90, 0.22);
 
             &::before {
-                box-shadow: 10px 16px 16px rgba(27, 42, 58, 0.34);
+                box-shadow: 12px 20px 18px rgba(27, 42, 58, 0.42);
             }
 
             img {
