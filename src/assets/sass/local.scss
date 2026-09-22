@@ -934,6 +934,10 @@
         /* prevents padding from affecting height and  */
         box-sizing: border-box;
 
+        /* pyrefly colours, deeper in light mode so they read on the mist */
+        --pyrefly-a: rgba(123, 125, 255, 0.85);
+        --pyrefly-b: rgba(15, 126, 158, 0.75);
+
         .mon-container {
             /* changes to 1440px at desktop */
             max-width: calc(940 / 16 * 1rem);
@@ -988,6 +992,71 @@
                     drop-shadow(0 0 34px rgba(20, 35, 55, 0.30))
                     drop-shadow(0 18px 30px rgba(20, 35, 55, 0.26))
                     drop-shadow(0 5px 10px rgba(20, 35, 55, 0.16));
+            }
+
+            /* Light layers clipped to the spire's own silhouette (--spire-mask
+               is set inline, as the hashed image URL only exists in the
+               template): ::before is the core glow, ::after the rising
+               sweep. Box matches the img - full width, spire aspect ratio.
+               Hidden unless motion is allowed (see the spire block). */
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                aspect-ratio: 297/948;
+                pointer-events: none;
+                display: none;
+                mix-blend-mode: screen;
+                -webkit-mask: var(--spire-mask) center / contain no-repeat;
+                mask: var(--spire-mask) center / contain no-repeat;
+            }
+
+            &::before {
+                background: radial-gradient(
+                    70% 22% at 50% 86%,
+                    rgba(150, 240, 255, 0.85),
+                    transparent 70%
+                );
+            }
+
+            &::after {
+                background: linear-gradient(
+                    to top,
+                    transparent 45%,
+                    rgba(170, 240, 255, 0.45) 50%,
+                    transparent 55%
+                );
+                background-size: 100% 300%;
+            }
+        }
+
+        /* Pyreflies - share the spire's box so they rise from around it */
+        .mon-pyreflies {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            translate: -50% 0;
+            width: calc(86.4 / 16 * 1rem);
+            aspect-ratio: 297/948;
+            pointer-events: none;
+            display: none;
+
+            span {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background: var(--pyrefly-a);
+                box-shadow: 0 0 8px 2px var(--pyrefly-a);
+                opacity: 0;
+
+                &:nth-child(even) {
+                    background: var(--pyrefly-b);
+                    box-shadow: 0 0 8px 2px var(--pyrefly-b);
+                }
             }
         }
 
@@ -1118,6 +1187,24 @@
                     drop-shadow(0 26px 44px rgba(20, 35, 55, 0.26))
                     drop-shadow(0 8px 16px rgba(20, 35, 55, 0.16));
             }
+
+            /* the img is centred at its 474px max-height here, wider than
+               the box, so the light layers centre on it the same way */
+            &::before,
+            &::after {
+                top: 50%;
+                left: 50%;
+                width: auto;
+                height: calc(474 / 16 * 1rem);
+                translate: -50% -50%;
+            }
+        }
+
+        .mon-pyreflies {
+            top: 50%;
+            width: auto;
+            height: calc(474 / 16 * 1rem);
+            translate: -50% -50%;
         }
 
         .mon-card-group {
@@ -1156,10 +1243,114 @@
     }
 }
 
+/* Living spire - skipped entirely for reduced-motion users.
+   The spire hovers, its core glow breathes, and every few seconds a band of
+   light climbs from the core to the tip, all clipped to the crystal so it
+   reads as the structure lighting up rather than a halo. Pyreflies drift
+   up around it. Motion runs on the picture (translate, which composes with
+   the desktop centring transform) and never on the img, whose drop-shadow
+   filter stops painting when the img itself is animated. */
+@media (prefers-reduced-motion: no-preference) {
+    #automation {
+        .mon-image {
+            animation: spire-hover 9s ease-in-out infinite alternate;
+
+            &::before,
+            &::after {
+                display: block;
+            }
+
+            &::before {
+                animation: spire-core 5s ease-in-out infinite alternate;
+            }
+
+            &::after {
+                animation: spire-sweep 8s ease-in-out infinite;
+            }
+        }
+
+        .mon-pyreflies {
+            display: block;
+
+            span {
+                animation: spire-pyrefly var(--dur) ease-in-out var(--delay) infinite;
+
+                /* spawn points hug the spire's flanks and lower half */
+                &:nth-child(1) { left: -20%; top: 62%; --dur: 10s;  --delay: -2s; --rise: -5rem;   --sway: 0.4rem; }
+                &:nth-child(2) { left: 108%; top: 50%; --dur: 12s;  --delay: -7s; --rise: -6rem;   --sway: -0.5rem; }
+                &:nth-child(3) { left: 30%;  top: 78%; --dur: 11s;  --delay: -4s; --rise: -7rem;   --sway: -0.3rem; width: 3px; height: 3px; }
+                &:nth-child(4) { left: 75%;  top: 70%; --dur: 13s;  --delay: -10s; --rise: -6.5rem; --sway: 0.5rem;  width: 3px; height: 3px; }
+                &:nth-child(5) { left: -40%; top: 40%; --dur: 9.5s; --delay: -6s; --rise: -4rem;   --sway: 0.3rem;  width: 3px; height: 3px; }
+            }
+        }
+    }
+
+    @keyframes spire-hover {
+        from {
+            translate: 0 0;
+        }
+        to {
+            translate: 0 calc(-8 / 16 * 1rem);
+        }
+    }
+
+    @keyframes spire-core {
+        from {
+            opacity: 0.2;
+        }
+        to {
+            opacity: 0.85;
+        }
+    }
+
+    /* the band climbs in the first ~45% of the cycle, then rests */
+    @keyframes spire-sweep {
+        0% {
+            background-position: 0 0;
+            opacity: 0;
+        }
+        8% {
+            opacity: 1;
+        }
+        40% {
+            opacity: 1;
+        }
+        48%,
+        100% {
+            background-position: 0 100%;
+            opacity: 0;
+        }
+    }
+
+    @keyframes spire-pyrefly {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 0, 0) scale(0.6);
+        }
+        20% {
+            opacity: 0.9;
+        }
+        50% {
+            transform: translate3d(var(--sway), calc(var(--rise) * 0.5), 0) scale(1);
+        }
+        75% {
+            opacity: 0.6;
+        }
+        100% {
+            opacity: 0;
+            transform: translate3d(calc(var(--sway) * -0.5), var(--rise), 0) scale(0.4);
+        }
+    }
+}
+
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #automation {
+            /* pyreflies glow brighter against the night scene */
+            --pyrefly-a: rgba(185, 168, 255, 0.9);
+            --pyrefly-b: rgba(94, 230, 255, 0.9);
+
             background: var(--dark);
 
             .mon-topper {

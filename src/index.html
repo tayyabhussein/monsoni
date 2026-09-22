@@ -377,8 +377,9 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             </div>
             <!--Placed in a wrapper div so we can position the car absolutely inside the container to be centered in the middle of the list on desktop-->
             <div class="mon-wrapper">
-                <!--Car-->
-                <picture class="mon-image">
+                <!--Spire. The mask property is its silhouette, which keeps the light animation inside the crystal.
+                    The spaces inside url( ) matter: the image plugin's URL match stops at whitespace-->
+                <picture class="mon-image" style="--spire-mask: url( {% getUrl '/assets/images/spire-01.webp' | resize({ width: 150 }) | webp %} )">
                     <!--Mobile Image-->
                     <source media="(max-width: 600px)"
                             srcset="{% getUrl '/assets/images/spire-01-m.webp' | resize({ width: 482 }) | avif %}"
@@ -409,6 +410,10 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                         loading="lazy"
                         decoding="async">
                 </picture>
+                <!-- Pyreflies: decorative motes drifting up around the spire -->
+                <div class="mon-pyreflies" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
                 <ul class="mon-card-group">
                     <li class="mon-item">
                         <picture class="mon-picture">
