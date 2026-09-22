@@ -107,20 +107,37 @@
 
         .mon-picture {
             border-radius: 1.75rem;
-            overflow: hidden;
             display: block;
             margin: auto;
-            /* Lifts the card off the page: a tight contact shadow at the edge,
-               a mid layer for depth and a wide ambient one, in the palette's
-               slate-indigo (same as the home page's split images). A single
-               faint 10% layer only read as haze on the light mist. Scaled up
-               on desktop with the image; dark mode keeps its own look. */
-            box-shadow:
-                0 1px 4px rgba(27, 42, 58, 0.24),
-                0 9px 20px rgba(27, 42, 58, 0.24),
-                0 24px 48px rgba(40, 44, 90, 0.28);
-
             position: relative;
+            /* Lies close like a page on a desk, its bottom-right corner starting to
+               curl up (the ::before), so it reads as something you could lift and
+               turn rather than a floating card. Light mode only; dark mode keeps
+               its look (see the dark block). */
+            box-shadow:
+                0 1px 1px rgba(27, 42, 58, 0.22),
+                0 2px 5px rgba(27, 42, 58, 0.16),
+                0 8px 14px -6px rgba(40, 44, 90, 0.20);
+            /* the curl's shadow sits outside the frame, so the frame doesn't clip;
+               the img carries the rounded corners instead */
+            overflow: visible;
+            isolation: isolate;
+
+            /* the curl: an angled shadow tucked under the bottom-right corner */
+            &::before {
+                content: "";
+                position: absolute;
+                z-index: -1;
+                right: 6px;
+                bottom: 2px;
+                width: 46%;
+                height: min(10%, 3.75rem);
+                transform: rotate(3.5deg) skewX(10deg);
+                transform-origin: 100% 100%;
+                border-radius: 0 0 30% 0;
+                box-shadow: 6px 10px 10px rgba(27, 42, 58, 0.34);
+                pointer-events: none;
+            }
 
             // Mist overlay to make the screenshot feel "in-world"
             &::after {
@@ -147,6 +164,7 @@
             img {
                 position: absolute;
                 inset: 0;
+                border-radius: inherit;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
@@ -235,9 +253,13 @@
             margin: none;
             position: absolute;
             box-shadow:
-                0 2px 6px rgba(27, 42, 58, 0.24),
-                0 16px 32px rgba(27, 42, 58, 0.24),
-                0 40px 80px rgba(40, 44, 90, 0.28);
+                0 1px 1px rgba(27, 42, 58, 0.22),
+                0 3px 7px rgba(27, 42, 58, 0.16),
+                0 12px 20px -8px rgba(40, 44, 90, 0.22);
+
+            &::before {
+                box-shadow: 10px 16px 16px rgba(27, 42, 58, 0.34);
+            }
 
             img {
                 object-fit: cover; 
@@ -255,12 +277,31 @@
         #split-reverse-2 {
             background: var(--dark);
 
-            /* dark mode keeps its look: the original soft shadow, no rim */
+            /* dark mode keeps its look exactly: the original soft shadow and
+               top highlight (it bleeds through the image's edge pixels, so it
+               is part of how the night edge renders), square overlay corners,
+               no light-mode rim */
             .mon-picture {
-                box-shadow: 0 18px 40px rgba(27, 42, 58, 0.10);
+                box-shadow:
+                    0 18px 40px rgba(27, 42, 58, 0.10),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.75);
 
                 &::after {
+                    border-radius: 0;
                     box-shadow: none;
+                }
+
+                /* no curl at night: the frame clips as before, the img is square,
+                   and it isn't composited as its own layer */
+                overflow: hidden;
+                isolation: auto;
+
+                &::before {
+                    display: none;
+                }
+
+                img {
+                    border-radius: 0;
                 }
             }
 
