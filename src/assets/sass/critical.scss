@@ -202,10 +202,12 @@
 
 				/* Two shadows: a wide soft one for depth, and a tighter contact
 				   pool under the platform so the render sits on the section
-				   rather than floating in front of it. */
+				   rather than floating in front of it. The tighter one carries
+				   the platform's pale lower edges, which otherwise melt into the
+				   light mist; kept modest so the city still reads as floating. */
 				filter:
-					drop-shadow(0 34px 64px rgba(20, 35, 55, 0.22))
-					drop-shadow(0 14px 20px rgba(20, 35, 55, 0.16));
+					drop-shadow(0 34px 64px rgba(20, 35, 55, 0.26))
+					drop-shadow(0 14px 20px rgba(20, 35, 55, 0.24));
 				/* shadows differ per theme - fade with the rest of the switch */
 				transition: filter 0.3s ease;
 			}
