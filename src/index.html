@@ -375,11 +375,12 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     Foundations first. Then automations. Here’s what we add when your business is ready.
                 </p>
             </div>
-            <!--Placed in a wrapper div so we can position the car absolutely inside the container to be centered in the middle of the list on desktop-->
-            <div class="mon-wrapper">
-                <!--Spire. The mask property is its silhouette, which keeps the light animation inside the crystal.
-                    The spaces inside url( ) matter: the image plugin's URL match stops at whitespace-->
-                <picture class="mon-image" style="--spire-mask: url( {% getUrl '/assets/images/spire-01.webp' | resize({ width: 150 }) | webp %} )">
+            <!--Placed in a wrapper div so we can position the spire absolutely inside the container to be centered in the middle of the list on desktop.
+                The spire-mask property is a small copy of the spire: the mask that keeps the light inside the crystal, and the image for its reflection.
+                The spaces inside url( ) matter: the image plugin's URL match stops at whitespace-->
+            <div class="mon-wrapper" style="--spire-mask: url( {% getUrl '/assets/images/spire-01.webp' | resize({ width: 150 }) | webp %} )">
+                <!--Spire-->
+                <picture class="mon-image">
                     <!--Mobile Image-->
                     <source media="(max-width: 600px)"
                             srcset="{% getUrl '/assets/images/spire-01-m.webp' | resize({ width: 482 }) | avif %}"
@@ -410,10 +411,8 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                         loading="lazy"
                         decoding="async">
                 </picture>
-                <!-- Pyreflies: decorative motes drifting up around the spire -->
-                <div class="mon-pyreflies" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span><span></span>
-                </div>
+                <!-- Decorative: the spire's reflection in the water below it, and the flash when the light pulse reaches its tip -->
+                <div class="mon-spire-light" aria-hidden="true"></div>
                 <ul class="mon-card-group">
                     <li class="mon-item">
                         <picture class="mon-picture">

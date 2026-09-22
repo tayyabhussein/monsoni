@@ -934,9 +934,27 @@
         /* prevents padding from affecting height and  */
         box-sizing: border-box;
 
-        /* pyrefly colours, deeper in light mode so they read on the mist */
-        --pyrefly-a: rgba(123, 125, 255, 0.85);
-        --pyrefly-b: rgba(15, 126, 158, 0.75);
+        /* tip flash and reflection, deeper in light mode so they read on the mist */
+        --spire-flash: rgba(40, 190, 235, 0.75);
+        /* Day water. Over the pale mist everything under the spire darkens
+           the page, so it read as a shadow: the surface tint gives the
+           reflection water to sit on, the waterline gets a bright specular
+           core, the shadow is kept faint so it does not merge with the
+           reflection, and the reflection keeps its colour rather than being
+           washed white. */
+        --spire-water: rgba(62, 200, 240, 0.16);
+        --spire-waterline: rgba(40, 190, 235, 0.55);
+        --spire-waterline-core: rgba(255, 255, 255, 0.9);
+        --spire-water-shadow: rgba(20, 35, 55, 0.10);
+        --reflection-opacity: 0.55;
+        --reflection-filter: blur(0.8px) brightness(1.3) saturate(1.6);
+        /* multiplied over the reflection: whites become the core's cyan,
+           violets stay violet-blue, darks stay dark */
+        --reflection-tint: rgb(175, 238, 255);
+        /* the gap under the spire is small below desktop - see .mon-image */
+        --reflection-length: calc(80 / 16 * 1rem);
+        /* how far the spire rises; its reflection sinks by the same */
+        --spire-hover: calc(8 / 16 * 1rem);
 
         .mon-container {
             /* changes to 1440px at desktop */
@@ -971,6 +989,62 @@
             /* 48px - 64px */
             gap: clamp(3rem, 6vw, 4rem);
             position: relative;
+            /* own stacking context, so the water layers can sit under the
+               cards and spire (negative z-index) without dropping behind the
+               section background */
+            isolation: isolate;
+
+            /* The spire's rendered size and where its base sits (99.2% down
+               the 297/948 render), which the water layers below hang off.
+               Desktop centres a 474px-tall spire instead. */
+            --spire-w: calc(86.4 / 16 * 1rem);
+            --spire-h: calc(var(--spire-w) * 948 / 297);
+            --spire-base: calc(var(--spire-h) * 0.992);
+            --waterline-h: calc(var(--spire-h) * 0.048);
+
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                pointer-events: none;
+            }
+
+            /* The water, anchored at the base so it stays put while the
+               spire hovers and its reflection sinks. Top layer first: a
+               bright core on the waterline, the waterline's glow, then the
+               surface, a soft pool fading down and out from the base. The
+               surface gives the reflection water to sit on in day mode; at
+               night the dark section already reads as water, so it is off.
+               Drawn above the shadow so the waterline stays crisp, and
+               below the cards, which it can reach on desktop. */
+            &::before {
+                top: calc(var(--spire-base) - var(--waterline-h) / 2);
+                width: calc(var(--spire-w) * 2.2);
+                height: calc(var(--reflection-length) + var(--waterline-h));
+                translate: -50% 0;
+                z-index: -1;
+                background:
+                    radial-gradient(closest-side, var(--spire-waterline-core), transparent)
+                        50% calc(var(--waterline-h) / 3) / 40% calc(var(--waterline-h) / 3) no-repeat,
+                    radial-gradient(closest-side, var(--spire-waterline), transparent)
+                        50% 0 / 62% var(--waterline-h) no-repeat,
+                    radial-gradient(50% 100% at 50% 0, var(--spire-water), transparent);
+            }
+
+            /* The shadow on the water. It was an offset drop-shadow on the
+               img, which carried it up with the spire; a hovering spire's
+               shadow stays on the water, fading and tightening as it lifts
+               (see spire-water-shadow). Centred on the base, a little wider
+               than the spire. */
+            &::after {
+                top: var(--spire-base);
+                width: calc(var(--spire-w) * 1.5);
+                height: calc(var(--spire-h) * 0.1);
+                translate: -50% -50%;
+                z-index: -2;
+                background: radial-gradient(closest-side, var(--spire-water-shadow), transparent);
+            }
         }
 
         .mon-image {
@@ -979,6 +1053,11 @@
             height: auto;
             display: block;
             position: relative;
+            /* room for the reflection (--reflection-length) before the first
+               card; the wrapper gap alone is only ~52px here */
+            margin-bottom: calc(40 / 16 * 1rem);
+            /* above the waterline and water shadow */
+            z-index: 1;
 
             img {
                 width: 100%;
@@ -986,17 +1065,15 @@
                 /* drop-shadow is generated from the image's alpha channel, so it
                    takes the spire's own silhouette. A radial gradient behind the
                    render could only ever be a blob; this reads as the structure
-                   itself casting. The zero-offset layer is the emanation, the
-                   two offset layers give it weight and direction. */
-                filter:
-                    drop-shadow(0 0 34px rgba(20, 35, 55, 0.30))
-                    drop-shadow(0 18px 30px rgba(20, 35, 55, 0.26))
-                    drop-shadow(0 5px 10px rgba(20, 35, 55, 0.16));
+                   itself casting. Only the zero-offset emanation lives here, as
+                   it travels with the spire; the weight underneath is the shadow
+                   on the water (.mon-wrapper::after), which stays put. */
+                filter: drop-shadow(0 0 34px rgba(20, 35, 55, 0.30));
             }
 
             /* Light layers clipped to the spire's own silhouette (--spire-mask
-               is set inline, as the hashed image URL only exists in the
-               template): ::before is the core glow, ::after the rising
+               is set inline on .mon-wrapper, as the hashed image URL only
+               exists in the template): ::before is the core glow, ::after the rising
                sweep. Box matches the img - full width, spire aspect ratio.
                Hidden unless motion is allowed (see the spire block). */
             &::before,
@@ -1033,8 +1110,12 @@
             }
         }
 
-        /* Pyreflies - share the spire's box so they rise from around it */
-        .mon-pyreflies {
+        /* Shares the spire's box so its tip and base can be targeted:
+           ::before is its reflection in the water, ::after the flash at the
+           tip (dead centre, ~0.7% down the render) when the light pulse
+           arrives. The reflection is part of the look, so it shows for
+           reduced-motion users too, just without the ripple. */
+        .mon-spire-light {
             position: absolute;
             top: 0;
             left: 50%;
@@ -1042,21 +1123,64 @@
             width: calc(86.4 / 16 * 1rem);
             aspect-ratio: 297/948;
             pointer-events: none;
-            display: none;
+            z-index: 1;
 
-            span {
+            &::before,
+            &::after {
+                content: "";
                 position: absolute;
-                width: 4px;
-                height: 4px;
-                border-radius: 50%;
-                background: var(--pyrefly-a);
-                box-shadow: 0 0 8px 2px var(--pyrefly-a);
-                opacity: 0;
+            }
 
-                &:nth-child(even) {
-                    background: var(--pyrefly-b);
-                    box-shadow: 0 0 8px 2px var(--pyrefly-b);
-                }
+            /* The box is drawn as a copy of the spire whose bottom edge sits
+               on the base (99.2% down the render), then flipped about that
+               edge so the copy hangs beneath it. It is twice the spire's
+               width so the sway never clips the copy's edges. The
+               mask is in pre-flip terms: solid at the base, fading out
+               --reflection-length up, times soft horizontal ripple bands,
+               times the spire's own silhouette. The silhouette layer lets a
+               cyan tint be multiplied over the copy without spilling into a
+               rectangle: the render's core is near-white, which faded onto
+               the night navy went flat grey and read as a muddy tan; tinted,
+               it reflects as the core's own cyan light. */
+            &::before {
+                bottom: 0.8%;
+                left: -50%;
+                width: 200%;
+                height: 100%;
+                transform-origin: 50% 100%;
+                scale: 1 -1;
+                background:
+                    linear-gradient(var(--reflection-tint), var(--reflection-tint)),
+                    var(--spire-mask) center / 50% 100% no-repeat;
+                background-blend-mode: multiply;
+                opacity: var(--reflection-opacity);
+                /* water softens what it reflects, and blurs the bands into swell */
+                filter: var(--reflection-filter);
+                -webkit-mask:
+                    linear-gradient(to top, #000, transparent var(--reflection-length)),
+                    repeating-linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.7) 4px, #000 8px),
+                    var(--spire-mask) center / 50% 100% no-repeat;
+                -webkit-mask-composite: source-in;
+                mask:
+                    linear-gradient(to top, #000, transparent var(--reflection-length)),
+                    repeating-linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.7) 4px, #000 8px),
+                    var(--spire-mask) center / 50% 100% no-repeat;
+                mask-composite: intersect;
+            }
+
+            /* four-point star: a soft core plus two thin crossed rays */
+            &::after {
+                top: 0.7%;
+                left: 50%;
+                width: calc(30 / 16 * 1rem);
+                height: calc(30 / 16 * 1rem);
+                translate: -50% -50%;
+                background:
+                    radial-gradient(circle, #fff 0 7%, var(--spire-flash) 16%, transparent 42%),
+                    linear-gradient(to right, transparent, var(--spire-flash) 50%, transparent) center / 100% 1.5px no-repeat,
+                    linear-gradient(to bottom, transparent, var(--spire-flash) 50%, transparent) center / 1.5px 100% no-repeat;
+                opacity: 0;
+                scale: 0;
             }
         }
 
@@ -1161,11 +1285,25 @@
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
     #automation {
+        /* ~138px clear under the spire here before the button */
+        --reflection-length: calc(120 / 16 * 1rem);
+
         .mon-container {
             max-width: calc(1440 / 16 * 1rem);
         }
+
+        /* the spire is centred here at 474px tall, so its base sits
+           49.2% of that below the wrapper's middle */
+        .mon-wrapper {
+            --spire-h: calc(474 / 16 * 1rem);
+            --spire-w: calc(var(--spire-h) * 297 / 948);
+            --spire-base: calc(50% + var(--spire-h) * 0.492);
+        }
+
         .mon-image {
             width: 30vw;
+            /* absolutely placed here, so the reflection needs no extra room */
+            margin-bottom: 0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -1182,10 +1320,7 @@
             /* the render is ~149px wide here against ~86px on a phone, so the
                emanation scales with it */
             img {
-                filter:
-                    drop-shadow(0 0 54px rgba(20, 35, 55, 0.30))
-                    drop-shadow(0 26px 44px rgba(20, 35, 55, 0.26))
-                    drop-shadow(0 8px 16px rgba(20, 35, 55, 0.16));
+                filter: drop-shadow(0 0 54px rgba(20, 35, 55, 0.30));
             }
 
             /* the img is centred at its 474px max-height here, wider than
@@ -1200,11 +1335,17 @@
             }
         }
 
-        .mon-pyreflies {
+        .mon-spire-light {
             top: 50%;
             width: auto;
             height: calc(474 / 16 * 1rem);
             translate: -50% -50%;
+
+            /* the spire is ~1.7x larger here, so the flash scales with it */
+            &::after {
+                width: calc(42 / 16 * 1rem);
+                height: calc(42 / 16 * 1rem);
+            }
         }
 
         .mon-card-group {
@@ -1244,16 +1385,28 @@
 }
 
 /* Living spire - skipped entirely for reduced-motion users.
-   The spire hovers, its core glow breathes, and every few seconds a band of
-   light climbs from the core to the tip, all clipped to the crystal so it
-   reads as the structure lighting up rather than a halo. Pyreflies drift
-   up around it. Motion runs on the picture (translate, which composes with
-   the desktop centring transform) and never on the img, whose drop-shadow
-   filter stops painting when the img itself is animated. */
+   The core glow breathes, and every few seconds a band of light climbs from
+   the core to the tip, all clipped to the crystal so it reads as the
+   structure lighting up rather than a halo. As the light reaches the tip it
+   releases in a brief star-flash. The spire hovers above the water and its
+   reflection sinks by the same amount, as a mirror image would, while the
+   waterline and the shadow on the water stay put, the shadow fading as the
+   spire lifts. The reflection also ripples: its bands drift away
+   from the base and it sways gently about the waterline, as dream Zanarkand
+   stands in water. All the hover animations share one 9s clock so the
+   spire, its tip flash and its reflection stay locked together. */
 @media (prefers-reduced-motion: no-preference) {
     #automation {
         .mon-image {
             animation: spire-hover 9s ease-in-out infinite alternate;
+        }
+
+        /* on the hover's clock: the shadow fades and tightens as it lifts */
+        .mon-wrapper::after {
+            animation: spire-water-shadow 9s ease-in-out infinite alternate;
+        }
+
+        .mon-image {
 
             &::before,
             &::after {
@@ -1269,18 +1422,21 @@
             }
         }
 
-        .mon-pyreflies {
-            display: block;
+        .mon-spire-light {
+            /* ripple bands drift on one clock, the sway on a slower one */
+            &::before {
+                animation:
+                    spire-ripple 3s linear infinite,
+                    spire-sway 6s ease-in-out infinite alternate,
+                    spire-reflection-sink 9s ease-in-out infinite alternate;
+            }
 
-            span {
-                animation: spire-pyrefly var(--dur) ease-in-out var(--delay) infinite;
-
-                /* spawn points hug the spire's flanks and lower half */
-                &:nth-child(1) { left: -20%; top: 62%; --dur: 10s;  --delay: -2s; --rise: -5rem;   --sway: 0.4rem; }
-                &:nth-child(2) { left: 108%; top: 50%; --dur: 12s;  --delay: -7s; --rise: -6rem;   --sway: -0.5rem; }
-                &:nth-child(3) { left: 30%;  top: 78%; --dur: 11s;  --delay: -4s; --rise: -7rem;   --sway: -0.3rem; width: 3px; height: 3px; }
-                &:nth-child(4) { left: 75%;  top: 70%; --dur: 13s;  --delay: -10s; --rise: -6.5rem; --sway: 0.5rem;  width: 3px; height: 3px; }
-                &:nth-child(5) { left: -40%; top: 40%; --dur: 9.5s; --delay: -6s; --rise: -4rem;   --sway: 0.3rem;  width: 3px; height: 3px; }
+            /* same 8s clock as the sweep, so the flash lands as it arrives,
+               and it rides the hover so it stays on the tip */
+            &::after {
+                animation:
+                    spire-flash 8s ease-in-out infinite,
+                    spire-flash-hover 9s ease-in-out infinite alternate;
             }
         }
     }
@@ -1290,7 +1446,79 @@
             translate: 0 0;
         }
         to {
-            translate: 0 calc(-8 / 16 * 1rem);
+            translate: 0 calc(var(--spire-hover) * -1);
+        }
+    }
+
+    @keyframes spire-water-shadow {
+        from {
+            opacity: 1;
+            scale: 1;
+        }
+        to {
+            opacity: 0.55;
+            scale: 0.82;
+        }
+    }
+
+    /* translate sits outside the flip, so positive is down on screen */
+    @keyframes spire-reflection-sink {
+        from {
+            translate: 0 0;
+        }
+        to {
+            translate: 0 var(--spire-hover);
+        }
+    }
+
+    @keyframes spire-flash-hover {
+        from {
+            translate: -50% -50%;
+        }
+        to {
+            translate: -50% calc(-50% - var(--spire-hover));
+        }
+    }
+
+    /* one 8px band period, so the loop is seamless; negative is away from
+       the base once the reflection is flipped */
+    @keyframes spire-ripple {
+        from {
+            -webkit-mask-position: 0 0, 0 0, center;
+            mask-position: 0 0, 0 0, center;
+        }
+        to {
+            -webkit-mask-position: 0 0, 0 -8px, center;
+            mask-position: 0 0, 0 -8px, center;
+        }
+    }
+
+    /* skews about the waterline, so the base stays put */
+    @keyframes spire-sway {
+        from {
+            transform: skewX(-1.5deg);
+        }
+        to {
+            transform: skewX(1.5deg);
+        }
+    }
+
+    @keyframes spire-flash {
+        0%,
+        27% {
+            opacity: 0;
+            scale: 0;
+            rotate: 0deg;
+        }
+        33% {
+            opacity: 1;
+            scale: 1;
+        }
+        45%,
+        100% {
+            opacity: 0;
+            scale: 0.4;
+            rotate: 45deg;
         }
     }
 
@@ -1321,35 +1549,23 @@
             opacity: 0;
         }
     }
-
-    @keyframes spire-pyrefly {
-        0% {
-            opacity: 0;
-            transform: translate3d(0, 0, 0) scale(0.6);
-        }
-        20% {
-            opacity: 0.9;
-        }
-        50% {
-            transform: translate3d(var(--sway), calc(var(--rise) * 0.5), 0) scale(1);
-        }
-        75% {
-            opacity: 0.6;
-        }
-        100% {
-            opacity: 0;
-            transform: translate3d(calc(var(--sway) * -0.5), var(--rise), 0) scale(0.4);
-        }
-    }
 }
 
 /* Dark Mode */
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #automation {
-            /* pyreflies glow brighter against the night scene */
-            --pyrefly-a: rgba(185, 168, 255, 0.9);
-            --pyrefly-b: rgba(94, 230, 255, 0.9);
+            /* paler, brighter light against the night scene */
+            --spire-flash: rgba(170, 240, 255, 0.8);
+            /* the dark section already reads as night water, so no surface tint */
+            --spire-water: transparent;
+            --spire-waterline: rgba(94, 230, 255, 0.3);
+            --spire-waterline-core: transparent;
+            --spire-water-shadow: rgba(0, 0, 0, 0.6);
+            --reflection-opacity: 0.5;
+            /* lifted so the glowing core reads in the water, not just the dark
+               base; saturate keeps the violet from going muddy under the lift */
+            --reflection-filter: blur(0.8px) brightness(1.4) saturate(1.8);
 
             background: var(--dark);
 
@@ -1358,13 +1574,12 @@
             }
 
             /* Dark mode emanates the crystal's own colour off its silhouette
-               rather than ringing it with a halo: tight enough to hug the form,
-               with black underneath for weight. */
+               rather than ringing it with a halo: tight enough to hug the form.
+               The black weight underneath is the shadow on the water. */
             .mon-image img {
                 filter:
                     drop-shadow(0 0 22px rgba(94, 230, 255, 0.30))
-                    drop-shadow(0 0 44px rgba(123, 125, 255, 0.16))
-                    drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+                    drop-shadow(0 0 44px rgba(123, 125, 255, 0.16));
             }
 
             .mon-picture {
