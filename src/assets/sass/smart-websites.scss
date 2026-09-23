@@ -348,12 +348,28 @@
 @media only screen and (min-width: 0rem) {
     body.dark-mode {
         #services {
-            /* dark mode keeps its look: no shadow, no rim */
+            /* Dark mode: the same lifted page, lit rather than shadowed. A dark
+               shadow barely shows on near-black, so the curl under the bottom-right
+               corner glows softly cyan, as if raised off a lit surface, over a dark
+               contact edge. */
             .mon-picture {
-                box-shadow: none;
-                isolation: auto;
+                box-shadow:
+                    0 1px 1px rgba(0, 0, 0, 0.5),
+                    0 3px 7px rgba(0, 0, 0, 0.45),
+                    0 12px 20px -8px rgba(0, 0, 0, 0.55);
 
-                &::before,
+                &::before {
+                    box-shadow:
+                        8px 13px 18px rgba(94, 230, 255, 0.20),
+                        4px 7px 7px rgba(0, 0, 0, 0.6);
+
+                    @media only screen and (min-width: 64rem) {
+                        box-shadow:
+                            12px 20px 26px rgba(94, 230, 255, 0.20),
+                            6px 10px 10px rgba(0, 0, 0, 0.6);
+                    }
+                }
+
                 &::after {
                     display: none;
                 }
@@ -693,31 +709,30 @@
         #split-reverse-2 {
             background: var(--dark);
 
-            /* dark mode keeps its look exactly: the original soft shadow and
-               top highlight (it bleeds through the image's edge pixels, so it
-               is part of how the night edge renders), square overlay corners,
-               no light-mode rim */
+            /* Dark mode: the same lifted page, lit rather than shadowed. A dark
+               shadow barely shows on near-black, so the curl under the bottom-right
+               corner glows softly cyan, as if raised off a lit surface, over a dark
+               contact edge. */
             .mon-picture {
                 box-shadow:
-                    0 18px 40px rgba(27, 42, 58, 0.10),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.75);
-
-                &::after {
-                    border-radius: 0;
-                    box-shadow: none;
-                }
-
-                /* no curl at night: the frame clips as before, the img is square,
-                   and it isn't composited as its own layer */
-                overflow: hidden;
-                isolation: auto;
+                    0 1px 1px rgba(0, 0, 0, 0.5),
+                    0 3px 7px rgba(0, 0, 0, 0.45),
+                    0 12px 20px -8px rgba(0, 0, 0, 0.55);
 
                 &::before {
-                    display: none;
+                    box-shadow:
+                        8px 13px 18px rgba(94, 230, 255, 0.20),
+                        4px 7px 7px rgba(0, 0, 0, 0.6);
+
+                    @media only screen and (min-width: 64rem) {
+                        box-shadow:
+                            12px 20px 26px rgba(94, 230, 255, 0.20),
+                            6px 10px 10px rgba(0, 0, 0, 0.6);
+                    }
                 }
 
-                img {
-                    border-radius: 0;
+                &::after {
+                    box-shadow: none;
                 }
             }
 

@@ -524,26 +524,31 @@
         #split-reverse {
             background: var(--dark);
 
+            /* Dark mode: the same lifted page, lit rather than shadowed. A dark
+               shadow barely shows on near-black, so the curl under the bottom-right
+               corner glows softly cyan, as if raised off a lit surface, over a dark
+               contact edge. The cyan rim stays the edge here. */
             .mon-picture {
                 background: #0C1322;
-                /* no curl at night: the frame clips as before, the img is square,
-                   and it isn't composited as its own layer */
-                overflow: hidden;
-                isolation: auto;
-
-                &::before {
-                    display: none;
-                }
-
-                img {
-                    border-radius: 0;
-                }
-
                 border: 1px solid rgba(94, 230, 255, 0.18);
                 box-shadow:
-                    0 18px 50px rgba(0, 0, 0, 0.55),
-                    inset 0 1px 0 rgba(94, 230, 255, 0.10);
+                    0 1px 1px rgba(0, 0, 0, 0.5),
+                    0 3px 7px rgba(0, 0, 0, 0.45),
+                    0 12px 20px -8px rgba(0, 0, 0, 0.55);
 
+                &::before {
+                    box-shadow:
+                        8px 13px 18px rgba(94, 230, 255, 0.20),
+                        4px 7px 7px rgba(0, 0, 0, 0.6);
+
+                    @media only screen and (min-width: 64rem) {
+                        box-shadow:
+                            12px 20px 26px rgba(94, 230, 255, 0.20),
+                            6px 10px 10px rgba(0, 0, 0, 0.6);
+                    }
+                }
+
+                /* inside the 1px rim, so one pixel tighter than the frame */
                 &::after {
                     content: "";
                     position: absolute;
@@ -554,14 +559,12 @@
                     rgba(139, 141, 255, 0.04)
                     );
                     pointer-events: none;
-                    /* the light-mode white rim; the cyan border is the edge here.
-                       Square corners, as before the light-mode rim rounded them,
-                       so the night edge pixels render exactly as they did */
-                    border-radius: 0;
+                    border-radius: calc(1.75rem - 1px);
                     box-shadow: none;
                 }
 
                 img {
+                    border-radius: calc(1.75rem - 1px);
                     filter: saturate(0.9) contrast(1.02) brightness(0.92);
                     background: #0C1322;
                 }
