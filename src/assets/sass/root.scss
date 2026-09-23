@@ -634,10 +634,11 @@
 
 /* Mobile - 1023.5px */
 @media only screen and (max-width: 1023.5px) {
-	body {
-		&.mon-open {
-			overflow: hidden;
-		}
+	/* The page scrolls on <html> (html and body both clip overflow-x), so the
+	   lock needs <html> too; nav.js sets .mon-open on both while the menu is open */
+	html.mon-open,
+	body.mon-open {
+		overflow: hidden;
 	}
 
 	#mon-navigation {
@@ -655,7 +656,9 @@
 			/* black blurred overlay */
 			content: "";
 			width: 0%;
+			/* the visible screen, not the taller 100vh phones report */
 			height: 100vh;
+			height: 100dvh;
 			background: rgba(0, 0, 0, 0.6);
 			opacity: 0;
 			display: block;
@@ -793,7 +796,9 @@
 		}
 
 		.mon-ul-wrapper {
+			/* the visible screen, not the taller 100vh phones report */
 			height: 100vh;
+			height: 100dvh;
 			background: var(--zan-hero-mist);
 			box-shadow: inset rgba(0, 0, 0, 0.2) 0px 8px 24px;
 			opacity: 0;

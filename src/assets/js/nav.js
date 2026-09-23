@@ -34,13 +34,10 @@
 	// Utilities
 	const isMobile = () => window.matchMedia(`(max-width: ${CONFIG.BREAKPOINTS.MOBILE}px)`).matches;
 
-	const toggleAttribute = (element, attribute, value1 = "true", value2 = "false") => {
-		if (!element) return;
-		const current = element.getAttribute(attribute);
-		element.setAttribute(attribute, current === value1 ? value2 : value1);
-	};
-
-	const toggleInert = (element) => element && (element.inert = !element.inert);
+	// State is always *set*, never flipped. The old toggle helpers flipped inert and
+	// aria-expanded, so a single out-of-step call (e.g. the resize handler below
+	// re-disabling an open menu) left the menu permanently inverted: open but
+	// disabled, so taps fell through it and closed it instead of following links.
 
 	// Dropdown Management
 	const dropdownManager = {
@@ -64,12 +61,13 @@
 		},
 
 		toggle(element) {
-			element.classList.toggle(CONFIG.CLASSES.active);
+			const open = !element.classList.contains(CONFIG.CLASSES.active);
+			element.classList.toggle(CONFIG.CLASSES.active, open);
 			const button = element.querySelector(CONFIG.SELECTORS.dropdownToggle);
 			const menu = element.querySelector(CONFIG.SELECTORS.dropdownMenu);
 
-			button && toggleAttribute(button, "aria-expanded");
-			menu && toggleInert(menu);
+			button && button.setAttribute("aria-expanded", String(open));
+			if (menu) menu.inert = !open;
 		},
 
 		closeAll() {
@@ -87,22 +85,40 @@
 
 	// Menu Management
 	const menuManager = {
-		toggle() {
+		isOpen() {
+			return !!elements.navigation && elements.navigation.classList.contains(CONFIG.CLASSES.active);
+		},
+
+		set(open) {
 			if (!elements.hamburger || !elements.navigation) return;
 
-			const isClosing = elements.navigation.classList.contains(CONFIG.CLASSES.active);
+			[elements.hamburger, elements.navigation].forEach((el) => el.classList.toggle(CONFIG.CLASSES.active, open));
+			elements.body.classList.toggle(CONFIG.CLASSES.menuOpen, open);
+			// the page scrolls on <html> (html and body both clip overflow-x), so the
+			// lock goes there; locking <body> alone let the page scroll behind the menu
+			document.documentElement.classList.toggle(CONFIG.CLASSES.menuOpen, open);
+			elements.hamburger.setAttribute("aria-expanded", String(open));
 
-			[elements.hamburger, elements.navigation].forEach((el) => el.classList.toggle(CONFIG.CLASSES.active));
-			elements.body.classList.toggle(CONFIG.CLASSES.menuOpen);
-			toggleAttribute(elements.hamburger, "aria-expanded");
-
-			// Only manage inert state on mobile devices
-			if (elements.menuWrapper && isMobile()) {
-				toggleInert(elements.menuWrapper);
+			// On mobile the menu panel is disabled exactly when it's closed; on desktop
+			// the links are always visible, so it's never disabled
+			if (elements.menuWrapper) {
+				elements.menuWrapper.inert = isMobile() && !open;
 			}
 
 			// When closing the mobile menu, also close any open dropdowns
-			isClosing && dropdownManager.closeAll();
+			if (!open) dropdownManager.closeAll();
+		},
+
+		open() {
+			menuManager.set(true);
+		},
+
+		close() {
+			menuManager.set(false);
+		},
+
+		toggle() {
+			menuManager.set(!menuManager.isOpen());
 		},
 	};
 
@@ -116,8 +132,8 @@
 			if (dropdownsClosed) return;
 
 			// Then close hamburger menu if open
-			if (elements.hamburger && elements.hamburger.classList.contains(CONFIG.CLASSES.active)) {
-				menuManager.toggle();
+			if (menuManager.isOpen()) {
+				menuManager.close();
 				elements.hamburger.focus();
 			}
 		},
@@ -163,10 +179,26 @@
 		},
 
 		handleMobileFocus(event) {
-			if (!isMobile() || !elements.navigation.classList.contains(CONFIG.CLASSES.active)) return;
+			if (!isMobile() || !menuManager.isOpen()) return;
 			if (elements.menuWrapper.contains(event.target) || elements.hamburger.contains(event.target)) return;
+			// switching theme keeps the menu open, so the switch can be seen with it up
+			if (elements.darkModeToggle && elements.darkModeToggle.contains(event.target)) return;
 
-			menuManager.toggle();
+			menuManager.close();
+		},
+
+		// Any tap that isn't on a menu link, a dropdown button, the menu button or the
+		// theme button closes the mobile menu: empty space in the panel, the dimmed
+		// overlay and the header bar alike. (Previously only a tap landing exactly on
+		// the header element closed it, and the panel covers nearly all of that.)
+		handleOutsideTap(event) {
+			if (!isMobile() || !menuManager.isOpen()) return;
+
+			const keep = event.target.closest(`${CONFIG.SELECTORS.menuWrapper} a, ${CONFIG.SELECTORS.menuWrapper} button`);
+			if (keep || elements.hamburger.contains(event.target)) return;
+			if (elements.darkModeToggle && elements.darkModeToggle.contains(event.target)) return;
+
+			menuManager.close();
 		},
 
 		handleDropdownHover(event) {
@@ -227,15 +259,16 @@
 		inertState() {
 			if (!elements.menuWrapper) return;
 
-			// On mobile, menu starts closed, so set inert=true
-			// On desktop, menu is always visible, so set inert=false
-			elements.menuWrapper.inert = isMobile();
+			// Disabled exactly when hidden: on mobile, when the menu is closed; on
+			// desktop the links are always visible. This runs on every resize, and
+			// phones resize whenever the address bar slides in or out, so it must
+			// never disable a menu (or dropdown) that is open on screen.
+			elements.menuWrapper.inert = isMobile() && !menuManager.isOpen();
 
-			// Initialize dropdown menus - they start closed, so inert=true on all devices
 			if (elements.navigation) {
-				const dropdownMenus = elements.navigation.querySelectorAll(CONFIG.SELECTORS.dropdownMenu);
-				dropdownMenus.forEach((dropdown) => {
-					dropdown.inert = true;
+				elements.navigation.querySelectorAll(CONFIG.SELECTORS.dropdown).forEach((dropdown) => {
+					const menu = dropdown.querySelector(CONFIG.SELECTORS.dropdownMenu);
+					if (menu) menu.inert = !dropdown.classList.contains(CONFIG.CLASSES.active);
 				});
 			}
 		},
@@ -244,12 +277,8 @@
 			if (!elements.hamburger || !elements.navigation) return;
 
 			// Hamburger menu
-			elements.hamburger.addEventListener("click", menuManager.toggle);
-			elements.navigation.addEventListener("click", (e) => {
-				if (e.target === elements.navigation && elements.navigation.classList.contains(CONFIG.CLASSES.active)) {
-					menuManager.toggle();
-				}
-			});
+			elements.hamburger.addEventListener("click", () => menuManager.toggle());
+			document.addEventListener("click", eventManager.handleOutsideTap);
 
 			// Dropdown delegation
 			elements.navigation.addEventListener("click", eventManager.handleDropdownClick);
@@ -266,10 +295,10 @@
 
 			// Resize handling
 			window.addEventListener("resize", () => {
-				this.inertState();
-				if (!isMobile() && elements.navigation.classList.contains(CONFIG.CLASSES.active)) {
-					menuManager.toggle();
+				if (!isMobile() && menuManager.isOpen()) {
+					menuManager.close();
 				}
+				this.inertState();
 			});
 		},
 	};
