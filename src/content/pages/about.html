@@ -9,10 +9,9 @@ tags: "sitemap"
 
 {% block head %}
 
-    {# Above-the-fold/LCP: bridge2 (not transparent) #}
-    <link rel="preload" as="image"
-          href="/assets/images/bridge2.webp"
-          fetchpriority="high">
+    {# LCP/Hero: bridge2. No preload - the hero <img> is eager + fetchpriority="high" in the HTML, so the
+       browser finds it straight away; a preload that doesn't mirror the <picture> sources makes phones
+       download the desktop file as well. #}
 
     <link rel="stylesheet" href="/assets/css/about.css">
 

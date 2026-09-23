@@ -9,39 +9,9 @@ tags: "sitemap"
 
 {% block head %}
 
-    {# Above-the-fold/LCP: website1, website2, website3 (all 3). They are transparent, so we must keep them as PNG. #}
-    {# These sources carry transparency, so they are served as PNG via the | png filter rather than AVIF/WEBP. #}
-
-    <link rel="preload" as="image"
-        href="{% getUrl "/assets/images/website1.webp" | resize({ width: 1044 }) | png %}"
-        imagesrcset="
-            {% getUrl "/assets/images/website1.webp" | resize({ width: 482 }) | png %} 482w,
-            {% getUrl "/assets/images/website1.webp" | resize({ width: 802 }) | png %} 802w,
-            {% getUrl "/assets/images/website1.webp" | resize({ width: 1044 }) | png %} 1044w
-        "
-        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
-        fetchpriority="high">
-
-    <link rel="preload" as="image"
-        href="{% getUrl "/assets/images/website2.webp" | resize({ width: 1044 }) | png %}"
-        imagesrcset="
-            {% getUrl "/assets/images/website2.webp" | resize({ width: 482 }) | png %} 482w,
-            {% getUrl "/assets/images/website2.webp" | resize({ width: 802 }) | png %} 802w,
-            {% getUrl "/assets/images/website2.webp" | resize({ width: 1044 }) | png %} 1044w
-        "
-        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
-        fetchpriority="high">
-
-    <link rel="preload" as="image"
-        href="{% getUrl "/assets/images/website3.webp" | resize({ width: 1044 }) | png %}"
-        imagesrcset="
-            {% getUrl "/assets/images/website3.webp" | resize({ width: 482 }) | png %} 482w,
-            {% getUrl "/assets/images/website3.webp" | resize({ width: 802 }) | png %} 802w,
-            {% getUrl "/assets/images/website3.webp" | resize({ width: 1044 }) | png %} 1044w
-        "
-        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
-        fetchpriority="high">
-
+    {# LCP/Hero: website1-3 (PNG for transparency). No preload - the hero <img> is eager + fetchpriority="high" in the HTML, so the
+       browser finds it straight away; a preload that doesn't mirror the <picture> sources makes phones
+       download the desktop file as well. #}
     <link rel="stylesheet" href="/assets/css/websites.css">
 
 {% endblock %}

@@ -8,7 +8,7 @@
             <a class="logo" href="/">
                 <!-- Footer logo is NOT above the fold and is transparent (PNG) -->
                 <img
-                    src="/assets/images/logo-black.png"
+                    src="{% getUrl '/assets/images/logo-black.png' | resize({ width: 560 }) | png %}"
                     alt="Monsoni logo"
                     width="278"
                     height="60"

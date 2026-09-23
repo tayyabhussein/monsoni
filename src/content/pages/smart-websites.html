@@ -9,20 +9,9 @@ tags: "sitemap"
 
 {% block head %}
 
-    <!-- Hero Preload (spire-02, AVIF) -->
-    <link
-        rel="preload"
-        as="image"
-        media="(max-width: 600px)"
-        href="{% getUrl '/assets/images/spire-02.webp' | resize({ width: 482 }) | avif %}"
-        type="image/avif" />
-
-    <link
-        rel="preload"
-        as="image"
-        media="(min-width: 601px)"
-        href="{% getUrl '/assets/images/spire-02.webp' | resize({ width: 1044 }) | avif %}"
-        type="image/avif" />
+    {# LCP/Hero: spire-02. No preload - the hero <img> is eager + fetchpriority="high" in the HTML, so the
+       browser finds it straight away; a preload that doesn't mirror the <picture> sources makes phones
+       download the desktop file as well. #}
 
     <link rel="stylesheet" href="/assets/css/smart-websites.css">
 

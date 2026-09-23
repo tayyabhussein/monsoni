@@ -9,18 +9,9 @@ tags: "sitemap"
 
 {% block head %}
 
-    {# LCP/Hero: pyrefly-forest (above the fold) — preload ONE likely candidate (desktop) + include srcset/sizes for responsiveness #}
-    <link rel="preload" as="image"
-        href="{% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | avif %}"
-        imagesrcset="
-            {% getUrl "/assets/images/pyrefly-forest-m.webp" | resize({ width: 482, height: 536 }) | avif %} 482w,
-            {% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 802, height: 892 }) | avif %} 802w,
-            {% getUrl "/assets/images/pyrefly-forest.webp" | resize({ width: 1044, height: 1162 }) | avif %} 1044w
-        "
-        imagesizes="(max-width: 600px) 482px, (max-width: 1024px) 802px, 1044px"
-        fetchpriority="high">
-
-    {# Remove unrelated construction.jpg preloads on this page #}
+    {# LCP/Hero: pyrefly-forest. No preload - the hero <img> is eager + fetchpriority="high" in the HTML, so the
+       browser finds it straight away; a preload that doesn't mirror the <picture> sources makes phones
+       download the desktop file as well. #}
     <link rel="stylesheet" href="/assets/css/local-search.css">
 
 {% endblock %}
