@@ -150,6 +150,26 @@
 		transition: filter 0.3s ease;
 	}
 
+	/* Theme switch: one crossfade of the whole page.
+	   Gradients can't interpolate, so the per-element fades above left most
+	   sections snapping while a few (e.g. "AI as a tool.", which has no
+	   background of its own) faded. dark.js now wraps the switch in a view
+	   transition: the old look is captured, the new theme applies instantly
+	   underneath (per-element transitions paused so they can't double up), and
+	   the two crossfade over the same 0.3s - identical everywhere, in both
+	   directions. Browsers without view transitions keep the fades above. */
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 0.3s;
+		animation-timing-function: ease;
+	}
+
+	html.mon-theme-switching *,
+	html.mon-theme-switching *::before,
+	html.mon-theme-switching *::after {
+		transition: none !important;
+	}
+
 	span, button {
 		font-family: inherit;
 	}

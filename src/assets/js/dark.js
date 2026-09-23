@@ -51,6 +51,20 @@ if (darkModeToggle) {
 	// Defensive check: ensure button exists before attaching listener
 	darkModeToggle.addEventListener("click", () => {
 		// On click, toggle the theme based on the current saved value
-		localStorage.getItem("theme") === "light" ? enableDarkMode() : disableDarkMode();
+		const switchTheme = () => (localStorage.getItem("theme") === "light" ? enableDarkMode() : disableDarkMode());
+
+		// Crossfade the whole page in one go (see "Theme switch" in root.scss) so every
+		// section fades the same way. Reduced-motion users, and browsers without view
+		// transitions, get the switch directly.
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		if (!document.startViewTransition || reduceMotion) {
+			switchTheme();
+			return;
+		}
+
+		const root = document.documentElement;
+		root.classList.add("mon-theme-switching");
+		const transition = document.startViewTransition(switchTheme);
+		transition.finished.finally(() => root.classList.remove("mon-theme-switching"));
 	});
 }
