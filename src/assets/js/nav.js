@@ -193,6 +193,35 @@
 		},
 	};
 
+	// In-page links (e.g. "See how it works") glide to their section when clicked.
+	// Smooth scrolling used to be a global `scroll-behavior` in root.scss, which also
+	// animated the browser's own scroll on refresh whenever the address held a
+	// #section. Now only a pointer click glides; refreshes, back/forward, links
+	// arriving from other pages, keyboard activation and the skip link all land
+	// instantly, and reduced-motion users always get the instant jump.
+	const inPageLinks = {
+		reduceMotion: window.matchMedia("(prefers-reduced-motion: reduce)"),
+
+		handleClick(event) {
+			// pointer clicks only (keyboard activation reports detail 0), no modifier keys
+			if (event.defaultPrevented || event.button !== 0 || event.detail === 0) return;
+			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+			const link = event.target.closest('a[href*="#"]');
+			if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+
+			const id = decodeURIComponent(link.hash.slice(1));
+			if (!id || id === "main") return; // the skip link keeps its instant jump
+
+			const target = document.getElementById(id);
+			if (!target || inPageLinks.reduceMotion.matches) return;
+
+			event.preventDefault();
+			if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+			target.scrollIntoView({ behavior: "smooth", block: "start" });
+		},
+	};
+
 	// Initialization & Setup
 	const init = {
 		inertState() {
@@ -248,4 +277,5 @@
 	// Initialize navigation system
 	init.inertState();
 	init.eventListeners();
+	document.addEventListener("click", inPageLinks.handleClick);
 })();

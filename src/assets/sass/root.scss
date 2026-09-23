@@ -190,9 +190,9 @@
 
 /* Components + Utilities */
 @media only screen and (min-width: 0px) {
-	html {
-		scroll-behavior: smooth;
-	}
+	/* No global smooth scrolling: it also animated the browser's own scroll on
+	   refresh whenever the address held a #section. Clicked in-page links
+	   still glide, handled in nav.js. */
 
 	/* Anchor targets stop short of the fixed navigation */
 	section[id],
