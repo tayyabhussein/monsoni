@@ -46,12 +46,19 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <source media="(max-width: 1024px)"
                             srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 800 }) | webp %}"
                             type="image/webp">
-                    <!--Desktop Image-->
+                    <!--Desktop Image: shown at up to 564px, so the browser picks the width for its screen density
+                        (564 at 100% scaling, 720 at 125%, 926 at 150% and up)-->
                     <source media="(min-width: 1024px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | avif %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 564 }) | avif %} 564w,
+                                    {% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 720 }) | avif %} 720w,
+                                    {% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | avif %} 926w"
+                            sizes="min(42vw, 564px)"
                             type="image/avif">
                     <source media="(min-width: 1024px)"
-                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | webp %}"
+                            srcset="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 564 }) | webp %} 564w,
+                                    {% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 720 }) | webp %} 720w,
+                                    {% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | webp %} 926w"
+                            sizes="min(42vw, 564px)"
                             type="image/webp">
                     <img
                         src="{% getUrl '/assets/images/cyber-city-hero.webp' | resize({ width: 926 }) | webp %}"
