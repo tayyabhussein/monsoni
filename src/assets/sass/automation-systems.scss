@@ -723,24 +723,22 @@
 
         .mon-container {
             width: 100%;
-            /* changes to 1104px on tablet */
-            max-width: calc(550 / 16 * 1rem);
+            /* changes to 1280px at desktop */
+            max-width: calc(620 / 16 * 1rem);
             margin: auto;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            /* 48px - 64px */
-            gap: clamp(3rem, 6vw, 4rem);
+            align-items: stretch;
+            /* 40px - 64px */
+            gap: clamp(2.5rem, 6vw, 4rem);
         }
 
         .mon-content {
-            /* set text align to left if content needs to be left aligned */
             text-align: left;
             width: 100%;
-            max-width: calc(434 / 16 * 1rem);
+            max-width: calc(454 / 16 * 1rem);
             display: flex;
             flex-direction: column;
-            /* centers content horizontally, set to flex-start to left align */
             align-items: flex-start;
         }
 
@@ -751,183 +749,134 @@
             }
         }
 
-        .mon-right-section {
+        /* The steps: numbered markers joined by a single path of light (the
+           cyan-to-violet of the site's light streams), each step a frosted card
+           like the site's other cards. Replaces a zig-zag of thin connectors that
+           squeezed the copy into alternating narrow columns. */
+        .mon-steps {
+            /* 44px - 52px */
+            --marker: clamp(2.75rem, 5vw, 3.25rem);
+            /* lines the marker up with the card's title */
+            --marker-top: clamp(0.375rem, 1vw, 0.625rem);
+            /* 16px - 24px */
+            --step-gap: clamp(1rem, 2.5vw, 1.5rem);
             margin: 0;
             padding: 0;
-            max-width: calc(562 / 16 * 1rem);
-        }
-
-        .mon-item {
             list-style: none;
             display: flex;
-            justify-content: flex-start;
-            align-items: center;
+            flex-direction: column;
+            gap: var(--step-gap);
+        }
 
-            &:nth-of-type(1) {
-                .mon-item-text {
-                    &:before {
-                        height: 50%;
-                        top: auto;
-                        bottom: -1px;
-                    }
-                }
-            }
+        .mon-step {
+            display: grid;
+            grid-template-columns: var(--marker) 1fr;
+            /* 14px - 20px */
+            column-gap: clamp(0.875rem, 2.5vw, 1.25rem);
+            align-items: start;
+            position: relative;
 
-            &:nth-of-type(2),
-            &:nth-of-type(4) {
-                justify-content: flex-end;
-                text-align: right;
-                .mon-number {
-                    /* Send number to the right */
-                    order: 2;
-                    margin: 0;
-                    /* 15px - 24px */
-                    margin-left: clamp(0.9375rem, 3vw, 1.5rem);
-                }
-
-                .mon-item-text {
-                    /* reverse padding */
-                    padding-left: 0;
-                    /* 15px - 24px */
-                    padding-right: clamp(0.9375rem, 3vw, 1.5rem);
-
-                    /* reset the border on the :before */
-                    &:before {
-                        border-top: 1px solid var(--primary);
-                        border-left: none;
-                        border-right: 1px solid var(--primary);
-                        left: auto;
-                        right: 0;
-                        bottom: 0;
-                        border-radius: 0 calc(8 / 16 * 1rem) calc(8 / 16 * 1rem)
-                            0;
-                    }
-
-                    &:after {
-                        /* move dot to the right now */
-                        left: auto;
-                        right: calc(-15 / 16 * 1rem);
-                    }
-                }
-            }
-
-            &:nth-of-type(3) {
-                .mon-item-text {
-                    &:before {
-                        height: auto;
-                        border-top: 1px solid var(--primary);
-                        border-radius: calc(8 / 16 * 1rem) 0 0
-                            calc(8 / 16 * 1rem);
-                        top: 1px;
-                        bottom: 0px;
-                    }
-                }
-            }
-
-            &:nth-of-type(4) {
-                .mon-item-text {
-                    &:before {
-                        height: 50%;
-                        border-radius: 0 calc(8 / 16 * 1rem) 0 0;
-                        border-bottom: none;
-                        top: -1px;
-                    }
-                }
+            /* the path, from this marker's centre to the next one's */
+            &:not(:last-child)::before {
+                content: "";
+                position: absolute;
+                top: calc(var(--marker-top) + var(--marker) / 2);
+                left: calc(var(--marker) / 2 - 1px);
+                width: 2px;
+                height: calc(100% + var(--step-gap));
+                border-radius: 2px;
+                background: linear-gradient(to bottom, var(--primary), var(--secondary));
+                box-shadow: 0 0 10px rgba(62, 220, 255, 0.35);
+                opacity: 0.6;
             }
         }
 
-        .mon-number {
-            /* 16px - 20px */
-            font-size: var(--fs-xl);
-            font-weight: 700;
-            /* 15px - 24px */
-            margin-right: clamp(0.9375rem, 3vw, 1.5rem);
-            /* 40px - 52px */
-            width: clamp(2.5rem, 5.1vw, 3.25rem);
-            height: clamp(2.5rem, 5.1vw, 3.25rem);
+        /* the site's glowing icon circle (as in "How it works"), opaque so the
+           path passes behind it */
+        .mon-step-number {
+            width: var(--marker);
+            height: var(--marker);
+            margin-top: var(--marker-top);
             border-radius: 50%;
-            border: 2px solid var(--primary);
+            border: 1px solid var(--primary);
+            background:
+                radial-gradient(circle at 50% 50%, rgba(62, 220, 255, 0.18) 0%, rgba(62, 220, 255, 0.08) 45%, rgba(62, 220, 255, 0) 70%),
+                var(--bg-main);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                0 0 0 4px rgba(62, 220, 255, 0.08),
+                0 8px 20px rgba(27, 42, 58, 0.06);
             color: var(--headerColor);
-            background-color: transparent;
+            font-size: var(--fs-sm);
+            font-weight: 700;
+            letter-spacing: 0.02em;
             display: flex;
             justify-content: center;
             align-items: center;
-            /* prevents flexbox from squishing it */
-            flex: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mon-step-card {
+            border-radius: calc(16 / 16 * 1rem);
+            /* 18px - 24px / 20px - 28px */
+            padding: clamp(1.125rem, 2.4vw, 1.5rem) clamp(1.25rem, 2.6vw, 1.75rem);
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid var(--border);
+            box-shadow:
+                0 1px 2px rgba(27, 42, 58, 0.06),
+                0 10px 28px rgba(27, 42, 58, 0.07);
+            position: relative;
+            overflow: hidden;
+
+            /* the faint crystal sheen the site's cards carry */
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, rgba(62, 220, 255, 0.08), rgba(123, 125, 255, 0.06));
+                pointer-events: none;
+            }
+        }
+
+        .mon-step-title {
+            font-size: var(--fs-md);
+            line-height: 1.3em;
+            font-weight: 700;
+            margin: 0 0 calc(6 / 16 * 1rem);
+            color: var(--headerColor);
             position: relative;
         }
 
-        .mon-item-text {
-            /* 14px - 16px */
+        .mon-step-text {
             font-size: var(--fs-sm);
-            line-height: 1.5em;
+            line-height: 1.55em;
             margin: 0;
-            max-width: calc(300 / 16 * 1rem);
-            /* 22px - 32px */
-            padding: clamp(1.375rem, 3vw, 2rem) 0;
-			box-sizing: content-box;
-            /* 15px - 24px */
-            padding-left: clamp(0.9375rem, 3vw, 1.5rem);
+            color: var(--bodyTextColor);
             position: relative;
-
-            &:before {
-                /* Green line */
-                content: "";
-                width: 70%;
-                height: 100%;
-                border-radius: 0 0 0 calc(8 / 16 * 1rem);
-                border-left: 1px solid var(--primary);
-                border-bottom: 1px solid var(--primary);
-				box-sizing: content-box;
-                opacity: 1;
-                position: absolute;
-                display: block;
-                top: 0;
-                left: 0;
-            }
-
-            &:after {
-                /* list circle */
-                content: "";
-                width: calc(8 / 16 * 1rem);
-                height: calc(8 / 16 * 1rem);
-                background: var(--primary);
-                border-radius: 50%;
-                border: 12px solid #fff;
-				box-sizing: content-box;
-                opacity: 1;
-                position: absolute;
-                display: block;
-                top: 50%;
-                left: calc(-15 / 16 * 1rem);
-                transform: translateY(-50%);
-            }
         }
     }
 }
 
-/* Tablet - 768px */
-@media only screen and (min-width: 48rem) {
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
     #approach {
         .mon-container {
             max-width: calc(1280 / 16 * 1rem);
             flex-direction: row;
             justify-content: space-between;
             align-items: flex-start;
-            column-gap: calc(44 / 16 * 1rem);
+            column-gap: calc(64 / 16 * 1rem);
         }
 
         .mon-content {
-            width: 50%;
-            /* reset margin to play nice with flexbox */
+            width: 42%;
             margin: 0;
-            max-width: calc(454.4 / 16 * 1rem);
         }
 
-        .mon-right-section {
-            width: 57%;
-            /* 20px - 25px - this pulls the section up so it's flush with the top of the left section, the padding top on the .mon-item-text is creating a gap at the top of the section. Wrapped in a calc() function to turn clamp() value into a negative number */
-            margin-top: calc(clamp(1.25rem, 2vw, 1.5625rem) * -1);
+        .mon-steps {
+            width: 52%;
+            max-width: calc(620 / 16 * 1rem);
         }
     }
 }
@@ -940,13 +889,40 @@
 
             .mon-title,
             .mon-text,
-            .mon-number {
+            .mon-step-title {
                 color: var(--bodyTextColorWhite);
             }
 
-            .mon-item-text {
-                &:after {
-                    border: 12px solid var(--dark);
+            .mon-step-text {
+                color: var(--bodyTextColorWhite);
+                opacity: 0.85;
+            }
+
+            .mon-step {
+                &:not(:last-child)::before {
+                    opacity: 0.85;
+                    box-shadow: 0 0 12px rgba(62, 220, 255, 0.45);
+                }
+            }
+
+            .mon-step-number {
+                color: var(--bodyTextColorWhite);
+                background:
+                    radial-gradient(circle at 50% 50%, rgba(62, 220, 255, 0.18) 0%, rgba(62, 220, 255, 0.08) 45%, rgba(62, 220, 255, 0) 70%),
+                    var(--dark);
+                box-shadow:
+                    inset 0 1px 0 rgba(94, 230, 255, 0.10),
+                    0 0 0 4px rgba(62, 220, 255, 0.06),
+                    0 0 18px rgba(62, 220, 255, 0.18);
+            }
+
+            .mon-step-card {
+                background: var(--medium);
+                border-color: rgba(94, 230, 255, 0.14);
+                box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+
+                &::before {
+                    background: linear-gradient(135deg, rgba(62, 220, 255, 0.10), rgba(139, 141, 255, 0.08));
                 }
             }
         }
