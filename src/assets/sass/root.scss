@@ -413,6 +413,17 @@
 	}
 }
 
+/* Large Monitors - 1600px and up
+   The layout is built in rem, so growing the root size scales containers,
+   type and spacing together. 16px at 1600px rising to 22px at 2560px, capped
+   at 24px for ultrawides. Below 1600px nothing changes. Media queries still
+   read rem against the browser default, so breakpoints do not move. */
+@media only screen and (min-width: 1600px) {
+	html {
+		font-size: clamp(100%, 0.375rem + 0.625vw, 150%);
+	}
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
 	html {
