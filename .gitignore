@@ -2,3 +2,7 @@
 .cache
 node_modules
 public
+
+# Local environment files: never commit secrets
+.env*
+!.env.example
